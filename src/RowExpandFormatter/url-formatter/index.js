@@ -3,7 +3,7 @@ import PropTypes from 'prop-types';
 import classnames from 'classnames';
 import toaster from '../../toaster';
 import { getTrimmedString } from '../../utils/editor-utils';
-import { isValidUrl } from '../../utils/utils';
+import { normalizeUrl, openUrlLink } from '../../utils/utils';
 
 import './index.css';
 
@@ -15,17 +15,9 @@ const propTypes = {
 class UrlFormatter extends React.Component {
 
   onOpenUrlLink = () => {
-    const { value } = this.props;
-    const url = getTrimmedString(value);
-    const validUrl = isValidUrl(url) ? url : `http://${url}`;
+    const validUrl = normalizeUrl(getTrimmedString(this.props.value));
     try {
-      let a = document.createElement('a');
-      document.body.appendChild(a);
-      a.href = validUrl;
-      a.target = '_blank';
-      a.rel = 'noopener noreferrer';
-      a.click();
-      document.body.removeChild(a);
+      openUrlLink(validUrl);
     } catch {
       toaster.danger('The url is invalid');
     }

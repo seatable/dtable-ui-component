@@ -107,20 +107,60 @@ export const isValidCellValue = (value) => {
   return true;
 };
 
-export const isValidUrl = (url) => {
-  const reg = /^(([-a-zA-Z0-9+.]+):\/\/)[-A-Za-z0-9+&@#/%?=~_|!:,.;]+[-A-Za-z0-9+&@#/%=~_|]/;
+const ALLOWED_URL_PROTOCOLS = ['http:', 'https:'];
+const URL_SCHEME_REG = /^[a-zA-Z][a-zA-Z0-9+.-]*:\/\//;
 
-  return reg.test(url);
+export const isValidUrl = (url) => {
+  if (typeof url !== 'string') {
+    return false;
+  }
+  try {
+    const parsedUrl = new URL(url);
+    return ALLOWED_URL_PROTOCOLS.includes(parsedUrl.protocol);
+  } catch {
+    return false;
+  }
+};
+
+export const normalizeUrl = (url) => {
+  const trimmedUrl = typeof url === 'string' ? url.trim() : '';
+  if (!trimmedUrl) {
+    return '';
+  }
+  if (!isValidUrl(trimmedUrl) && !URL_SCHEME_REG.test(trimmedUrl)) {
+    return `http://${trimmedUrl}`;
+  }
+  return trimmedUrl;
 };
 
 export const openUrlLink = (url) => {
-  let a = document.createElement('a');
-  document.body.appendChild(a);
-  a.href = url;
+  if (typeof url !== 'string') {
+    throw new Error('Invalid URL');
+  }
+  const parsedUrl = new URL(url);
+  if (parsedUrl.protocol !== 'http:' && parsedUrl.protocol !== 'https:') {
+    throw new Error('Invalid URL protocol');
+  }
+  const safeUrl = parsedUrl.href;
+  if (!safeUrl.startsWith('http://') && !safeUrl.startsWith('https://')) {
+    throw new Error('Invalid URL');
+  }
+  const a = document.createElement('a');
+  a.href = safeUrl;
   a.target = '_blank';
   a.rel = 'noopener noreferrer';
+  document.body.appendChild(a);
   a.click();
   document.body.removeChild(a);
+};
+
+export const openEmailLink = (email) => {
+  const trimmedEmail = typeof email === 'string' ? email.trim() : '';
+  if (!trimmedEmail || /[\s?&#/\\]/.test(trimmedEmail)) {
+    return;
+  }
+  const safeEmail = encodeURIComponent(trimmedEmail).replace(/%40/g, '@');
+  window.location.href = `mailto:${safeEmail}`;
 };
 
 export const getErrorMsg = (error) => {

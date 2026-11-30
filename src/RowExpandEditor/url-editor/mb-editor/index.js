@@ -1,7 +1,7 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import toaster from '../../../toaster';
-import { isValidUrl, openUrlLink } from '../../../utils/utils';
+import { normalizeUrl, openUrlLink } from '../../../utils/utils';
 import { getLocale } from '../../../lang';
 
 import './index.css';
@@ -42,11 +42,7 @@ class RowExpandMBUrlEditor extends React.Component {
   };
 
   onOpenUrlLink = () => {
-    const { value } = this.state;
-    let newValue = value.trim();
-    if (!isValidUrl(newValue)) {
-      newValue = `http://${newValue}`;
-    }
+    const newValue = normalizeUrl(this.state.value);
     try {
       openUrlLink(newValue);
     } catch {

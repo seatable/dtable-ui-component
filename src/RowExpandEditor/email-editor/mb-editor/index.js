@@ -1,5 +1,6 @@
 import React from 'react';
 import PropTypes from 'prop-types';
+import { openEmailLink } from '../../../utils/utils';
 
 import './index.css';
 
@@ -41,9 +42,7 @@ class RowExpandMBEmailEditor extends React.Component {
   };
 
   onOpenEmailLink = () => {
-    const { value } = this.state;
-    let newValue = value.trim();
-    window.location.href = `mailto:${newValue}`;
+    openEmailLink(this.state.value);
   };
 
   render() {
