@@ -157,45 +157,27 @@ export const openUrlLink = (url) => {
 const EMAIL_LOCAL_ATOM_REG = /^[A-Za-z0-9!#$%&'*+/=?^_`{|}~-]+$/;
 const EMAIL_DOMAIN_LABEL_REG = /^[A-Za-z0-9-]+$/;
 
-const parseValidEmail = (email) => {
-  const trimmedEmail = typeof email === 'string' ? email.trim() : '';
-  const atIndex = trimmedEmail.indexOf('@');
-  if (atIndex <= 0 || atIndex !== trimmedEmail.lastIndexOf('@')) {
-    return null;
+export const openEmailLink = (value) => {
+  if (typeof value !== 'string') return;
+
+  const address = value.trim();
+  const [localPart, domain, extra] = address.split('@', 3);
+  if (!localPart || !domain || extra !== undefined || localPart.length > 64 || domain.length > 255) {
+    return;
   }
-  const localPart = trimmedEmail.slice(0, atIndex);
-  const domain = trimmedEmail.slice(atIndex + 1);
-  if (localPart.length > 64 || domain.length === 0 || domain.length > 255) {
-    return null;
-  }
-  const localSegments = localPart.split('.');
-  if (!localSegments.every((segment) => EMAIL_LOCAL_ATOM_REG.test(segment))) {
-    return null;
-  }
+
   const domainLabels = domain.split('.');
-  if (domainLabels.length < 2) {
-    return null;
-  }
-  const isValidDomain = domainLabels.every((label) => (
-    label.length > 0 &&
+  const validLocalPart = localPart.split('.').every((atom) => EMAIL_LOCAL_ATOM_REG.test(atom));
+  const validDomain = domainLabels.length > 1 && domainLabels.every((label) => (
     label.length <= 63 &&
     !label.startsWith('-') &&
     !label.endsWith('-') &&
     EMAIL_DOMAIN_LABEL_REG.test(label)
   ));
-  if (!isValidDomain) {
-    return null;
-  }
-  return { localPart, domain };
-};
+  if (!validLocalPart || !validDomain) return;
 
-export const openEmailLink = (email) => {
-  const parsedEmail = parseValidEmail(email);
-  if (!parsedEmail) {
-    return;
-  }
-  const { localPart, domain } = parsedEmail;
-  window.location.href = `mailto:${encodeURIComponent(localPart)}@${encodeURIComponent(domain)}`;
+  const recipient = encodeURIComponent(address).replace('%40', '@');
+  window.location.href = `mailto:${recipient}`;
 };
 
 export const getErrorMsg = (error) => {
