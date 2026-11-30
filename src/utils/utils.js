@@ -154,13 +154,48 @@ export const openUrlLink = (url) => {
   document.body.removeChild(a);
 };
 
-export const openEmailLink = (email) => {
+const EMAIL_LOCAL_ATOM_REG = /^[A-Za-z0-9!#$%&'*+/=?^_`{|}~-]+$/;
+const EMAIL_DOMAIN_LABEL_REG = /^[A-Za-z0-9-]+$/;
+
+const parseValidEmail = (email) => {
   const trimmedEmail = typeof email === 'string' ? email.trim() : '';
-  if (!trimmedEmail || /[\s?&#/\\]/.test(trimmedEmail)) {
+  const atIndex = trimmedEmail.indexOf('@');
+  if (atIndex <= 0 || atIndex !== trimmedEmail.lastIndexOf('@')) {
+    return null;
+  }
+  const localPart = trimmedEmail.slice(0, atIndex);
+  const domain = trimmedEmail.slice(atIndex + 1);
+  if (localPart.length > 64 || domain.length === 0 || domain.length > 255) {
+    return null;
+  }
+  const localSegments = localPart.split('.');
+  if (!localSegments.every((segment) => EMAIL_LOCAL_ATOM_REG.test(segment))) {
+    return null;
+  }
+  const domainLabels = domain.split('.');
+  if (domainLabels.length < 2) {
+    return null;
+  }
+  const isValidDomain = domainLabels.every((label) => (
+    label.length > 0 &&
+    label.length <= 63 &&
+    !label.startsWith('-') &&
+    !label.endsWith('-') &&
+    EMAIL_DOMAIN_LABEL_REG.test(label)
+  ));
+  if (!isValidDomain) {
+    return null;
+  }
+  return { localPart, domain };
+};
+
+export const openEmailLink = (email) => {
+  const parsedEmail = parseValidEmail(email);
+  if (!parsedEmail) {
     return;
   }
-  const safeEmail = encodeURIComponent(trimmedEmail).replace(/%40/g, '@');
-  window.location.href = `mailto:${safeEmail}`;
+  const { localPart, domain } = parsedEmail;
+  window.location.href = `mailto:${encodeURIComponent(localPart)}@${encodeURIComponent(domain)}`;
 };
 
 export const getErrorMsg = (error) => {
