@@ -8,7 +8,7 @@ import PhoneNumberLink from '../../PhoneNumberLink';
 import {
   isArrayFormatColumn, isSimpleCellFormatter, convertValueToDtableLongTextValue,
 } from '../../FormulaFormatter/utils';
-import { isValidUrl, openUrlLink, isFunction } from '../../utils/utils';
+import { normalizeUrl, openUrlLink, openEmailLink, isFunction } from '../../utils/utils';
 import cellValueValidator from '../../FormulaFormatter/cell-value-validator';
 import toaster from '../../toaster';
 import { getLocale } from '../../lang';
@@ -39,18 +39,16 @@ export default class RowExpandFormulaFormatter extends React.Component {
   };
 
   onOpenUrlLink = (url) => {
-    if (!isValidUrl(url)) {
-      url = `http://${url}`;
-    }
+    const validUrl = normalizeUrl(url);
     try {
-      openUrlLink(url);
+      openUrlLink(validUrl);
     } catch {
       toaster.danger(getLocale('URL_is_invalid'));
     }
   };
 
   onOpenEmailLink = (email) => {
-    window.location.href = `mailto:${email.trim()}`;
+    openEmailLink(email);
   };
 
   renderBorder = (dom) => {

@@ -2,6 +2,13 @@ import React, { Fragment } from 'react';
 import DTableColumnIcon from '../../DTableColumnIcon';
 import { getLocale } from '../../lang';
 
+const stripTrailingEllipsis = (text) => {
+  if (typeof text !== 'string' || !text.endsWith('...')) {
+    return text;
+  }
+  return text.slice(0, -3).trimEnd();
+};
+
 class FilterItemUtils {
 
   static generatorColumnOption(column, useNewIcon) {
@@ -24,7 +31,8 @@ class FilterItemUtils {
 
   static generatorPredicateOption(filterPredicate, isActive = false) {
     // When an option is selected and shown in the select component, the ellipsis at the end of the predicate text is not displayed.
-    const translatedPredicateText = isActive ? getLocale(filterPredicate).replace(/\s*\.{3}$/, '') : getLocale(filterPredicate);
+    const localeText = getLocale(filterPredicate);
+    const translatedPredicateText = isActive ? stripTrailingEllipsis(localeText) : localeText;
     return {
       value: { filterPredicate },
       label: <span className='select-option-name'>{translatedPredicateText}</span>
@@ -58,7 +66,8 @@ class FilterItemUtils {
     const filterTermModifierText = FILTER_TERM_MODIFIER_SHOW[filterTermModifier];
 
     // When an option is selected and shown in the select component, the ellipsis at the end of the term modifier text is not displayed.
-    const translatedTermModifierText = isActive ? getLocale(filterTermModifierText).replace(/\s*\.{3}$/, '') : getLocale(filterTermModifierText);
+    const localeTermModifierText = getLocale(filterTermModifierText);
+    const translatedTermModifierText = isActive ? stripTrailingEllipsis(localeTermModifierText) : localeTermModifierText;
     return {
       value: { filterTermModifier },
       label: <span className='select-option-name'>{translatedTermModifierText}</span>

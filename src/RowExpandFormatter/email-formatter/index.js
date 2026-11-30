@@ -2,6 +2,7 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import classnames from 'classnames';
 import { getTrimmedString } from '../../utils/editor-utils';
+import { openEmailLink } from '../../utils/utils';
 
 import './index.css';
 
@@ -13,9 +14,7 @@ const propTypes = {
 class RowExpandEmailFormatter extends React.Component {
 
   onOpenEmailLink = () => {
-    const { value } = this.props;
-    let newValue = value.trim();
-    window.location.href = `mailto:${newValue}`;
+    openEmailLink(this.props.value);
   };
 
   render() {

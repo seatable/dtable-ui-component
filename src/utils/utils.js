@@ -107,20 +107,77 @@ export const isValidCellValue = (value) => {
   return true;
 };
 
-export const isValidUrl = (url) => {
-  const reg = /^(([-a-zA-Z0-9+.]+):\/\/)[-A-Za-z0-9+&@#/%?=~_|!:,.;]+[-A-Za-z0-9+&@#/%=~_|]/;
+const ALLOWED_URL_PROTOCOLS = ['http:', 'https:'];
+const URL_SCHEME_REG = /^[a-zA-Z][a-zA-Z0-9+.-]*:\/\//;
 
-  return reg.test(url);
+export const isValidUrl = (url) => {
+  if (typeof url !== 'string') {
+    return false;
+  }
+  try {
+    const parsedUrl = new URL(url);
+    return ALLOWED_URL_PROTOCOLS.includes(parsedUrl.protocol);
+  } catch {
+    return false;
+  }
+};
+
+export const normalizeUrl = (url) => {
+  const trimmedUrl = typeof url === 'string' ? url.trim() : '';
+  if (!trimmedUrl) {
+    return '';
+  }
+  if (!isValidUrl(trimmedUrl) && !URL_SCHEME_REG.test(trimmedUrl)) {
+    return `http://${trimmedUrl}`;
+  }
+  return trimmedUrl;
 };
 
 export const openUrlLink = (url) => {
-  let a = document.createElement('a');
-  document.body.appendChild(a);
-  a.href = url;
+  if (typeof url !== 'string') {
+    throw new Error('Invalid URL');
+  }
+  const parsedUrl = new URL(url);
+  if (parsedUrl.protocol !== 'http:' && parsedUrl.protocol !== 'https:') {
+    throw new Error('Invalid URL protocol');
+  }
+  const safeUrl = parsedUrl.href;
+  if (!safeUrl.startsWith('http://') && !safeUrl.startsWith('https://')) {
+    throw new Error('Invalid URL');
+  }
+  const a = document.createElement('a');
+  a.href = safeUrl;
   a.target = '_blank';
   a.rel = 'noopener noreferrer';
+  document.body.appendChild(a);
   a.click();
   document.body.removeChild(a);
+};
+
+const EMAIL_LOCAL_ATOM_REG = /^[A-Za-z0-9!#$%&'*+/=?^_`{|}~-]+$/;
+const EMAIL_DOMAIN_LABEL_REG = /^[A-Za-z0-9-]+$/;
+
+export const openEmailLink = (value) => {
+  if (typeof value !== 'string') return;
+
+  const address = value.trim();
+  const [localPart, domain, extra] = address.split('@', 3);
+  if (!localPart || !domain || extra !== undefined || localPart.length > 64 || domain.length > 255) {
+    return;
+  }
+
+  const domainLabels = domain.split('.');
+  const validLocalPart = localPart.split('.').every((atom) => EMAIL_LOCAL_ATOM_REG.test(atom));
+  const validDomain = domainLabels.length > 1 && domainLabels.every((label) => (
+    label.length <= 63 &&
+    !label.startsWith('-') &&
+    !label.endsWith('-') &&
+    EMAIL_DOMAIN_LABEL_REG.test(label)
+  ));
+  if (!validLocalPart || !validDomain) return;
+
+  const recipient = `${encodeURIComponent(localPart)}@${encodeURIComponent(domain)}`;
+  window.location.href = `mailto:${recipient}`;
 };
 
 export const getErrorMsg = (error) => {
