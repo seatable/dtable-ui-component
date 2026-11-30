@@ -176,7 +176,7 @@ export const openEmailLink = (value) => {
   ));
   if (!validLocalPart || !validDomain) return;
 
-  const recipient = encodeURIComponent(address).replace('%40', '@');
+  const recipient = `${encodeURIComponent(localPart)}@${encodeURIComponent(domain)}`;
   window.location.href = `mailto:${recipient}`;
 };
 
