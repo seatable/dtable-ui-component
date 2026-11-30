@@ -146,6 +146,7 @@
   "overrides": {
     "@storybook/builder-webpack5": {
       "webpack-dev-middleware": "^7.4.6"
-    }
+    },
+    "glob@^10.5.0": "^14.0.7"
   }
 }
