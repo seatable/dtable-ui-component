@@ -64,7 +64,7 @@ class DTablePopover extends React.Component {
         fade={false}
         hideArrow={hideArrow}
         innerClassName={innerClassName}
-        className={`dtable-popove ${popoverClassName}`}
+        className={`dtable-popover ${popoverClassName}`}
         modifiers={modifiers}
       >
         <div ref={ref => this.dtablePopoverRef = ref} onClick={this.onPopoverInsideClick} className='dtable-popover-container'>
