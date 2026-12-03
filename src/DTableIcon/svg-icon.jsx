@@ -8,13 +8,33 @@ const VALID_SYMBOL_REGEX = /^[a-z0-9]+(?:[-_][a-z0-9]+)*$/;
 
 let svgIconComponents = null;
 
+const FallbackSvgComponent = forwardRef((props, ref) => <svg ref={ref} {...props} />);
+FallbackSvgComponent.displayName = 'FallbackSvgComponent';
+
+const isReactComponent = (value) => (
+  typeof value === 'function' || (typeof value === 'object' && value !== null && Boolean(value.$$typeof))
+);
+
+const resolveSvgComponent = (mod) => {
+  if (!mod) return null;
+  if (isReactComponent(mod)) return mod;
+  if (isReactComponent(mod.default)) return mod.default;
+  if (typeof mod.default === 'string' && isReactComponent(mod.ReactComponent)) {
+    return FallbackSvgComponent;
+  }
+  return null;
+};
+
 const loadSvgIconComponents = () => {
   try {
     const requireContext = require.context('../assets/icons', false, /\.svg$/);
     const iconComponents = {};
     requireContext.keys().forEach(path => {
       const iconName = path.replace(/^\.\/(.*?)\.svg$/, '$1').toLowerCase();
-      iconComponents[iconName] = requireContext(path).default;
+      const component = resolveSvgComponent(requireContext(path));
+      if (component) {
+        iconComponents[iconName] = component;
+      }
     });
     return iconComponents;
   } catch (error) {
@@ -32,7 +52,17 @@ export const getSvgIconComponents = () => {
 export const getBuiltInSvgIcon = (symbol) => {
   if (typeof symbol !== 'string' || !VALID_SYMBOL_REGEX.test(symbol)) return null;
   const iconComponents = getSvgIconComponents();
-  return iconComponents[symbol] || null;
+  if (iconComponents[symbol]) {
+    return iconComponents[symbol];
+  }
+  if (typeof require.context !== 'function') {
+    try {
+      return resolveSvgComponent(require(`../assets/icons/${symbol}.svg`));
+    } catch (error) {
+      return null;
+    }
+  }
+  return null;
 };
 
 const SvgIcon = forwardRef(({
