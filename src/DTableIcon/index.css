@@ -26,6 +26,18 @@
   font-size: 12px;
 }
 
+:where(.seatable-search-wrapper .search-icon-left) .multicolor-icon-search {
+  font-size: 16px;
+}
+
+:where(.seatable-search-wrapper .search-icon-left.md) .multicolor-icon-search {
+  font-size: 14px;
+}
+
+:where(.seatable-search-wrapper .search-icon-left.sm) .multicolor-icon-search {
+  font-size: 12px;
+}
+
 .multicolor-icon.seatable-search-icon {
   font-size: 16px;
 }
@@ -64,6 +76,10 @@ svg.multicolor-icon.seatable-icon-btn {
 .input-icon-addon > .multicolor-icon,
 .seadb-view-search-icon > .multicolor-icon {
   pointer-events: inherit;
+}
+
+.input-icon-addon > .multicolor-icon-search {
+  color: var(--bs-bg-placeholder-color, #868e96);
 }
 
 svg.multicolor-icon:focus:not(:focus-visible) {
