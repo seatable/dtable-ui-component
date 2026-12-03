@@ -1,14 +1,15 @@
-import React from 'react';
+import React, { forwardRef } from 'react';
 import PropTypes from 'prop-types';
 import classnames from 'classnames';
 import DTableIcon from '../DTableIcon';
+import { getBuiltInSvgIcon } from '../DTableIcon/svg-icon';
 
 import './index.css';
 
 const LEGACY_ICON_SYMBOL_MAP = {
-  x: 'modal-close',
-  close: 'modal-close',
-  'modal-close': 'modal-close',
+  x: 'close',
+  close: 'close',
+  'modal-close': 'close',
   'full-screen': 'full-screen-dialog',
   'full-screen-dialog': 'full-screen-dialog',
   'open-com': 'unfold',
@@ -20,19 +21,23 @@ const LEGACY_ICON_SYMBOL_MAP = {
   'more-level': 'more',
   more: 'more',
   'set-up': 'set-up',
+  'app-settings': 'set-up',
+  'add-table': 'plus-sign',
+  rename: 'rename',
 };
 
-const IconButton = ({ disabled, className, icon, useNewIcon = false, children, ...otherProperties }) => {
-  const svgSymbol = (useNewIcon && icon) ? LEGACY_ICON_SYMBOL_MAP[icon] : null;
+const IconButton = forwardRef(({ disabled, className, icon, children, ...otherProperties }, ref) => {
+  const mappedSymbol = icon ? (LEGACY_ICON_SYMBOL_MAP[icon] || (getBuiltInSvgIcon(icon) ? icon : null)) : null;
   let iconElement = null;
-  if (svgSymbol) {
-    iconElement = <DTableIcon symbol={svgSymbol} className="seatable-icon" ariaHidden focusable={false} />;
+  if (mappedSymbol) {
+    iconElement = <DTableIcon symbol={mappedSymbol} className="seatable-icon" ariaHidden focusable={false} />;
   } else if (icon) {
     iconElement = <i className={classnames('seatable-icon dtable-font', `dtable-icon-${icon}`)} aria-hidden="true" />;
   }
 
   return (
     <div
+      ref={ref}
       className={classnames('seatable-icon-btn icon-button', className, { 'disabled': disabled })}
       {...otherProperties}
     >
@@ -40,13 +45,13 @@ const IconButton = ({ disabled, className, icon, useNewIcon = false, children, .
       {children}
     </div>
   );
-};
+});
 
+IconButton.displayName = 'IconButton';
 IconButton.propTypes = {
   disabled: PropTypes.bool,
   className: PropTypes.string,
   icon: PropTypes.string,
-  useNewIcon: PropTypes.bool,
   children: PropTypes.any,
 };
 

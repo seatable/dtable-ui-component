@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="32px" height="32px" viewBox="0 0 32 32" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <title>export</title>
+    <g id="export" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <path d="M29,9.87891 L29,24.5 C29,27.5376 26.5376,30 23.5,30 L21.5,30 L21.5,27 L23.5,27 C24.8807,27 26,25.8807 26,24.5 L26,12 L19,12 L19,5 L6,5 L6,24.5 C6,25.8807 7.11929,27 8.5,27 L10.5,27 L10.5,30 L8.5,30 C5.46243,30 3,27.5376 3,24.5 L3,2 L21.1211,2 L29,9.87891 Z M21.3027,24.6973 L19.1816,22.5762 L17.5,24.2578 L17.5,15.8789 L14.5,15.8789 L14.5,24.2578 L12.8184,22.5762 L10.6973,24.6973 L16,30 L21.3027,24.6973 Z M22,9 L23.8789,9 L22,7.12109 L22,9 Z" id="形状" fill="currentColor" fill-rule="nonzero"></path>
+    </g>
+</svg>

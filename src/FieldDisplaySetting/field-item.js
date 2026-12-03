@@ -1,6 +1,7 @@
 import React, { useState, useRef } from 'react';
 import PropTypes from 'prop-types';
 import DTableSwitch from '../DTableSwitch';
+import DTableIcon from '../DTableIcon';
 import DTableColumnIcon from '../DTableColumnIcon';
 
 const propTypes = {
@@ -8,10 +9,9 @@ const propTypes = {
   isCollapsed: PropTypes.bool,
   onClickField: PropTypes.func.isRequired,
   onMoveField: PropTypes.func.isRequired,
-  useNewIcon: PropTypes.bool,
 };
 
-function FieldItem({ field, isCollapsed, onClickField, onMoveField, useNewIcon }) {
+function FieldItem({ field, isCollapsed, onClickField, onMoveField }) {
   let enteredCounter = 0;
   const fieldItemRef = useRef(null);
   const [isItemDropTipShow, setDropTipShow] = useState(false);
@@ -68,7 +68,7 @@ function FieldItem({ field, isCollapsed, onClickField, onMoveField, useNewIcon }
     const { type, data } = field;
     return (
       <div className="field-switch text-truncate">
-        <DTableColumnIcon column={{ type, data }} useNewIcon={useNewIcon} />
+        <DTableColumnIcon column={{ type, data }} />
         <span title={field.name}>{field.name}</span>
       </div>
     );
@@ -84,7 +84,7 @@ function FieldItem({ field, isCollapsed, onClickField, onMoveField, useNewIcon }
       onDragLeave={onDragLeave}
     >
       <div className="field-dragbar" draggable="true" onDragStart={onDragStart}>
-        <i className="dtable-font dtable-icon-drag pr-2" />
+        <DTableIcon symbol="drag" className="pr-2" />
       </div>
       <DTableSwitch
         checked={field.shown}
