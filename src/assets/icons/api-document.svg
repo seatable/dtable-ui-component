@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="32px" height="32px" viewBox="0 0 32 32" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <title>api-document</title>
+    <g id="api-document" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <path d="M26,12 L18,5 L7,5 L7,25.5 C7,26.8807 8.11929,28 9.5,28 L23.5,28 C24.8807,28 26,26.8807 26,25.5 L26,12 Z M29,25.5 C29,28.5376 26.5376,31 23.5,31 L9.5,31 C6.46243,31 4,28.5376 4,25.5 L4,2 L19.6699,2 L29,10.5557 L29,25.5 Z" id="形状" fill="currentColor" fill-rule="nonzero"></path>
+        <polygon id="路径-21" fill="currentColor" fill-rule="nonzero" points="21.0591504 13.9396642 24.0573164 16.9396642 25.117004 18 24.0573164 19.0603358 21.0591504 22.0603358 18.9371816 19.9396642 20.876166 18 18.9371816 16.0603358"></polygon>
+        <polygon id="路径-22" fill="currentColor" fill-rule="nonzero" points="11.9371816 13.9396642 14.0591504 16.0603358 12.12 18 14.0591504 19.9396642 11.9371816 22.0603358 8.93901557 19.0603358 7.87932797 18 8.93901557 16.9396642"></polygon>
+        <polygon id="矩形" fill="currentColor" points="16 14 19 14 17 22 14 22"></polygon>
+    </g>
+</svg>

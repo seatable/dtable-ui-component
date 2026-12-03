@@ -74,11 +74,13 @@
 }
 
 .dtable-ui-filters-list .filter-group-container .group-filter-add-tool .dtable-icon-add-table,
+.dtable-ui-filters-list .filter-group-container .group-filter-add-tool .multicolor-icon-plus-sign,
 .dtable-ui-filters-list .filter-group-container .group-filter-add-tool .add-new-option {
   color: #999;
 }
 
 .dtable-ui-filters-list .filter-group-container .group-filter-add-tool:hover .dtable-icon-add-table,
+.dtable-ui-filters-list .filter-group-container .group-filter-add-tool:hover .multicolor-icon-plus-sign,
 .dtable-ui-filters-list .filter-group-container .group-filter-add-tool:hover .add-new-option {
   color: #555;
 }
@@ -127,7 +129,8 @@
   min-width: 70px;
 }
 
-.dtable-ui-filters-list .filter-item .filter-term .option-group-content .option.option-active .dtable-font {
+.dtable-ui-filters-list .filter-item .filter-term .option-group-content .option.option-active .dtable-font,
+.dtable-ui-filters-list .filter-item .filter-term .option-group-content .option.option-active .multicolor-icon {
   color: #798d99;
 }
 
@@ -292,7 +295,8 @@
   cursor: pointer;
 }
 
-.dtable-ui-filters-list .delete-filter .dtable-icon-fork-number {
+.dtable-ui-filters-list .delete-filter .dtable-icon-fork-number,
+.dtable-ui-filters-list .delete-filter .multicolor-icon-close {
   display: inline-block;
   font-size: 12px;
   color: var(--bs-icon-color);
@@ -315,8 +319,11 @@
 }
 
 .dtable-ui-filters-list .multiple-check-icon .dtable-icon-check-mark,
+.dtable-ui-filters-list .multiple-check-icon .multicolor-icon-check-mark,
 .dtable-ui-filters-list .collaborator-check-icon .dtable-icon-check-mark,
-.option-group-dtable-ui-collaborator-selector .collaborator-check-icon .dtable-icon-check-mark {
+.dtable-ui-filters-list .collaborator-check-icon .multicolor-icon-check-mark,
+.option-group-dtable-ui-collaborator-selector .collaborator-check-icon .dtable-icon-check-mark,
+.option-group-dtable-ui-collaborator-selector .collaborator-check-icon .multicolor-icon-check-mark {
   font-size: 12px;
   color: #798d99;
 }
@@ -380,7 +387,8 @@
   margin-right: 14px;
 }
 
-.dtable-ui-filters-list .filter-item .dtable-icon-fork-number:hover {
+.dtable-ui-filters-list .filter-item .dtable-icon-fork-number:hover,
+.dtable-ui-filters-list .filter-item .multicolor-icon-close:hover {
   color: var(--bs-icon-color);
 }
 
