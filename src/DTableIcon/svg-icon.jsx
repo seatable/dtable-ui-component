@@ -55,7 +55,7 @@ export const getBuiltInSvgIcon = (symbol) => {
   if (iconComponents[symbol]) {
     return iconComponents[symbol];
   }
-  if (typeof require.context !== 'function') {
+  if (Object.keys(iconComponents).length === 0) {
     try {
       return resolveSvgComponent(require(`../assets/icons/${symbol}.svg`));
     } catch (error) {
