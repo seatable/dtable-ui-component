@@ -332,9 +332,7 @@
 }
 
 .dtable-ui-geolocation-map-editor-large .dtable-ui-selection-label-content .dtable-icon-down3,
-.dtable-ui-geolocation-map-editor-large .dtable-ui-selection-label-content .multicolor-icon-arrow-down-b,
-.dtable-ui-geolocation-map-editor .dtable-ui-selection-label-content .dtable-icon-down3,
-.dtable-ui-geolocation-map-editor .dtable-ui-selection-label-content .multicolor-icon-arrow-down-b {
+.dtable-ui-geolocation-map-editor .dtable-ui-selection-label-content .dtable-icon-down3 {
   position: absolute;
   transform: rotate(180deg);
   top: -16px;
@@ -343,9 +341,7 @@
 }
 
 .dtable-ui-geolocation-map-editor-large .dtable-ui-selection-label-content .dtable-icon-x,
-.dtable-ui-geolocation-map-editor-large .dtable-ui-selection-label-content .multicolor-icon-close,
-.dtable-ui-geolocation-map-editor .dtable-ui-selection-label-content .dtable-icon-x,
-.dtable-ui-geolocation-map-editor .dtable-ui-selection-label-content .multicolor-icon-close {
+.dtable-ui-geolocation-map-editor .dtable-ui-selection-label-content .dtable-icon-x {
   position: absolute;
   right: -5px;
   top: 2px;
@@ -354,9 +350,7 @@
 }
 
 .dtable-ui-geolocation-map-editor-large .dtable-ui-selection-label-content .dtable-icon-x:hover,
-.dtable-ui-geolocation-map-editor-large .dtable-ui-selection-label-content .multicolor-icon-close:hover,
-.dtable-ui-geolocation-map-editor .dtable-ui-selection-label-content .dtable-icon-x:hover,
-.dtable-ui-geolocation-map-editor .dtable-ui-selection-label-content .multicolor-icon-close:hover {
+.dtable-ui-geolocation-map-editor .dtable-ui-selection-label-content .dtable-icon-x:hover {
   color: #212529;
 }
 

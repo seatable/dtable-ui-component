@@ -1,5 +1,4 @@
 import React, { Component, Fragment } from 'react';
-import { renderToStaticMarkup } from 'react-dom/server';
 import PropTypes from 'prop-types';
 import { isEmptyObject } from 'dtable-utils';
 import toaster from '../../../toaster';
@@ -174,10 +173,10 @@ class MapSelectionEditor extends Component {
       return (
         `
           <div class='dtable-ui-selection-label-content' id='dtable-ui-selection-label-content'>
-            ${renderToStaticMarkup(<DTableIcon symbol="arrow-down-b" />)}
+            <i class='dtable-font dtable-icon-down3'></i>
             <span class='label-title text-truncate' title=${title}>${title}</span>
             ${tagContent && `<span class='label-tag'>${tagContent}</span>`}
-            ${renderToStaticMarkup(<DTableIcon symbol="close" id="selection-label-close" />)}
+            <span class='dtable-font dtable-icon-x' id='selection-label-close'></span>
             <span class='label-address-tip'>${getLocale('Address')}</span>
             <span class='label-address text-truncate' title=${address}>${address}</span>
             <div class='label-submit btn btn-primary' id='selection-label-submit'>${getLocale('Fill_in')}</div>
@@ -188,8 +187,8 @@ class MapSelectionEditor extends Component {
     return (
       `
         <div class='dtable-ui-selection-label-content simple' id='dtable-ui-selection-label-content'>
-          ${renderToStaticMarkup(<DTableIcon symbol="arrow-down-b" />)}
-          ${renderToStaticMarkup(<DTableIcon symbol="close" id="selection-label-close" />)}
+          <i class='dtable-font dtable-icon-down3'></i>
+          <span class='dtable-font dtable-icon-x' id='selection-label-close'></span>
           <span class='label-address text-truncate simple' title=${address}>${address}</span>
           <div class='label-submit btn btn-primary' id='selection-label-submit'>${getLocale('Fill_in')}</div>
         </div>
