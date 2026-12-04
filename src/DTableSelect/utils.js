@@ -47,7 +47,7 @@ const controlCallback = (provided, state) => {
   const { isDisabled, isFocused } = state;
   const headerIconStyle = {
     '.header-icon': HEADER_ICON_STYLE,
-    '.header-icon .dtable-font, .header-icon .dtable-column-icon': {
+    '.header-icon .dtable-font, .header-icon .multicolor-icon, .header-icon .dtable-column-icon': {
       color: 'var(--bs-icon-secondary-color) !important'
     }
   };
@@ -136,10 +136,10 @@ const MenuSelectStyle = {
   },
   multiValueRemove: (styles) => ({
     ...styles,
-    '.dtable-font': {
+    '.dtable-font, .multicolor-icon': {
       color: 'var(--bs-icon-color)',
     },
-    '.dtable-font:hover': {
+    '.dtable-font:hover, .multicolor-icon:hover': {
       backgroundColor: 'transparent',
       color: 'var(--bs-icon-color)',
     },
@@ -192,7 +192,7 @@ const ClearIndicator = ({ innerProps, ...props }) => {
   props.innerProps = { ...innerProps, onMouseDown };
   return (
     <components.ClearIndicator {...props} >
-      <span className="dtable-font dtable-icon-fork-number" style={{ fontSize: '12px', marginRight: '-2px', color: 'var(--bs-icon-color)' }}></span>
+      <DTableIcon symbol="close" style={{ fontSize: '12px', marginRight: '-2px', color: 'var(--bs-icon-color)' }} />
     </components.ClearIndicator>
   );
 };
@@ -217,7 +217,7 @@ const Option = props => {
     <components.Option {...props}>
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', width: '100%', whiteSpace: 'pre-line' }}>
         <div className='seatable-option option-name'>{label}</div>
-        {isSelected && <span className="dtable-font dtable-icon-check" style={{ fontSize: '14px', color: 'var(--bs-icon-color)', paddingLeft: '16px' }}></span>}
+        {isSelected && <DTableIcon symbol="check-mark" style={{ fontSize: '14px', color: 'var(--bs-icon-color)', paddingLeft: '16px' }} />}
       </div>
     </components.Option>
   );

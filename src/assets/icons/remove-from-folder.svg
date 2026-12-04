@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="32px" height="32px" viewBox="0 0 32 32" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <title>remove-from-folder</title>
+    <g id="remove-from-folder" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <polygon id="路径" fill="currentColor" fill-rule="nonzero" points="23 15.5 23 18.5 9 18.5 9 15.5"></polygon>
+        <path d="M15.387,5.11805 L31,5.11805 L31,24.2836 C31,27.4407 28.5568,30 25.5429,30 L6.45715,30 C3.44325,30 1,27.4407 1,24.2836 L1,2 L11.4182,2 L15.387,5.11805 Z M3.97663,24.2836 C3.97663,25.7186 5.08719,26.882 6.45715,26.882 L25.5429,26.882 C26.9128,26.882 28.0234,25.7186 28.0234,24.2836 L28.0234,8.23609 L14.3948,8.23609 L10.426,5.11805 L3.97663,5.11805 L3.97663,24.2836 Z" id="形状" fill="currentColor"></path>
+    </g>
+</svg>

@@ -2,6 +2,7 @@ import React, { useRef } from 'react';
 import PropTypes from 'prop-types';
 import { Row, Col } from 'reactstrap';
 import DTableToolTip from '../../DTableToolTip';
+import DTableIcon from '../../DTableIcon';
 import DTableColumnIcon from '../../DTableColumnIcon';
 
 import './index.css';
@@ -18,11 +19,11 @@ const ColumnContent = ({ column, children }) => {
         <span className="dtable-ui-row-expand-column-name">{name || ''}</span>
         {description &&
           <>
-            <span
-              className="dtable-font dtable-icon-description dtable-ui-column-tip-icon ml-2"
+            <DTableIcon
+              symbol="info"
+              className="dtable-ui-column-tip-icon ml-2"
               ref={descriptionRef}
-            >
-            </span>
+            />
             {descriptionRef.current && (
               <DTableToolTip target={descriptionRef.current} placement="bottom" >
                 {description}

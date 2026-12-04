@@ -4,6 +4,7 @@ import { DEPARTMENT_SELECT_RANGE_MAP } from 'dtable-utils';
 import List from '../../List';
 import DTableRadio from '../../DTableRadio';
 import MobileFullScreenPage from '../../MobileFullScreenPage';
+import DTableIcon from '../../DTableIcon';
 import { getNormalizedDepartments } from '../../utils/departments';
 import { DEPARTMENT_SELECT_RANGE_OPTIONS } from '../../constants/departments';
 import { getLocale } from '../../lang';
@@ -97,7 +98,7 @@ const MBDepartmentSingleSelectEditor = ({
   const renderLeftContent = useCallback(() => {
     const parentDepartment = departments.find(item => item.id === parentId);
     if (!parentDepartment && !isFilterEditor) return getLocale('Cancel');
-    return (<i aria-hidden="true" className="dtable-font dtable-icon-return"></i>);
+    return (<DTableIcon symbol="arrow-left" />);
   }, [isFilterEditor, departments, parentId]);
 
   const renderDepartments = useCallback(() => {

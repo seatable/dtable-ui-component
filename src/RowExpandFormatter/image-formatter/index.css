@@ -60,7 +60,8 @@
   margin-left: 5px;
 }
 
-.dtable-ui.row-expand-image-formatter .row-expand-item-image .dtable-ui-image-icons-choice .image-icon .dtable-font {
+.dtable-ui.row-expand-image-formatter .row-expand-item-image .dtable-ui-image-icons-choice .image-icon .dtable-font,
+.dtable-ui.row-expand-image-formatter .row-expand-item-image .dtable-ui-image-icons-choice .image-icon .multicolor-icon {
   font-size: 12px;
   transform: scale(.7);
 }

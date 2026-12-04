@@ -4,6 +4,7 @@ import ActivityIndicator from '../../ActivityIndicator';
 import MobileFullScreenPage from '../../MobileFullScreenPage';
 import ImagesPreviewer from '../images-previewer';
 import MobileUpload from '../../MobileUpload';
+import DTableIcon from '../../DTableIcon';
 import toaster from '../../toaster';
 import { isIPhone, isQQBuiltInBrowser, getErrorMsg } from '../../utils/utils';
 import { getLocale } from '../../lang';
@@ -96,7 +97,7 @@ const MBImageEditor = ({ value: oldValue, column, config, onToggle, onCommit, up
   return (
     <MobileFullScreenPage onClose={onToggle} className="dtable-ui-mobile-image-editor" >
       <Header onLeftClick={onToggle}>
-        <i aria-hidden="true" className="dtable-font dtable-icon-return"></i>
+        <DTableIcon symbol="arrow-left" />
         <>{column.name}</>
       </Header>
       <Body>

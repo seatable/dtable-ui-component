@@ -13,13 +13,15 @@
   height: 20px;
 }
 
-.selected-departments.dtable-ui .remove-icon .dtable-font {
+.selected-departments.dtable-ui .remove-icon .dtable-font,
+.selected-departments.dtable-ui .remove-icon .multicolor-icon {
   display: inline-block;
   font-size: 12px;
   color: #909090;
   transform: scale(0.8);
 }
 
-.selected-departments.dtable-ui .remove-container:hover .remove-icon .dtable-font {
+.selected-departments.dtable-ui .remove-container:hover .remove-icon .dtable-font,
+.selected-departments.dtable-ui .remove-container:hover .remove-icon .multicolor-icon {
   color: #5a5a5a;
 }

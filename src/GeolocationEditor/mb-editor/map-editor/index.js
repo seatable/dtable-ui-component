@@ -8,6 +8,7 @@ import { DOMESTIC_MAP_TYPE, MAP_TYPES, getInitCenter, loadMapSource, getMapInfo,
 import { isValidPosition } from '../../../utils/cell';
 import { getLocale } from '../../../lang';
 import Loading from '../../../Loading';
+import DTableIcon from '../../../DTableIcon';
 import ObjectUtils from '../../../utils/object-utils';
 
 import './index.css';
@@ -381,10 +382,10 @@ class MapEditor extends React.Component {
             </div>
             <div className="dtable-ui-geolocation-zoom-control">
               <div className="dtable-ui-geolocation-zoom-control-btn" onClick={this.onZoomIn}>
-                <i aria-hidden="true" className="dtable-font dtable-icon-enlarge"></i>
+                <DTableIcon symbol="plus-sign" />
               </div>
               <div className="dtable-ui-geolocation-zoom-control-btn" onClick={this.onZoomOut}>
-                <i aria-hidden="true" className="dtable-font dtable-icon-narrow"></i>
+                <DTableIcon symbol="minus_sign" />
               </div>
             </div>
           </div>

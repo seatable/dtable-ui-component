@@ -128,7 +128,7 @@ class RowExpandPCMultipleSelectEditor extends React.Component {
           <span className="dtable-ui-select-option-name">{option.name}</span>
           <div className="dtable-ui-select-option-remove">
             <span className="remove-icon" onClick={this.removeOption.bind(this, option)} aria-label={getLocale('Delete')}>
-              <i className="dtable-font dtable-icon-fork-number" style={{ color: textColor === '#FFFFFF' ? textColor : null }} aria-hidden="true"></i>
+              <DTableIcon symbol="close" style={{ color: textColor === '#FFFFFF' ? textColor : null }} />
             </span>
           </div>
         </div>
@@ -144,7 +144,7 @@ class RowExpandPCMultipleSelectEditor extends React.Component {
           <span className="dtable-ui-select-option-name">{getLocale(DELETED_OPTION_TIPS)}</span>
           <div className="dtable-ui-select-option-remove">
             <span className="remove-icon" onClick={this.removeOption.bind(this, { id: optionId })} aria-label={getLocale('Delete')}>
-              <i className="dtable-font dtable-icon-fork-number" aria-hidden="true"></i>
+              <DTableIcon symbol="close" />
             </span>
           </div>
         </div>

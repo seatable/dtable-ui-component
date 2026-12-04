@@ -2,6 +2,7 @@ import React, { Fragment } from 'react';
 import PropTypes from 'prop-types';
 import { getImageThumbnailUrl } from 'dtable-utils';
 import DTableToolTip from '../../../DTableToolTip';
+import DTableIcon from '../../../DTableIcon';
 import DeleteTip from '../../../DeleteTip';
 import { checkImgExists, checkSVGImage, getFileName } from '../../../utils/url';
 import { FILE_EDITOR_STATUS, isMobile } from '../../../constants';
@@ -86,12 +87,12 @@ class ImagePreviewer extends React.Component {
       <div className="dtable-ui-image-icons-choice">
         {this.props.downloadImage && this.canDownLoad && (
           <span className="image-icon" onClick={this.downloadImage}>
-            <i aria-hidden="true" className="dtable-font dtable-icon-download"></i>
+            <DTableIcon symbol="download" />
           </span>
         )}
         {this.props.deleteImage && (
           <span className="image-icon" onClick={this.onClickDelete}>
-            <i aria-hidden="true" className="dtable-font dtable-icon-fork-number"></i>
+            <DTableIcon symbol="close" />
           </span>
         )}
       </div>

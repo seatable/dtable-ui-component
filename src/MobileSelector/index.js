@@ -3,6 +3,7 @@ import PropTypes from 'prop-types';
 import classnames from 'classnames';
 import List from '../List';
 import MobileModal from '../MobileModal';
+import DTableIcon from '../DTableIcon';
 import Search from './search';
 import Options from './options';
 import Option from './option';
@@ -34,7 +35,9 @@ const MobileSelector = ({
     return (
       <div className="position-relative">
         <span>{title}</span>
-        <span className="mobile-selector-editor-close-btn dtable-font dtable-icon-x" onClick={onClose}></span>
+        <span className="mobile-selector-editor-close-btn" onClick={onClose}>
+          <DTableIcon symbol="close" size={16} />
+        </span>
       </div>
     );
   }, [title, onClose]);

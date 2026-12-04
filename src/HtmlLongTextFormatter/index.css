@@ -28,7 +28,9 @@
 }
 
 .dtable-ui.long-text-formatter .long-text-check-list .dtable-font,
-.dtable-ui.long-text-formatter .long-text-links .dtable-font {
+.dtable-ui.long-text-formatter .long-text-check-list .multicolor-icon,
+.dtable-ui.long-text-formatter .long-text-links .dtable-font,
+.dtable-ui.long-text-formatter .long-text-links .multicolor-icon {
   margin-right: 4px;
   font-size: 12px;
 }

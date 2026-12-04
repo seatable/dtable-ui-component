@@ -19,7 +19,8 @@
   padding: 2px 2px 3px 2px;
 }
 
-.department-single-select-formatter .department-avatar-container span {
+.department-single-select-formatter .department-avatar-container span,
+.department-single-select-formatter .department-avatar-container .multicolor-icon {
   font-size: 12px;
   color: #fff;
 }

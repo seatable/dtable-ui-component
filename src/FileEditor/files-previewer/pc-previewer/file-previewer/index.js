@@ -1,6 +1,7 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import DTableToolTip from '../../../../DTableToolTip';
+import DTableIcon from '../../../../DTableIcon';
 import DropDownMenu from './dropdown-menu';
 import FileNameEditor from './file-name-editor';
 import { getFileUploadTime, bytesToSize } from '../../../utils';
@@ -123,11 +124,15 @@ class FilePreviewer extends React.Component {
             {this.props.downloadFile && (
               <>
                 {fileItem.type === 'file' && !errorMessage &&
-                  <span aria-hidden="true" className="dtable-font dtable-icon-download file-download-icon" onClick={this.downloadFile}></span>
+                  <span aria-hidden="true" className="file-download-icon" onClick={this.downloadFile}>
+                    <DTableIcon symbol="download" />
+                  </span>
                 }
                 {fileItem.type === 'file' && errorMessage &&
                   <>
-                    <span aria-hidden="true" className="dtable-font dtable-icon-download disable file-download-icon" ref={ref => this.disabledDownloadRef = ref}></span>
+                    <span aria-hidden="true" className="disable file-download-icon" ref={ref => this.disabledDownloadRef = ref}>
+                      <DTableIcon symbol="download" />
+                    </span>
                     <DTableToolTip placement="bottom" target={this.disabledDownloadRef}>
                       {errorMessage}
                     </DTableToolTip>

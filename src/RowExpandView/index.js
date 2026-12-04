@@ -8,6 +8,7 @@ import Body from './body';
 import { getLocale } from '../lang';
 import { isCellValueChanged } from '../utils/cell-comparer';
 import MobileFullScreenPage from '../MobileFullScreenPage';
+import DTableIcon from '../DTableIcon';
 
 import './index.css';
 
@@ -135,7 +136,7 @@ const RowExpandView = forwardRef(({
         onLeftClick={toggle}
         onRightClick={(!saveImmediately || isInsertingRow) && !(isSaving || !isChangedRef.current) ? onSubmit : null}
       >
-        <i className="dtable-font dtable-icon-return"></i>
+        <DTableIcon symbol="arrow-left" />
         {title}
         <>
           {(!saveImmediately || isInsertingRow) && (<>{getLocale('Submit')}</>)}

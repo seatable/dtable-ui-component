@@ -1,13 +1,92 @@
 .multicolor-icon {
   display: inline-block;
+  box-sizing: content-box;
   width: 1em;
   height: 1em;
   flex-shrink: 0;
+  font-size: 14px;
+  font-style: normal;
+  line-height: 1;
+  vertical-align: -0.125em;
   fill: currentColor;
+  pointer-events: all;
   overflow: hidden;
 }
 
+.multicolor-icon.multicolor-icon-arrow-down,
 .multicolor-icon.multicolor-icon-arrow-down-b,
-.multicolor-icon.multicolor-icon-arrow-right-b {
+.multicolor-icon.multicolor-icon-arrow-up-b,
+.multicolor-icon.multicolor-icon-arrow-right-b,
+.multicolor-icon.multicolor-icon-arrow-left-b {
   font-size: 12px;
+}
+
+.dtable-dropdown-menu .dtable-sub-dropdown-toggle svg.multicolor-icon-arrow-right-b {
+  width: 12px;
+  height: 12px;
+  font-size: 12px;
+}
+
+:where(.seatable-search-wrapper .search-icon-left) .multicolor-icon-search {
+  font-size: 16px;
+}
+
+:where(.seatable-search-wrapper .search-icon-left.md) .multicolor-icon-search {
+  font-size: 14px;
+}
+
+:where(.seatable-search-wrapper .search-icon-left.sm) .multicolor-icon-search {
+  font-size: 12px;
+}
+
+.multicolor-icon.seatable-search-icon {
+  font-size: 16px;
+}
+
+.multicolor-icon.seatable-search-icon-md {
+  font-size: 14px;
+}
+
+.multicolor-icon.seatable-search-icon-sm {
+  font-size: 12px;
+}
+
+svg.multicolor-icon.seatable-icon-btn {
+  box-sizing: border-box;
+  padding: max(0px, calc((24px - 1em) / 2)) !important;
+  vertical-align: calc(0.375em - 12px);
+}
+
+.seatable-icon-btn:has(> svg.multicolor-icon) {
+  vertical-align: -0.125em;
+}
+
+.seatable-icon-btn.disabled .multicolor-icon {
+  color: var(--bs-icon-disabled-color) !important;
+  fill: var(--bs-icon-disabled-color) !important;
+}
+
+.am-action-sheet-button-list-item .my-am-action.disabled .multicolor-icon {
+  color: #c2c2c2;
+}
+
+.multicolor-icon * {
+  pointer-events: none;
+}
+
+.input-icon-addon > .multicolor-icon,
+.seadb-view-search-icon > .multicolor-icon {
+  pointer-events: inherit;
+}
+
+.input-icon-addon > .multicolor-icon-search {
+  color: var(--bs-bg-placeholder-color, #868e96);
+}
+
+svg.multicolor-icon:focus:not(:focus-visible) {
+  outline: none;
+}
+
+.multicolor-icon.dtable-column-icon {
+  font-size: inherit;
 }

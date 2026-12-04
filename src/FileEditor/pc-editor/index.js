@@ -5,6 +5,7 @@ import FilesPreviewer from '../files-previewer';
 import AdditionPreviewer from './addition-previewer';
 import { FILE_EDITOR_STATUS } from '../../constants';
 import DTableModalHeader from '../../DTableModalHeader';
+import DTableIcon from '../../DTableIcon';
 import { getLocale } from '../../lang';
 import { FILES_FOLDER } from '../constants';
 import { getErrorMsg } from '../../utils/utils';
@@ -136,7 +137,7 @@ class PCFileEditor extends React.Component {
     }
     return (
       <div onClick={this.showImageListPreviewer}>
-        <span aria-hidden="true" className="dtable-font dtable-icon-return mr-2"></span>
+        <DTableIcon symbol="arrow-left" className="mr-2" />
         <span>{getLocale('Add_files')}</span>
       </div>
     );
