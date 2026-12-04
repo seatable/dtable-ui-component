@@ -2,6 +2,7 @@ import React, { Component } from 'react';
 import PropTypes from 'prop-types';
 import { Button } from 'reactstrap';
 import DTableCustomFooter from '../../DTableCustomFooter';
+import DTableIcon from '../../DTableIcon';
 import SignatureBoard from '../signature-board';
 import DigitalService from '../service';
 import DigitalSignUtils from '../utils';
@@ -120,12 +121,12 @@ class PCDigitalSignEditor extends Component {
       >
         <div className='dtable-ui-digital-sign-editor-header'>
           <div className='dtable-ui-digital-sign-editor-logo'>
-            <i className='dtable-font dtable-icon-handwritten-signature'></i>
+            <DTableIcon symbol="digital-signature" />
             <span className='ml-2 dtable-ui-digital-sign-editor-title'>{getLocale('Digital_signature')}</span>
           </div>
           <div className='dtable-ui-digital-sign-editor-operations'>
             <div className='btn-clear-dtable-ui-digital-sign' onClick={this.clearSignature}>
-              <i className='dtable-font dtable-icon-clear-format'></i>
+              <DTableIcon symbol="clear" />
               <span>{getLocale('Re-sign')}</span>
             </div>
           </div>

@@ -1,6 +1,7 @@
 import React, { useMemo } from 'react';
 import PropTypes from 'prop-types';
 import classnames from 'classnames';
+import DTableIcon from '../DTableIcon';
 import './index.css';
 
 const SelectItem = ({ option, fontSize, className, isShowRemove, onRemove }) => {
@@ -25,7 +26,7 @@ const SelectItem = ({ option, fontSize, className, isShowRemove, onRemove }) => 
       <div className="dtable-ui-select-item-name text-truncate" title={option.name}>{option.name}</div>
       {isShowRemove && (
         <div className="dtable-ui-select-item-remove-btn seatable-icon-btn" style={removeBtnStyle} onClick={onRemove}>
-          <i className="dtable-font dtable-icon-fork-number"></i>
+          <DTableIcon symbol="close" />
         </div>
       )}
     </div>

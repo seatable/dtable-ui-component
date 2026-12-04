@@ -1,6 +1,7 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import { openEmailLink } from '../../../utils/utils';
+import DTableIcon from '../../../DTableIcon';
 
 import './index.css';
 
@@ -60,7 +61,11 @@ class RowExpandMBEmailEditor extends React.Component {
           value={value}
           onKeyDown={this.onKeyDown}
         />
-        {(value && value.trim()) && <span aria-hidden="true" className="dtable-font dtable-icon-email dtable-ui-mobile-row-expand-jump-link" onClick={this.onOpenEmailLink}></span>}
+        {(value && value.trim()) && (
+          <span aria-hidden="true" className="dtable-ui-mobile-row-expand-jump-link" onClick={this.onOpenEmailLink}>
+            <DTableIcon symbol="email" />
+          </span>
+        )}
       </div>
     );
   }

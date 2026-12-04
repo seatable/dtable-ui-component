@@ -5,6 +5,7 @@ import classnames from 'classnames';
 import { Popover } from 'reactstrap';
 import CollaboratorItem from '../../CollaboratorItem';
 import DTableSearchInput from '../../DTableSearchInput';
+import DTableIcon from '../../DTableIcon';
 import { getLocale } from '../../lang';
 import { KeyCodes } from '../../constants';
 import ObjectUtils from '../../utils/object-utils';
@@ -198,7 +199,7 @@ class PCCollaboratorEditor extends React.Component {
                 >
                   <CollaboratorItem collaborator={collaborator} />
                   <div className="collaborator-checked">
-                    {isSelected && (<i className="dtable-font dtable-icon-check-mark"></i>)}
+                    {isSelected && (<DTableIcon symbol="check-mark" />)}
                   </div>
                 </div>
               );

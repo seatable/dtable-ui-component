@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useMemo, useRef } from 'react';
 import PropTypes from 'prop-types';
 import ActionSheet from '../ActionSheet';
+import DTableIcon from '../DTableIcon';
 import { getLocale } from '../lang';
 
 import './index.css';
@@ -28,7 +29,7 @@ const MobileOperationSheet = ({ onChange, onClose, operations = OPERATION_TYPES 
       _btns.push({
         dom: (
           <div className="my-am-action">
-            <i aria-hidden="true" className="dtable-font dtable-icon-rename"></i><span>{getLocale('Rename')}</span>
+            <DTableIcon symbol="rename" /><span>{getLocale('Rename')}</span>
           </div>
         ),
         value: OPERATION_TYPE.RENAME
@@ -38,7 +39,7 @@ const MobileOperationSheet = ({ onChange, onClose, operations = OPERATION_TYPES 
       _btns.push({
         dom: (
           <div className="my-am-action">
-            <i aria-hidden="true" className="dtable-font dtable-icon-download"></i><span>{getLocale('Download')}</span>
+            <DTableIcon symbol="download" /><span>{getLocale('Download')}</span>
           </div>
         ),
         value: OPERATION_TYPE.DOWNLOAD
@@ -48,7 +49,7 @@ const MobileOperationSheet = ({ onChange, onClose, operations = OPERATION_TYPES 
       _btns.push({
         dom: (
           <div className="my-am-action">
-            <i aria-hidden="true" className="dtable-font dtable-icon-delete"></i><span>{getLocale('Delete')}</span>
+            <DTableIcon symbol="delete" /><span>{getLocale('Delete')}</span>
           </div>
         ),
         value: OPERATION_TYPE.DELETE

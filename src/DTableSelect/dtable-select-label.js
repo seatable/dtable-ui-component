@@ -1,5 +1,6 @@
 import React from 'react';
 import PropTypes from 'prop-types';
+import DTableIcon from '../DTableIcon';
 
 import './dtable-select-label.css';
 
@@ -9,7 +10,7 @@ function DTableSelectLabel({ classname = '', name = '', isSelect = false }) {
       <span>{name}</span>
       {isSelect &&
         <div className='dtable-select-check-icon'>
-          <i className="dtable-font dtable-icon-check"></i>
+          <DTableIcon symbol="check-mark" />
         </div>
       }
     </div>

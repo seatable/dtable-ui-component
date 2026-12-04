@@ -60,7 +60,8 @@
   margin: 0;
 }
 
-.seatable-option-group .dtable-icon-check {
+.seatable-option-group .dtable-icon-check,
+.seatable-option-group .multicolor-icon-check-mark {
   color: var(--bs-icon-color);
 }
 
@@ -89,8 +90,11 @@
 }
 
 .selector-group-select .multiple-check-icon .dtable-icon-check,
+.selector-group-select .multiple-check-icon .multicolor-icon-check-mark,
 .seatable-option-group-selector-multiple-select .multiple-check-icon .dtable-icon-check,
-.selector-group-select .group-check-icon .dtable-icon-check {
+.seatable-option-group-selector-multiple-select .multiple-check-icon .multicolor-icon-check-mark,
+.selector-group-select .group-check-icon .dtable-icon-check,
+.selector-group-select .group-check-icon .multicolor-icon-check-mark {
   font-size: 14px;
 }
 

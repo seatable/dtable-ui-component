@@ -47,7 +47,8 @@
   margin-right: 2px;
 }
 
-.dtable-ui.department-editor-list .department-check-icon .dtable-icon-check-mark {
+.dtable-ui.department-editor-list .department-check-icon .dtable-icon-check-mark,
+.dtable-ui.department-editor-list .department-check-icon .multicolor-icon-check-mark {
   font-size: 12px;
   color: #798d99;
 }
@@ -137,8 +138,11 @@
 }
 
 .department-single-select-formatter .department-avatar-container span,
+.department-single-select-formatter .department-avatar-container .multicolor-icon,
 .selected-option-show .department-avatar-container span,
-.selected-departments.dtable-ui .department-avatar-container span {
+.selected-option-show .department-avatar-container .multicolor-icon,
+.selected-departments.dtable-ui .department-avatar-container span,
+.selected-departments.dtable-ui .department-avatar-container .multicolor-icon {
   font-size: 12px;
   color: #fff;
 }

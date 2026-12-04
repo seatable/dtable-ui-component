@@ -1,6 +1,7 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import { getLocale } from '../../lang';
+import DTableIcon from '../../DTableIcon';
 
 import './index.css';
 
@@ -71,7 +72,7 @@ class PCLinkEditorPopover extends React.Component {
                   <div className="option-name" title={option.name}>{option.name}</div>
                 </div>
                 <div className="option-checked">
-                  {isSelect && <i className="dtable-font dtable-icon-check-mark"></i>}
+                  {isSelect && <DTableIcon symbol="check-mark" />}
                 </div>
               </div>
             );

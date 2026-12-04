@@ -78,7 +78,8 @@
   background: transparent;
 }
 
-.dtable-ui-user-list-container .dtable-ui-collaborator-check-icon .dtable-icon-check {
+.dtable-ui-user-list-container .dtable-ui-collaborator-check-icon .dtable-icon-check,
+.dtable-ui-user-list-container .dtable-ui-collaborator-check-icon .multicolor-icon-check-mark {
   color: var(--bs-icon-color);
   font-size: 14px;
 }
@@ -125,7 +126,8 @@
   margin: 0 -2px 0 2px;
 }
 
-.dtable-ui-user-item .user-remove .dtable-font {
+.dtable-ui-user-item .user-remove .dtable-font,
+.dtable-ui-user-item .user-remove .multicolor-icon {
   display: inline-block;
   font-size: 16px;
   color: #909090;
@@ -133,7 +135,8 @@
   cursor: pointer;
 }
 
-.dtable-ui-user-item .user-remove .dtable-font:hover {
+.dtable-ui-user-item .user-remove .dtable-font:hover,
+.dtable-ui-user-item .user-remove .multicolor-icon:hover {
   color: #666666;
   cursor: pointer;
 }

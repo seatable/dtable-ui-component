@@ -2,6 +2,7 @@ import React, { useMemo } from 'react';
 import PropTypes from 'prop-types';
 import { DEPARTMENT_SELECT_RANGE_MAP } from 'dtable-utils';
 import { DEPARTMENT_SELECT_RANGE_OPTIONS } from '../constants/departments';
+import DTableIcon from '../DTableIcon';
 import { getLocale } from '../lang';
 
 import './index.css';
@@ -31,13 +32,13 @@ function SelectedDepartments({ value, removeDepartment, isShowRemoveIcon = false
       return (
         <div key={`department-${index}`} className='department mr-1'>
           <div className="department-avatar-container d-flex align-items-center justify-content-center">
-            <span className="dtable-font dtable-icon-department-single-selection"></span>
+            <DTableIcon symbol="department-single-select" />
           </div>
           <span className="department-name text-truncate" title={name} aria-label={name}>{name}</span>
           {isShowRemoveIcon &&
             <span className="remove-container">
               <span className="remove-icon" onClick={(event) => removeDepartment(event, content)}>
-                <i className="dtable-font dtable-icon-fork-number department-remove-icon"></i>
+                <DTableIcon symbol="close" className="department-remove-icon" />
               </span>
             </span>
           }
@@ -47,13 +48,13 @@ function SelectedDepartments({ value, removeDepartment, isShowRemoveIcon = false
     return (
       <div key={`department-${index}`} className="department empty-department mr-1">
         <div className="department-avatar-container d-flex align-items-center justify-content-center">
-          <span className="dtable-font dtable-icon-department-single-selection"></span>
+          <DTableIcon symbol="department-single-select" />
         </div>
         <span className="department-name">{getLocale('Deleted_department')}</span>
         {isShowRemoveIcon &&
           <span className="remove-container">
             <span className="remove-icon" onClick={(event) => removeDepartment(event, content)}>
-              <i className="dtable-font dtable-icon-fork-number department-remove-icon"></i>
+              <DTableIcon symbol="close" className="department-remove-icon" />
             </span>
           </span>
         }

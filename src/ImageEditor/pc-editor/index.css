@@ -18,7 +18,8 @@
   flex-direction: row;
 }
 
-.dtable-ui-image-editor-dialog .dtable-icon-return {
+.dtable-ui-image-editor-dialog .dtable-icon-return,
+.dtable-ui-image-editor-dialog .multicolor-icon-arrow-left {
   color: #666666;
   font-size: 14px;
 }

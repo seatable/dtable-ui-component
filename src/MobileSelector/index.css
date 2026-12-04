@@ -5,6 +5,9 @@
 }
 
 .dtable-ui-mobile-selector .am-list-header .mobile-selector-editor-close-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   width: 20px;
   font-size: 16px;
   color: #798d99;

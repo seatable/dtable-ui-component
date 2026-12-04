@@ -1,6 +1,7 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import { KeyCodes } from '../../../constants';
+import DTableIcon from '../../../DTableIcon';
 import { openEmailLink } from '../../../utils/utils';
 
 import './index.css';
@@ -106,7 +107,11 @@ class RowExpandPCEmailEditor extends React.Component {
           value={value}
           onKeyDown={this.onKeyDown}
         />
-        {(value && value.trim()) && <span aria-hidden="true" className="dtable-font dtable-icon-email dtable-ui-row-expand-jump-link" onClick={this.onOpenEmailLink}></span>}
+        {(value && value.trim()) && (
+          <span aria-hidden="true" className="dtable-ui-row-expand-jump-link" onClick={this.onOpenEmailLink}>
+            <DTableIcon symbol="email" />
+          </span>
+        )}
       </div>
     );
   }

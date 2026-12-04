@@ -3,6 +3,7 @@ import PropTypes from 'prop-types';
 import { isNumber, isEmpty, normalizeMapPoint } from 'dtable-utils';
 import toaster from '../../../toaster';
 import Loading from '../../../Loading';
+import DTableIcon from '../../../DTableIcon';
 import { KeyCodes } from '../../../constants';
 import { isValidPosition } from '../../../utils/cell';
 import {
@@ -351,7 +352,9 @@ class MapEditor extends Component {
               <span className="dtable-font dtable-icon-location"></span>
               <span className="ml-2 dtable-ui-geolocation-map-editor-title">{getLocale('Address')}</span>
             </div>
-            <span className="dtable-ui-geolocation-map-editor-screen dtable-font dtable-icon-full-screen" onClick={this.toggleFullScreen}></span>
+            <span className="dtable-ui-geolocation-map-editor-screen" onClick={this.toggleFullScreen}>
+              <DTableIcon symbol="full-screen-dialog" />
+            </span>
           </div>
           <div className="dtable-ui-geolocation-map-editor">
             {!this.readOnly && (
@@ -402,10 +405,10 @@ class MapEditor extends Component {
               </div>
               <div className="dtable-ui-geolocation-zoom-control">
                 <div className="dtable-ui-geolocation-zoom-control-btn" onClick={this.onZoomIn}>
-                  <i aria-hidden="true" className="dtable-font dtable-icon-enlarge"></i>
+                  <DTableIcon symbol="plus-sign" />
                 </div>
                 <div className="dtable-ui-geolocation-zoom-control-btn" onClick={this.onZoomOut}>
-                  <i aria-hidden="true" className="dtable-font dtable-icon-narrow"></i>
+                  <DTableIcon symbol="minus_sign" />
                 </div>
               </div>
             </div>
