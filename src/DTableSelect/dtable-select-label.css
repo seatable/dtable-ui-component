@@ -4,7 +4,8 @@
   text-align: center;
 }
 
-.dtable-select-check-icon .dtable-font {
+.dtable-select-check-icon .dtable-font,
+.dtable-select-check-icon .multicolor-icon {
   font-size: 14px;
   color: var(--bs-icon-color);
 }

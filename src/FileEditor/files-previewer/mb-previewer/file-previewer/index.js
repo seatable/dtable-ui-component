@@ -3,6 +3,7 @@ import PropTypes from 'prop-types';
 import { getFileUploadTime, bytesToSize } from '../../../utils';
 import { getFileThumbnailInfo } from '../../../../utils/url';
 import MobileOperationSheet, { OPERATION_TYPE } from '../../../../MobileOperationSheet';
+import DTableIcon from '../../../../DTableIcon';
 
 class FilePreviewer extends React.Component {
 
@@ -91,7 +92,7 @@ class FilePreviewer extends React.Component {
             </div>
           </div>
           <div className="dtable-ui-file-editor-previewer-operation" onClick={this.openOperationSheet}>
-            <i aria-hidden="true" className="dtable-font dtable-icon-more-level"></i>
+            <DTableIcon symbol="more" />
           </div>
         </div>
         {showOperationSheet && (

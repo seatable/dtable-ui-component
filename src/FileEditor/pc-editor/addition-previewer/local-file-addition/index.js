@@ -5,6 +5,7 @@ import DTableToolTip from '../../../../DTableToolTip';
 import Progress from '../../../../UploadProgress';
 import { getFileThumbnailInfo } from '../../../../utils/url';
 import FileUploader from '../../../../FileUploader';
+import DTableIcon from '../../../../DTableIcon';
 import { getLocale } from '../../../../lang';
 
 import './index.css';
@@ -193,7 +194,7 @@ class LocalFileAddition extends React.Component {
     ) : (
       <div className="dtable-ui-image-add-box">
         <div className={`dtable-ui-image-add-button ${isFileTipShow ? 'dtable-ui-image-wrapper-drop-active' : ''}`}>
-          <i aria-hidden="true" className="dtable-font dtable-icon-add-table"></i>
+          <DTableIcon symbol="plus-sign" />
           <span className="dtable-ui-image-add-span">{getLocale('Upload')}</span>
         </div>
       </div>

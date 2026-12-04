@@ -15,12 +15,19 @@ const isReactComponent = (value) => (
   typeof value === 'function' || (typeof value === 'object' && value !== null && Boolean(value.$$typeof))
 );
 
+const isJestSvgFilenameStub = (mod) => (
+  typeof mod.default === 'string' &&
+  /^[a-z0-9_-]+\.svg$/i.test(mod.default) &&
+  typeof process !== 'undefined' &&
+  Boolean(process.env && process.env.JEST_WORKER_ID)
+);
+
 const resolveSvgComponent = (mod) => {
   if (!mod) return null;
   if (isReactComponent(mod)) return mod;
   if (isReactComponent(mod.default)) return mod.default;
   if (typeof mod.default === 'string' && isReactComponent(mod.ReactComponent)) {
-    return FallbackSvgComponent;
+    return isJestSvgFilenameStub(mod) ? FallbackSvgComponent : mod.ReactComponent;
   }
   return null;
 };

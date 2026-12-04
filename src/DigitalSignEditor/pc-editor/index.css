@@ -16,7 +16,8 @@
   border-bottom: 1px solid #ededed;
 }
 
-.dtable-ui-digital-sign-editor-header .dtable-font {
+.dtable-ui-digital-sign-editor-header .dtable-font,
+.dtable-ui-digital-sign-editor-header .multicolor-icon {
   color: #aaa;
 }
 
@@ -53,13 +54,15 @@
   cursor: pointer;
 }
 
-.dtable-ui-digital-sign-editor-operations .dtable-icon-clear-format {
+.dtable-ui-digital-sign-editor-operations .dtable-icon-clear-format,
+.dtable-ui-digital-sign-editor-operations .multicolor-icon-clear {
   color: #888;
   margin-right: 0.25rem;
   font-size: 14px;
 }
 
-.dtable-ui-digital-sign-editor-operations .btn-clear-dtable-ui-digital-sign:hover .dtable-icon-clear-format {
+.dtable-ui-digital-sign-editor-operations .btn-clear-dtable-ui-digital-sign:hover .dtable-icon-clear-format,
+.dtable-ui-digital-sign-editor-operations .btn-clear-dtable-ui-digital-sign:hover .multicolor-icon-clear {
   color: #666;
 }
 

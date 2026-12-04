@@ -117,7 +117,8 @@
   font-weight: 500;
 }
 
-.dtable-ui-mobile-geolocation-map-selection-editor .dtable-ui-mobile-geolocation-map-editor-label .dtable-icon-x {
+.dtable-ui-mobile-geolocation-map-selection-editor .dtable-ui-mobile-geolocation-map-editor-label .dtable-icon-x,
+.dtable-ui-mobile-geolocation-map-selection-editor .dtable-ui-mobile-geolocation-map-editor-label .multicolor-icon-close {
   position: absolute;
   right: 10px;
   top: 5px;

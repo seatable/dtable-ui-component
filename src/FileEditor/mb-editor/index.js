@@ -4,6 +4,7 @@ import ActivityIndicator from '../../ActivityIndicator';
 import MobileFullScreenPage from '../../MobileFullScreenPage';
 import FilesPreviewer from '../files-previewer';
 import MobileUpload from '../../MobileUpload';
+import DTableIcon from '../../DTableIcon';
 import toaster from '../../toaster';
 import { isIPhone, isQQBuiltInBrowser, getErrorMsg } from '../../utils/utils';
 import { getLocale } from '../../lang';
@@ -97,7 +98,7 @@ const MBFileEditor = ({ value: oldValue, column, config, onToggle, onCommit, upl
   return (
     <MobileFullScreenPage className="dtable-ui-mobile-file-editor" >
       <Header onLeftClick={onToggle}>
-        <i aria-hidden="true" className="dtable-font dtable-icon-return"></i>
+        <DTableIcon symbol="arrow-left" />
         <>{column.name}</>
       </Header>
       <Body>

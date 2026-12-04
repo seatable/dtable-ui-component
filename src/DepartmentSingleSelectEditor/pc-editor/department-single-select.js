@@ -161,7 +161,7 @@ class DepartmentSingleSelect extends Component {
             </span>
             {isChecked &&
               <span className="department-check-icon">
-                <i className="dtable-font dtable-icon-check-mark"></i>
+                <DTableIcon symbol="check-mark" />
               </span>
             }
           </div>

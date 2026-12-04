@@ -5,6 +5,7 @@ import { CellType, FORMULA_RESULT_TYPE, getFormulaDisplayString, getColumnType, 
 import BaseFormatterConfig from '../../formatterConfig/base-formatter-config';
 import TextFormatter from '../../TextFormatter';
 import PhoneNumberLink from '../../PhoneNumberLink';
+import DTableIcon from '../../DTableIcon';
 import {
   isArrayFormatColumn, isSimpleCellFormatter, convertValueToDtableLongTextValue,
 } from '../../FormulaFormatter/utils';
@@ -123,10 +124,14 @@ export default class RowExpandFormulaFormatter extends React.Component {
               key={`formula-formatter-content-item-${index}`}
             >
               {!!formulaUrl &&
-                <span aria-hidden="true" className="dtable-font dtable-icon-url formula-url-link row-expand-jump-link-btn" onClick={this.onOpenUrlLink.bind(this, formulaUrl)}></span>
+                <span aria-hidden="true" className="formula-url-link row-expand-jump-link-btn" onClick={this.onOpenUrlLink.bind(this, formulaUrl)}>
+                  <DTableIcon symbol="url-filled" />
+                </span>
               }
               {!!formulaEmail &&
-                <span aria-hidden="true" className="dtable-font dtable-icon-email formula-email-link row-expand-jump-link-btn" onClick={this.onOpenEmailLink.bind(this, formulaEmail)}></span>
+                <span aria-hidden="true" className="formula-email-link row-expand-jump-link-btn" onClick={this.onOpenEmailLink.bind(this, formulaEmail)}>
+                  <DTableIcon symbol="email" />
+                </span>
               }
               {!!formulaPhoneNumber &&
                 <PhoneNumberLink phoneNumber={formulaPhoneNumber} className="row-expand-jump-link-btn" />

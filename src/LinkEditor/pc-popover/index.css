@@ -48,7 +48,8 @@
   text-align: center;
 }
 
-.dtable-ui-link-editor-popover .option-checked .dtable-font {
+.dtable-ui-link-editor-popover .option-checked .dtable-font,
+.dtable-ui-link-editor-popover .option-checked .multicolor-icon {
   font-size: 12px;
   color: #798d99;
 }

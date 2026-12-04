@@ -149,7 +149,10 @@
   transform: translate(-50%, 6px) scale(0.8);
 }
 
-.longtext-formatter-links-container .dtable-font, .longtext-formatter-check-list-container .dtable-font {
+.longtext-formatter-links-container .dtable-font,
+.longtext-formatter-links-container .multicolor-icon,
+.longtext-formatter-check-list-container .dtable-font,
+.longtext-formatter-check-list-container .multicolor-icon {
   margin-right: 4px;
   font-size: 12px;
 }

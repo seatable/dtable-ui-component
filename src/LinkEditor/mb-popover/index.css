@@ -78,7 +78,8 @@
     border-radius: 3px;
   }
 
-  .dtable-ui-mb-link-editor-body .mb-link-option-item .dtable-font {
+  .dtable-ui-mb-link-editor-body .mb-link-option-item .dtable-font,
+  .dtable-ui-mb-link-editor-body .mb-link-option-item .multicolor-icon {
     font-size: 12px;
     color: #798d99;
   }

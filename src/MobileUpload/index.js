@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useMemo, useRef } from 'react';
 import PropTypes from 'prop-types';
 import ActionSheet from '../ActionSheet';
+import DTableIcon from '../DTableIcon';
 import { getLocale } from '../lang';
 
 import './index.css';
@@ -20,7 +21,7 @@ const MobileUpload = ({ type = 'file', onChange, onClose }) => {
         <span>{getLocale('Take_a_photo')}</span><i aria-hidden="true" className="dtable-font dtable-icon-camera" style={iconStyle}></i>
       </div>,
       <div className="my-am-action d-flex justify-content-between">
-        <span>{getLocale('Browse_documents')}</span><i aria-hidden="true" className="dtable-font dtable-icon-more-level" style={iconStyle}></i>
+        <span>{getLocale('Browse_documents')}</span><DTableIcon symbol="more" style={iconStyle} />
       </div>,
       <div className="my-am-action d-flex justify-content-center">{getLocale('Cancel')}</div>,
     ];
@@ -32,7 +33,7 @@ const MobileUpload = ({ type = 'file', onChange, onClose }) => {
         <span>{getLocale('Take_a_video')}</span><i aria-hidden="true" className="dtable-font dtable-icon-camera" style={iconStyle}></i>
       </div>,
       <div className="my-am-action d-flex justify-content-between">
-        <span>{getLocale('Browse_documents')}</span><i aria-hidden="true" className="dtable-font dtable-icon-more-level" style={iconStyle}></i>
+        <span>{getLocale('Browse_documents')}</span><DTableIcon symbol="more" style={iconStyle} />
       </div>,
       <div className="my-am-action d-flex justify-content-center">{getLocale('Cancel')}</div>
     ];

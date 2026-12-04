@@ -22,7 +22,7 @@ const Header = ({ title, columns, row, onToggle, copyURL, children }) => {
       className="d-print-none dtable-ui-row-expand-header"
       close={(
         <div className="dtable-ui-row-expand-header-right-btns">
-          {copyURL && (<IconButton icon="url" onClick={() => copyURL()} aria-label={getLocale('Get_URL')} title={getLocale('Get_URL')} />)}
+          {copyURL && (<IconButton icon="link" onClick={() => copyURL()} aria-label={getLocale('Get_URL')} title={getLocale('Get_URL')} />)}
           {children}
           <IconButton icon="x" onClick={onToggle} title={getLocale('Close_expanded_record')} aria-label={getLocale('Close_expanded_record')} />
         </div>

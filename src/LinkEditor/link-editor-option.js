@@ -1,5 +1,6 @@
 import React from 'react';
 import PropTypes from 'prop-types';
+import DTableIcon from '../DTableIcon';
 
 const propTypes = {
   option: PropTypes.object.isRequired,
@@ -74,7 +75,7 @@ class LinkEditorOption extends React.Component {
         </div>
         {isShowRemoveIcon && (
           <div className="option-remove" style={operationStyle} onClick={this.onDeleteOption}>
-            <i className="dtable-font dtable-icon-fork-number" style={{ fontSize: '12px', lineHeight: '20px' }}></i>
+            <DTableIcon symbol="close" style={{ fontSize: '12px', lineHeight: '20px' }} />
           </div>
         )}
       </div>

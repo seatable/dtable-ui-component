@@ -53,7 +53,8 @@
   margin-left: 5px;
 }
 
-.dtable-ui-image-icons-choice .image-icon .dtable-font {
+.dtable-ui-image-icons-choice .image-icon .dtable-font,
+.dtable-ui-image-icons-choice .image-icon .multicolor-icon {
   font-size: 12px;
   transform: scale(0.7);
 }

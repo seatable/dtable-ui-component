@@ -1,9 +1,11 @@
 import React from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
 import PropTypes from 'prop-types';
 import { Modal } from 'reactstrap';
 import { isEmptyObject } from 'dtable-utils';
 import toaster from '../../../../toaster';
 import Loading from '../../../../Loading';
+import DTableIcon from '../../../../DTableIcon';
 import { KeyCodes } from '../../../../constants';
 import { isValidPosition } from '../../../../utils/cell';
 import { MAP_TYPES, getInitCenter, loadMapSource, getMapInfo, locateCurrentPosition } from '../../../map-editor-utils';
@@ -167,10 +169,10 @@ class LargeMapSelectionEditorDialog extends React.Component {
       return (
         `
           <div class='dtable-ui-selection-label-content' id='dtable-ui-selection-label-content'>
-            <i class='dtable-font dtable-icon-down3'></i>
+            ${renderToStaticMarkup(<DTableIcon symbol="arrow-down-b" />)}
             <span class='label-title text-truncate' title=${title}>${title}</span>
             ${tagContent && `<span class='label-tag'>${tagContent}</span>`}
-            <span class='dtable-font dtable-icon-x' id='selection-label-close'></span>
+            ${renderToStaticMarkup(<DTableIcon symbol="close" id="selection-label-close" />)}
             <span class='label-address-tip'>${getLocale('Address')}</span>
             <span class='label-address text-truncate' title=${address}>${address}</span>
             <div class='label-submit btn btn-primary' id='selection-label-submit'>${getLocale('Fill_in')}</div>
@@ -181,8 +183,8 @@ class LargeMapSelectionEditorDialog extends React.Component {
       return (
         `
           <div class='dtable-ui-selection-label-content simple' id='dtable-ui-selection-label-content'>
-            <i class='dtable-font dtable-icon-down3'></i>
-            <span class='dtable-font dtable-icon-x' id='selection-label-close'></span>
+            ${renderToStaticMarkup(<DTableIcon symbol="arrow-down-b" />)}
+            ${renderToStaticMarkup(<DTableIcon symbol="close" id="selection-label-close" />)}
             <span class='label-address text-truncate simple' title=${address}>${address}</span>
             <div class='label-submit btn btn-primary' id='selection-label-submit'>${getLocale('Fill_in')}</div>
           </div>
@@ -337,7 +339,9 @@ class LargeMapSelectionEditorDialog extends React.Component {
             <span className='dtable-font dtable-icon-location'></span>
             <span className='ml-2 dtable-ui-geolocation-map-editor-title'>{getLocale('Address')}</span>
           </div>
-          <span className='dtable-ui-geolocation-map-editor-screen dtable-font dtable-icon-full-screen' onClick={this.toggle}></span>
+          <span className="dtable-ui-geolocation-map-editor-screen" onClick={this.toggle}>
+            <DTableIcon symbol="full-screen-dialog" />
+          </span>
         </div>
         <div className='dtable-ui-geolocation-map-editor-large selection-editor-large' onClick={this.handlerClick}>
           {!this.readOnly &&
@@ -352,9 +356,9 @@ class LargeMapSelectionEditorDialog extends React.Component {
                   placeholder={getLocale('Please_enter_the_address')}
                   autoFocus
                 />
-                {inputValue && <span className="clear-search-numerical dtable-font dtable-icon-x-" onClick={this.clearSearchNumerical}></span>}
+                {inputValue && <DTableIcon symbol="close-circle-filled" className="clear-search-numerical" onClick={this.clearSearchNumerical} />}
                 <span className="dtable-ui-geolocation-search-selection-editor" onClick={this.onSearch}>
-                  <i className='dtable-font dtable-icon-search'></i>
+                  <DTableIcon symbol="search" />
                 </span>
               </div>
             </div>
@@ -374,10 +378,10 @@ class LargeMapSelectionEditorDialog extends React.Component {
             </div>
             <div className='dtable-ui-geolocation-zoom-control'>
               <div className='dtable-ui-geolocation-zoom-control-btn' onClick={this.onZoomIn}>
-                <i aria-hidden="true" className="dtable-font dtable-icon-enlarge"></i>
+                <DTableIcon symbol="plus-sign" />
               </div>
               <div className='dtable-ui-geolocation-zoom-control-btn' onClick={this.onZoomOut}>
-                <i aria-hidden="true" className="dtable-font dtable-icon-narrow"></i>
+                <DTableIcon symbol="minus_sign" />
               </div>
             </div>
           </div>

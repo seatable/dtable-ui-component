@@ -3,6 +3,7 @@ import PropTypes from 'prop-types';
 import classnames from 'classnames';
 import ClickOutside from '../ClickOutside';
 import DTableCustomizeSearchInput from '../DTableCustomizeSearchInput';
+import DTableIcon from '../DTableIcon';
 import Option from './option';
 import KeyCodes from './KeyCodes';
 
@@ -168,7 +169,7 @@ class SelectOptionGroup extends Component {
           disableHover={this.state.disableHover}
         >
           <div className='select-label'>{opt.label}</div>
-          {isSelected && <i className="dtable-font dtable-icon-check seatable-check-color"/>}
+          {isSelected && <DTableIcon symbol="check-mark" className="seatable-check-color" />}
         </Option>
       );
     });

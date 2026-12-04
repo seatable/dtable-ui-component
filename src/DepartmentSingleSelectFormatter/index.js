@@ -1,6 +1,7 @@
 import React from 'react';
 import classnames from 'classnames';
 import PropTypes from 'prop-types';
+import DTableIcon from '../DTableIcon';
 import { getLocale } from '../lang';
 
 import './index.css';
@@ -24,7 +25,7 @@ function DepartmentSingleSelectFormatter(props) {
       className={classnames('dtable-ui cell-formatter-container department-single-select-formatter text-truncate', containerClassName)}
     >
       <div className="department-avatar-container d-flex align-items-center justify-content-center">
-        <span className="dtable-font dtable-icon-department-single-selection"></span>
+        <DTableIcon symbol="department-single-select" />
       </div>
       <span className="department-name text-truncate">{name}</span>
     </div>

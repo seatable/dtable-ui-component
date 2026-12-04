@@ -89,7 +89,8 @@
   text-align: center;
 }
 
-.dtable-ui-participants-editor .dtable-ui-participants-editor-participants-container .dtable-ui-participant-check-icon .dtable-font {
+.dtable-ui-participants-editor .dtable-ui-participants-editor-participants-container .dtable-ui-participant-check-icon .dtable-font,
+.dtable-ui-participants-editor .dtable-ui-participants-editor-participants-container .dtable-ui-participant-check-icon .multicolor-icon {
   font-size: 12px;
   color: #798d99;
 }

@@ -13,10 +13,11 @@
   overflow: hidden;
 }
 
-.multicolor-icon-arrow-down-b,
-.multicolor-icon-arrow-up-b,
-.multicolor-icon-arrow-right-b,
-.multicolor-icon-arrow-left-b {
+.multicolor-icon.multicolor-icon-arrow-down,
+.multicolor-icon.multicolor-icon-arrow-down-b,
+.multicolor-icon.multicolor-icon-arrow-up-b,
+.multicolor-icon.multicolor-icon-arrow-right-b,
+.multicolor-icon.multicolor-icon-arrow-left-b {
   font-size: 12px;
 }
 
