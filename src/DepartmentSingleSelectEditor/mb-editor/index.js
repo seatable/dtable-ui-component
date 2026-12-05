@@ -45,7 +45,7 @@ const MBDepartmentSingleSelectEditor = ({
   const onDepartmentClick = useCallback((event, department) => {
     event.preventDefault();
     const { id, hasChild } = department;
-    if (event.target && event.target.className.indexOf('am-list-arrow') > -1) {
+    if (event.target && event.target.classList?.contains('am-list-arrow')) {
       if (!hasChild) return;
       setParentId(id);
       return;

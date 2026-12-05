@@ -61,7 +61,8 @@ svg.multicolor-icon.seatable-icon-btn {
   vertical-align: -0.125em;
 }
 
-.seatable-icon-btn.disabled .multicolor-icon {
+.seatable-icon-btn.disabled .multicolor-icon,
+.multicolor-icon.seatable-icon-btn.disabled {
   color: var(--bs-icon-disabled-color) !important;
   fill: var(--bs-icon-disabled-color) !important;
 }
@@ -89,4 +90,9 @@ svg.multicolor-icon:focus:not(:focus-visible) {
 
 .multicolor-icon.dtable-column-icon {
   font-size: inherit;
+}
+
+.multicolor-icon.hide,
+.seatable-icon-btn.hide {
+  display: none !important;
 }
