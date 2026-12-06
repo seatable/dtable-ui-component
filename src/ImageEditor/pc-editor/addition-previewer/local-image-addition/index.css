@@ -16,7 +16,8 @@
   padding: 16px 10px 0;
 }
 
-.dtable-ui-image-add-box .dtable-ui-image-add-button i {
+.dtable-ui-image-add-box .dtable-ui-image-add-button i,
+.dtable-ui-image-add-box .dtable-ui-image-add-button .multicolor-icon {
   color: #999;
   font-size: 25px;
 }

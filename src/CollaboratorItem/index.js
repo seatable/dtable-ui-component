@@ -1,6 +1,7 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import classnames from 'classnames';
+import DTableIcon from '../DTableIcon';
 
 import './index.css';
 
@@ -37,7 +38,7 @@ class CollaboratorItem extends React.Component {
         <span className="collaborator-name">{collaborator.name}</span>
         {enableDeleteCollaborator && (
           <span className="collaborator-remove" onClick={this.onDeleteCollaborator}>
-            <i className="dtable-font dtable-icon-fork-number"></i>
+            <DTableIcon symbol="close" />
           </span>
         )}
       </div>

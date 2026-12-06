@@ -2,6 +2,7 @@ import React, { Fragment } from 'react';
 import PropTypes from 'prop-types';
 import classnames from 'classnames';
 import DTableToolTip from '../../DTableToolTip';
+import DTableIcon from '../../DTableIcon';
 import {
   CellType,
   COLLABORATOR_COLUMN_TYPES,
@@ -49,7 +50,6 @@ const propTypes = {
   collaborators: PropTypes.array,
   errMsg: PropTypes.string,
   firstDayOfWeek: PropTypes.string,
-  useNewIcon: PropTypes.bool,
 };
 
 
@@ -678,7 +678,7 @@ class FilterItem extends React.Component {
     }
     return (
       <div className="ml-2">
-        <span ref={this.invalidFilterTip} className="dtable-font dtable-icon-exclamation-triangle invalid-filter"></span>
+        <DTableIcon ref={this.invalidFilterTip} symbol="exclamation-triangle-filled" className="invalid-filter" />
         <DTableToolTip
           target={this.invalidFilterTip}
           placement='bottom'
@@ -691,9 +691,9 @@ class FilterItem extends React.Component {
 
   render() {
     const { filterPredicateOptions, filterTermModifierOptions } = this;
-    const { filter, filterColumn, filterColumnOptions, readOnly, useNewIcon } = this.props;
+    const { filter, filterColumn, filterColumnOptions, readOnly } = this.props;
     const { filter_predicate, filter_term_modifier } = filter;
-    const activeColumn = FilterItemUtils.generatorColumnOption(filterColumn, useNewIcon);
+    const activeColumn = FilterItemUtils.generatorColumnOption(filterColumn);
     const activePredicate = FilterItemUtils.generatorPredicateOption(filter_predicate, true);
     let activeTermModifier = null;
     let _isCheckboxColumn = false;
@@ -716,7 +716,7 @@ class FilterItem extends React.Component {
       <div className="filter-item">
         {!readOnly && (
           <div className="delete-filter seatable-icon-btn" onClick={this.onDeleteFilter}>
-            <i className="dtable-font dtable-icon-fork-number"></i>
+            <DTableIcon symbol="close" />
           </div>
         )}
         <div className="condition">
@@ -761,7 +761,7 @@ class FilterItem extends React.Component {
             </div>
             {showToolTip &&
               <div className="ml-2">
-                <span ref={this.filterToolTip} id="filter_tool_tip" aria-hidden="true" className="dtable-font dtable-icon-exclamation-triangle" style={{ color: '#FFC92C' }}></span>
+                <DTableIcon ref={this.filterToolTip} id="filter_tool_tip" symbol="exclamation-triangle-filled" color="#FFC92C" />
                 <DTableToolTip placement="bottom" target={this.filterToolTip} >
                   {getLocale('filter_tip_message')}
                 </DTableToolTip>

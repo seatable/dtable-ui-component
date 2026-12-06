@@ -41,7 +41,8 @@
   text-align: center;
 }
 
-.dtable-ui-collaborator-editor-container .collaborator-checked .dtable-font {
+.dtable-ui-collaborator-editor-container .collaborator-checked .dtable-font,
+.dtable-ui-collaborator-editor-container .collaborator-checked .multicolor-icon {
   font-size: 12px;
   color: #798d99;
 }

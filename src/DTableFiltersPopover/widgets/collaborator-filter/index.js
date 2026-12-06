@@ -2,6 +2,7 @@ import React, { Component, Fragment } from 'react';
 import PropTypes from 'prop-types';
 import { FILTER_PREDICATE_TYPE } from 'dtable-utils';
 import DTableCustomizeSelect from '../../../DTableCustomizeSelect';
+import DTableIcon from '../../../DTableIcon';
 import { getLocale } from '../../../lang';
 
 const propTypes = {
@@ -80,7 +81,7 @@ class CollaboratorFilter extends Component {
           </span>
           <span className="remove-container">
             <span className="remove-icon" onClick={(e) => { this.onClick(e, collaborator); }}>
-              <i className="dtable-font dtable-icon-fork-number"></i>
+              <DTableIcon symbol="close" />
             </span>
           </span>
         </div>

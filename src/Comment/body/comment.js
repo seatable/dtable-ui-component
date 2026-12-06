@@ -5,6 +5,7 @@ import { processor } from '@seafile/seafile-editor';
 import ImagePreviewerLightbox from '../../ImagePreviewerLightbox';
 import DTableDropdownMenu from '../../DTableDropdownMenu';
 import DTableDropdownItem from '../../DTableDropdownItem';
+import DTableIcon from '../../DTableIcon';
 import { getLocale } from '../../lang';
 
 class Comment extends PureComponent {
@@ -134,7 +135,7 @@ class Comment extends PureComponent {
                 aria-label={moreOperationsText}
                 aria-expanded={this.state.dropdownOpen}
               >
-                <i className="dtable-font dtable-icon-more-level" title={moreOperationsText} aria-label={moreOperationsText}></i>
+                <DTableIcon symbol="more" title={moreOperationsText} aria-label={moreOperationsText} />
               </DropdownToggle>
               <DTableDropdownMenu className="dtable-ui-comment-dropdown-list">
                 {(!comment.resolved && onResolve) && (
@@ -147,7 +148,7 @@ class Comment extends PureComponent {
                 {(comment.author === username && onDelete) && (
                   <DTableDropdownItem
                     onClick={(event) => onDelete(event, comment.id)}
-                    icon={<span className="comment-icon dtable-font dtable-icon-delete"></span>}
+                    icon={<DTableIcon symbol="delete" className="comment-icon" />}
                     content={getLocale('Delete')}
                   />
                 )}

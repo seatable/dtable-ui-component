@@ -36,7 +36,8 @@
   cursor: pointer;
 }
 
-.dtable-ui-row-expand-select-options .dtable-ui-multiple-select-option .dtable-ui-select-option-remove .dtable-font {
+.dtable-ui-row-expand-select-options .dtable-ui-multiple-select-option .dtable-ui-select-option-remove .dtable-font,
+.dtable-ui-row-expand-select-options .dtable-ui-multiple-select-option .dtable-ui-select-option-remove .multicolor-icon {
   display: inline-block;
   font-size: 12px;
   color: #999;

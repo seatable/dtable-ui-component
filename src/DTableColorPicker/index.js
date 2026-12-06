@@ -230,7 +230,7 @@ const DTableColorPicker = forwardRef(({ onToggle, popoverStyle, color = '#ffffff
               >
                 <span className="colorinput-color d-flex align-items-center justify-content-center" style={{ backgroundColor: color }}>
                   {color === `${rgbaToHex(value)}` && alphaVal === 100 &&
-                    <i className="dtable-icon-color-check dtable-font dtable-icon-check-mark"></i>
+                    <DTableIcon symbol="check-mark" className="dtable-icon-color-check" />
                   }
                 </span>
               </div>

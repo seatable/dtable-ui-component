@@ -11,7 +11,7 @@ const stripTrailingEllipsis = (text) => {
 
 class FilterItemUtils {
 
-  static generatorColumnOption(column, useNewIcon) {
+  static generatorColumnOption(column) {
     if (!column) return null;
     const { name } = column;
     return {
@@ -19,7 +19,7 @@ class FilterItemUtils {
       label: (
         <Fragment>
           <span className="filter-header-icon">
-            <DTableColumnIcon column={column} useNewIcon={useNewIcon} />
+            <DTableColumnIcon column={column} />
           </span>
           <span className='select-option-name' title={name} aria-label={name} >
             {name}

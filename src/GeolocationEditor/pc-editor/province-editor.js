@@ -3,6 +3,7 @@ import PropTypes from 'prop-types';
 import DtableSearchInput from '../../DTableSearchInput';
 import { KeyCodes } from '../../constants';
 import Loading from '../../Loading';
+import DTableIcon from '../../DTableIcon';
 import { getLocale } from '../../lang';
 
 const propTypes = {
@@ -169,7 +170,9 @@ class ProvinceEditor extends Component {
           onMouseLeave={() => this.onMenuMouseLeave(index)}
         >
           <span className="province-name">{item.name}</span>
-          <span className={`icon ${value === item.name ? 'province-selected-icon dtable-font dtable-icon-check-mark' : ''}`}></span>
+          <span className={`icon ${value === item.name ? 'province-selected-icon' : ''}`}>
+            {value === item.name && <DTableIcon symbol="check-mark" />}
+          </span>
         </div>
       );
     });

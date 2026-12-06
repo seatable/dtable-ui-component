@@ -20,7 +20,8 @@ html:not([data-scale]) .dtable-ui-mobile-action-sheet .am-action-sheet-button-li
   align-items: center;
 }
 
-.dtable-ui-mobile-action-sheet .am-action-sheet-button-list .am-action-sheet-button-list-item .dtable-font {
+.dtable-ui-mobile-action-sheet .am-action-sheet-button-list .am-action-sheet-button-list-item .dtable-font,
+.dtable-ui-mobile-action-sheet .am-action-sheet-button-list .am-action-sheet-button-list-item .multicolor-icon {
   color: #888;
   font-size: 20px;
   margin-right: 16px;

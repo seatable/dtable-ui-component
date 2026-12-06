@@ -3,6 +3,7 @@ import PropTypes from 'prop-types';
 import { Input } from 'reactstrap';
 import { KeyCodes } from '../../constants';
 import Loading from '../../Loading';
+import DTableIcon from '../../DTableIcon';
 import { getLocale } from '../../lang';
 
 const propTypes = {
@@ -192,7 +193,9 @@ class CountryEditor extends Component {
           aria-label={country}
           onClick={() => this.onClick(country)}
         >
-          <span className={`icon ${value === country ? 'dtable-font dtable-icon-check-mark' : ''}`}></span>
+          <span className="icon">
+            {value === country && <DTableIcon symbol="check-mark" />}
+          </span>
           <span className="country-name">{country}</span>
         </div>
       );

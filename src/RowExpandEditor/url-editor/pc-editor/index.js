@@ -1,6 +1,7 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import toaster from '../../../toaster';
+import DTableIcon from '../../../DTableIcon';
 import { normalizeUrl, openUrlLink } from '../../../utils/utils';
 import { KeyCodes } from '../../../constants';
 import { getLocale } from '../../../lang';
@@ -113,7 +114,11 @@ class RowExpandPCUrlEditor extends React.Component {
           value={value || ''}
           onKeyDown={this.onKeyDown}
         />
-        {(value && value.trim()) && <span aria-hidden="true" className="dtable-font dtable-icon-url dtable-ui-row-expand-jump-link" onClick={this.onOpenUrlLink}></span>}
+        {(value && value.trim()) && (
+          <span aria-hidden="true" className="dtable-ui-row-expand-jump-link" onClick={this.onOpenUrlLink}>
+            <DTableIcon symbol="url-filled" />
+          </span>
+        )}
       </div>
     );
   }

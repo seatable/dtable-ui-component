@@ -4,6 +4,7 @@ import { Input } from 'reactstrap';
 import { getImageThumbnailUrl } from 'dtable-utils';
 import Progress from '../../../../UploadProgress';
 import FileUploader from '../../../../FileUploader';
+import DTableIcon from '../../../../DTableIcon';
 import { getLocale } from '../../../../lang';
 
 import './index.css';
@@ -193,7 +194,7 @@ class LocalImageAddition extends React.Component {
       editorContent = (
         <div className="dtable-ui-image-add-box">
           <div className={`dtable-ui-image-add-button ${isImageTipShow ? 'dtable-ui-image-wrapper-drop-active' : ''}`}>
-            <i aria-hidden="true" className="dtable-font dtable-icon-add-table"></i>
+            <DTableIcon symbol="plus-sign" />
             <span className="dtable-ui-image-add-span">{getLocale('Upload')}</span>
           </div>
         </div>

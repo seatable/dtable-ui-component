@@ -4,6 +4,7 @@ import { Popover } from 'reactstrap';
 import { searchCollaborators } from 'dtable-utils';
 import { getLocale } from '../../../../lang';
 import CollaboratorItem from '../../../../CollaboratorItem';
+import DTableIcon from '../../../../DTableIcon';
 
 import './index.css';
 
@@ -101,7 +102,7 @@ class ParticipantSelect extends Component {
                 <span className="dtable-ui-participant-name text-truncate">{participant.name}</span>
               </div>
               <div className="dtable-ui-participant-check-icon">
-                {selectedIndex > -1 && <i aria-hidden="true" className="dtable-font dtable-icon-check-mark"></i>}
+                {selectedIndex > -1 && <DTableIcon symbol="check-mark" />}
               </div>
             </div>
           </div>

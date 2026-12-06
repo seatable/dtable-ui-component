@@ -1,6 +1,7 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import classnames from 'classnames';
+import DTableIcon from '../../DTableIcon';
 import { getTrimmedString } from '../../utils/editor-utils';
 import { openEmailLink } from '../../utils/utils';
 
@@ -24,7 +25,9 @@ class RowExpandEmailFormatter extends React.Component {
       <div className={classname}>
         <span className="email-formatter-value row-expand-jump-link-value text-truncate">{value}</span>
         {getTrimmedString(value) &&
-          <span className="dtable-font dtable-icon-email row-expand-jump-link-btn" onClick={this.onOpenEmailLink}></span>
+          <span className="row-expand-jump-link-btn" onClick={this.onOpenEmailLink}>
+            <DTableIcon symbol="email" />
+          </span>
         }
       </div>
     );

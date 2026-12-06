@@ -1,6 +1,7 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import List from '../../List';
+import DTableIcon from '../../DTableIcon';
 
 import './index.css';
 
@@ -13,7 +14,7 @@ const Option = ({ isSelected, children, onChange }) => {
           {children}
         </span>
         <span className="dtable-ui-mobile-selector-option-check-btn">
-          {isSelected && (<i aria-hidden="true" className="dtable-font dtable-icon-check-mark"></i>)}
+          {isSelected && (<DTableIcon symbol="check-mark" />)}
         </span>
       </div>
     </List.Item>

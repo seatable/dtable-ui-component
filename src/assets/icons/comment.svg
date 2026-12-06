@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="32px" height="32px" viewBox="0 0 32 32" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <title>comment</title>
+    <g id="comment" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="context-comment" transform="translate(1.500000, 1.050000)" fill="currentColor">
+            <path d="M23.50099,0 C26.53829,0 29.00099,2.4626 29.00099,5.5 L29.00099,20.5 C29.00069,23.53719 26.53819,25.99969 23.50099,26 L15.85259,26 L8,29.92579 L8,26 L5.5,26 C2.4626,26 0,23.53739 0,20.5 L0,5.5 C0,2.46243 2.46244,0 5.5,0 L23.50099,0 Z M5.5,3 C4.11929,3 3,4.11929 3,5.5 L3,20.5 C3.00027,21.88049 4.11945,23 5.5,23 L10.99999,23 L10.99999,25.07129 L15.14549,23 L23.50099,23 C24.88129,22.99969 26.00069,21.88029 26.00099,20.5 L26.00099,5.5 C26.00099,4.11945 24.88149,3.00026 23.50099,3 L5.5,3 Z" id="形状"></path>
+        </g>
+    </g>
+</svg>

@@ -8,6 +8,7 @@ import FilterItemUtils from '../utils/filter-item-utils';
 import { SUPPORT_CONJUNCTIONS } from '../constants';
 import { getDefaultFilter } from '../utils';
 import CommonAddTool from '../../DTableCommonAddTool';
+import DTableIcon from '../../DTableIcon';
 import { getLocale } from '../../lang';
 
 class FilterGroup extends Component {
@@ -105,7 +106,6 @@ class FilterGroup extends Component {
           filterConjunction={subFilterConjunction}
           conjunctionOptions={conjunctionOptions}
           filterColumnOptions={columnOptions}
-          useNewIcon={this.props.useNewIcon}
           collaborators={collaborators}
           userDepartmentIdsMap={userDepartmentIdsMap}
           departments={departments}
@@ -132,7 +132,7 @@ class FilterGroup extends Component {
       >
         {!readOnly && (
           <div className="delete-filter seatable-icon-btn" onClick={this.deleteFilterGroup} role="button" tabIndex={0} aria-label={getLocale('Delete')}>
-            <i aria-hidden="true" className="dtable-font dtable-icon-fork-number"></i>
+            <DTableIcon symbol="close" />
           </div>
         )}
         <div className="filter-group-wrapper">
@@ -176,7 +176,6 @@ FilterGroup.propTypes = {
   departments: PropTypes.array,
   collaborators: PropTypes.array,
   firstDayOfWeek: PropTypes.string,
-  useNewIcon: PropTypes.bool,
 };
 
 export default FilterGroup;

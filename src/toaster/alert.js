@@ -1,5 +1,6 @@
 import React from 'react';
 import PropTypes from 'prop-types';
+import DTableIcon from '../DTableIcon';
 
 const propTypes = {
   intent: PropTypes.string.isRequired,
@@ -11,27 +12,27 @@ const propTypes = {
 
 class Alert extends React.PureComponent {
 
-  getIconClass(intent) {
+  getIconSymbol(intent) {
     switch (intent) {
       case 'success':
-        return 'dtable-font dtable-icon-check-circle';
+        return 'check-circle-stroked';
       case 'warning':
-        return 'dtable-font dtable-icon-exclamation-triangle';
+        return 'exclamation-triangle-filled';
       case 'none':
-        return 'dtable-font dtable-icon-exclamation-circle';
+        return 'exclamation-circle-filled';
       case 'danger':
-        return 'dtable-font dtable-icon-exclamation-circle';
+        return 'exclamation-circle-filled';
       default:
-        return 'dtable-font dtable-icon-check-circle';
+        return 'check-circle-stroked';
     }
   }
 
   render() {
     const { intent, title, children, isRemovable, onRemove } = this.props;
-    const iconClass = this.getIconClass(intent);
+    const iconSymbol = this.getIconSymbol(intent);
     return (
       <div className={`dtable-toast-alert-container ${intent || 'success'}`}>
-        <div className="toast-alert-icon"><i className={iconClass} /></div>
+        <div className="toast-alert-icon"><DTableIcon symbol={iconSymbol} /></div>
         <div className="toast-text-container">
           <p className="toast-text-title">{title}</p>
           {children ? <p className="toast-text-child">{children}</p> : null}

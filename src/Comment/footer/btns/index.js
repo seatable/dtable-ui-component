@@ -4,6 +4,7 @@ import PropTypes from 'prop-types';
 import FileUploader from '../../../FileUploader';
 import DTablePopover from '../../../DTablePopover';
 import Loading from '../../../Loading';
+import DTableIcon from '../../../DTableIcon';
 import { getLocale } from '../../../lang';
 
 import './index.css';
@@ -78,7 +79,7 @@ class Btns extends React.Component {
                 onFileUploadSuccess={this.onFileUploadSuccess}
                 uploadFile={this.props.uploadFile}
               >
-                <span aria-hidden="true" className="dtable-font dtable-icon-picture-linear"></span>
+                <DTableIcon symbol="image" />
               </FileUploader>
               {canUpdateParticipants && (<span className="dtable-ui-comment-collaborator-tip" onClick={this.onHandleCollaboratorTip}>@</span>)}
             </div>
