@@ -3,6 +3,7 @@ import PropTypes from 'prop-types';
 import { Dropdown, DropdownToggle } from 'reactstrap';
 import DTableDropdownMenu from '../../../../DTableDropdownMenu';
 import DTableDropdownItem from '../../../../DTableDropdownItem';
+import DTableIcon from '../../../../DTableIcon';
 import { getLocale } from '../../../../lang';
 
 class FileDropdownMenu extends React.Component {
@@ -57,14 +58,14 @@ class FileDropdownMenu extends React.Component {
           {onRenameFile && (
             <DTableDropdownItem
               onClick={this.onRenameFile}
-              icon={<i className="dtable-font dtable-icon-rename"></i>}
+              icon={<DTableIcon symbol="rename" />}
               content={getLocale('Rename')}
             />
           )}
           {onDeleteFile && (
             <DTableDropdownItem
               onClick={this.onDeleteFile}
-              icon={<i className="dtable-font dtable-icon-delete"></i>}
+              icon={<DTableIcon symbol="delete" />}
               content={getLocale('Delete')}
             />
           )}

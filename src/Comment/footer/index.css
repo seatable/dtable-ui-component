@@ -117,7 +117,8 @@
   color: #555555;
 }
 
-.comment-header .comment-close .dtable-icon-x {
+.comment-header .comment-close .dtable-icon-x,
+.comment-header .comment-close .multicolor-icon-close {
   padding: 4px;
 }
 

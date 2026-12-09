@@ -4,6 +4,7 @@ import classnames from 'classnames';
 import { Popover } from 'reactstrap';
 import { getLocale } from '../../lang';
 import DtableSearchInput from '../../DTableSearchInput';
+import DTableIcon from '../../DTableIcon';
 import { KeyCodes } from '../../constants';
 
 import './index.css';
@@ -238,7 +239,7 @@ class PCSelectEditor extends React.Component {
                     <div className="option-name" style={optionStyle} title={option.name} >{option.name}</div>
                   </div>
                   <div className="option-checked">
-                    {isSelected && <i className="dtable-font dtable-icon-check-mark"></i>}
+                    {isSelected && <DTableIcon symbol="check-mark" />}
                   </div>
                 </div>
               </div>
@@ -248,7 +249,7 @@ class PCSelectEditor extends React.Component {
         </div>
         {(isSupportNewOption && !!searchValue) && (
           <div className="select-options-add" onClick={this.onAddNewOption}>
-            <i className="dtable-font dtable-icon-add-table"></i>
+            <DTableIcon symbol="plus-sign" />
             <span>{getLocale('Add_an_option')}{' '}{searchValue}</span>
           </div>
         )}

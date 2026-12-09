@@ -55,7 +55,8 @@
   text-align: center;
 }
 
-.dtable-ui-select-editor-container .option-checked .dtable-font {
+.dtable-ui-select-editor-container .option-checked .dtable-font,
+.dtable-ui-select-editor-container .option-checked .multicolor-icon {
   font-size: 12px;
   color: #798d99;
 }
@@ -68,7 +69,8 @@
   border-top: 1px solid #ccc;
 }
 
-.dtable-ui-select-editor-container .select-options-add .dtable-font {
+.dtable-ui-select-editor-container .select-options-add .dtable-font,
+.dtable-ui-select-editor-container .select-options-add .multicolor-icon {
   margin-right: 5px;
   font-size: 12px;
   font-weight: 600;

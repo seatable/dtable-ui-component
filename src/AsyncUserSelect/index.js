@@ -267,7 +267,7 @@ const AsyncUserSelect = ({ className, emptyPlaceholder = '', searchPlaceholder =
                       <UserItem key={`dtable-ui-user-selector-searched-user-${index}`} user={user} enableShowIDInOrgWhenSearchUser={enableShowIDInOrgWhenSearchUser} />
                       {selectedUsers.find(u => u.email === user.email) && (
                         <div className='dtable-ui-collaborator-check-icon'>
-                          <i className="dtable-font dtable-icon-check" aria-hidden="true"></i>
+                          <DTableIcon symbol="check-mark" />
                         </div>
                       )}
                     </div>

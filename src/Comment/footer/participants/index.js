@@ -1,6 +1,7 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import DTableToolTip from '../../../DTableToolTip';
+import DTableIcon from '../../../DTableIcon';
 import Participant from './participant';
 import ParticipantSelect from './participant-select';
 import { getLocale } from '../../../lang';
@@ -33,7 +34,7 @@ class Participants extends React.Component {
         })}
         {canUpdate && (
           <span className="dtable-ui-participants-add" onClick={this.toggleParticipantSelect} ref={ref => this.addIcon = ref}>
-            <i aria-hidden="true" className="dtable-font dtable-icon-add"></i>
+            <DTableIcon symbol="plus-circle-filled" />
           </span>
         )}
         {this.addIcon && (

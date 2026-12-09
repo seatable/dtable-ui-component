@@ -6,6 +6,7 @@ import CommonAddTool from '../DTableCommonAddTool';
 import { getDefaultFilter, getDefaultFilterGroup } from './utils';
 import FiltersList from './widgets/filter-list';
 import DTablePopover from '../DTablePopover';
+import DTableIcon from '../DTableIcon';
 import { SUPPORT_CONJUNCTIONS } from './constants';
 import { getLocale } from '../lang';
 
@@ -88,7 +89,6 @@ class DTableFiltersPopover extends Component {
 
   render() {
     const { target, columns, placement, isSupportAdvanced, departments, lang, readOnly, userDepartmentIdsMap, firstDayOfWeek } = this.props;
-    const { useNewIcon } = this.props;
     const { filters, filterConjunction } = this.state;
     const canAddFilter = columns.length > 0;
     return (
@@ -106,7 +106,6 @@ class DTableFiltersPopover extends Component {
             filterConjunction={filterConjunction}
             filters={filters}
             columns={columns}
-            useNewIcon={useNewIcon}
             emptyPlaceholder={getLocale('No_filters')}
             collaborators={this.props.collaborators}
             readOnly={readOnly}
@@ -134,7 +133,7 @@ class DTableFiltersPopover extends Component {
                 color='filled'
                 size='middle'
               >
-                <i aria-hidden="true" className="dtable-font dtable-icon-add-table"></i>
+                <DTableIcon symbol="plus-sign" />
                 <span className="add-new-option">{getLocale('Add_filter')}</span>
               </Button>
               <Button
@@ -144,7 +143,7 @@ class DTableFiltersPopover extends Component {
                 tabIndex={0}
                 aria-label={getLocale('Add_filter_group')}
               >
-                <i aria-hidden="true" className="dtable-font dtable-icon-add-table"></i>
+                <DTableIcon symbol="plus-sign" />
                 <span className="add-new-option">{getLocale('Add_filter_group')}</span>
               </Button>
             </div>
@@ -178,7 +177,6 @@ DTableFiltersPopover.propTypes = {
   placement: PropTypes.string,
   isSupportAdvanced: PropTypes.bool,
   readOnly: PropTypes.bool,
-  useNewIcon: PropTypes.bool,
 };
 
 export default DTableFiltersPopover;

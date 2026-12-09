@@ -1,6 +1,7 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import { Input } from 'reactstrap';
+import DTableIcon from '../../../../DTableIcon';
 import { getLocale } from '../../../../lang';
 
 import './index.css';
@@ -52,7 +53,9 @@ class ImageLink extends React.Component {
       <div className="dtable-ui-image-link" onKeyDown={this.onKeyDown}>
         <div className="dtable-ui-image-link-container">
           <Input className="dtable-ui-image-link-input" placeholder={getLocale('Enter_a_URL')} onPaste={this.imageLinkPaste} onChange={this.handleChange} />
-          <span className="dtable-ui-image-link-icon dtable-font dtable-icon-url" onClick={this.saveImageLink} ></span>
+          <span className="dtable-ui-image-link-icon" onClick={this.saveImageLink}>
+            <DTableIcon symbol="url-filled" />
+          </span>
         </div>
         {isShowErrorMessage &&
           <div className="dtable-ui-image-link-error-message">{getLocale('Please_enter_the_correct_image_address')}</div>

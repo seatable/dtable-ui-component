@@ -46,7 +46,7 @@ function DepartmentSingleSelectFilter(props) {
             <span className="text-truncate department-name">{getLocale(name)}</span>
             {selectedDepartment === type && (
               <span className="department-check-icon">
-                <i className="dtable-font dtable-icon-check-mark"></i>
+                <DTableIcon symbol="check-mark" />
               </span>
             )}
           </div>

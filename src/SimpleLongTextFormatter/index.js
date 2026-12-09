@@ -4,6 +4,7 @@ import classnames from 'classnames';
 import { getPreviewContent } from '@seafile/seafile-editor';
 import LongTextPreview from './widgets/LongTextPreview';
 import ModalPortal from '../ModalPortal';
+import DTableIcon from '../DTableIcon';
 
 import './index.css';
 
@@ -36,7 +37,7 @@ class SimpleLongTextFormatter extends React.Component {
     if (!Array.isArray(links) || links.length === 0) return null;
     return (
       <span className="long-text-links">
-        <i className="dtable-font dtable-icon-url"></i>
+        <DTableIcon symbol="url-filled" />
         {links.length}
       </span>
     );
@@ -47,7 +48,7 @@ class SimpleLongTextFormatter extends React.Component {
     if (!checkList || checkList.total === 0) return null;
     return (
       <span className="long-text-check-list">
-        <i className={`dtable-font dtable-icon-check-square-solid ${checkList.completed === checkList.total ? 'long-text-check-list-completed' : ''}`}></i>
+        <DTableIcon symbol="checkbox" className={checkList.completed === checkList.total ? 'long-text-check-list-completed' : ''} />
         {`${checkList.completed}/${checkList.total}`}
       </span>
     );

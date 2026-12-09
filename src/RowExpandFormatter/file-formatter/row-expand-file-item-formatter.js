@@ -1,6 +1,7 @@
 import React, { Component } from 'react';
 import PropTypes from 'prop-types';
 import DTableToolTip from '../../DTableToolTip';
+import DTableIcon from '../../DTableIcon';
 import { getLocale } from '../../lang';
 import { getFileThumbnailInfo } from '../../utils/url';
 import DeleteTip from '../../DeleteTip';
@@ -53,12 +54,12 @@ export default class RowExpandFileItemFormatter extends Component {
           <div className="dtable-ui-file-icons-choice">
             {downloadFile &&
               <span className="file-icon" onClick={(e) => this.props.downloadFile(file, e)}>
-                <i className="dtable-font dtable-icon-download"></i>
+                <DTableIcon symbol="download" />
               </span>
             }
             {!readOnly && deleteFile &&
               <span className="file-icon" onClick={this.onClickDelete}>
-                <i className="dtable-font dtable-icon-fork-number"></i>
+                <DTableIcon symbol="close" />
               </span>
             }
           </div>

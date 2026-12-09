@@ -10,7 +10,8 @@
 }
 
 .dtable-ui-row-expand-jump-link {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
   font-size: 14px;
   height: 22px;
   position: absolute;

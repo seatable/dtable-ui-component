@@ -2,6 +2,7 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import { getLocale } from '../../lang';
 import MBEditorHeader from '../../MBEditorHeader';
+import DTableIcon from '../../DTableIcon';
 
 import './index.css';
 
@@ -93,7 +94,7 @@ class MBLinkEditorPopover extends React.Component {
           <span className="mb-option-info">
             <span className="option-name" title={option.name}>{option.name}</span>
           </span>
-          {isSelect && <i className="mb-option-checked dtable-font dtable-icon-check-mark"></i>}
+          {isSelect && <DTableIcon symbol="check-mark" className="mb-option-checked" />}
         </div>
       );
     });
@@ -112,7 +113,7 @@ class MBLinkEditorPopover extends React.Component {
       <div ref={this.setEditorPopover} className="dtable-ui-mb-editor-popover mb-link-editor-popover" onClick={this.onContainerClick}>
         <MBEditorHeader
           title={column.name}
-          leftContent={(<i className="dtable-font dtable-icon-return"></i>)}
+          leftContent={(<DTableIcon symbol="arrow-left" />)}
           rightContent={(<span>{getLocale('Done')}</span>)}
           onLeftClick={this.props.onClosePopover}
           onRightClick={this.props.onClosePopover}

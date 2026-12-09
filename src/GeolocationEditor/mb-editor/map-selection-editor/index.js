@@ -9,6 +9,7 @@ import { MAP_TYPES, INPUT_MODE_MAP, getInitCenter, loadMapSource, getMapInfo, lo
 import { isValidPosition } from '../../../utils/cell';
 import { getLocale } from '../../../lang';
 import Loading from '../../../Loading';
+import DTableIcon from '../../../DTableIcon';
 
 import './index.css';
 
@@ -307,7 +308,7 @@ class MapSelectionEditor extends React.Component {
         <div className="dtable-ui-mobile-geolocation-map-editor-label">
           <span className="dtable-ui-mobile-geolocation-map-editor-label-title" title={title}>{title}</span>
           {tagContent && <span className="dtable-ui-mobile-geolocation-map-editor-label-tag">{tagContent}</span>}
-          <span className="dtable-font dtable-icon-x" onClick={this.onCloseLabel}></span>
+          <DTableIcon symbol="close" onClick={this.onCloseLabel} />
           <span className="dtable-ui-mobile-geolocation-map-editor-label-address-tip">{getLocale('Address')}</span>
           <span className="dtable-ui-mobile-geolocation-map-editor-label-address" title={address}>{address}</span>
           <Button className="dtable-ui-mobile-geolocation-map-editor-label-btn" color="primary" size="sm" onClick={this.onFillIn}>{getLocale('Fill_in')}</Button>
@@ -316,7 +317,7 @@ class MapSelectionEditor extends React.Component {
     }
     return (
       <div className="dtable-ui-mobile-geolocation-map-editor-label simple">
-        <span className="dtable-font dtable-icon-x" onClick={this.onCloseLabel}></span>
+        <DTableIcon symbol="close" onClick={this.onCloseLabel} />
         <span className="dtable-ui-mobile-geolocation-map-editor-label-address text-truncate simple" title={address}>{address}</span>
         <Button className="dtable-ui-mobile-geolocation-map-editor-label-btn simple" color="primary" size="sm" onClick={this.onFillIn}>{getLocale('Fill_in')}</Button>
       </div>
@@ -354,7 +355,7 @@ class MapSelectionEditor extends React.Component {
               placeholder={getLocale('Please_enter_the_address')}
             />
             <div className="dtable-ui-mobile-geolocation-map-editor-search-btn" onClick={this.onSearch}>
-              <i className="dtable-font dtable-icon-search"></i>
+              <DTableIcon symbol="search" />
             </div>
           </div>
         )}
@@ -366,10 +367,10 @@ class MapSelectionEditor extends React.Component {
             </div>
             <div className="dtable-ui-geolocation-zoom-control">
               <div className="dtable-ui-geolocation-zoom-control-btn" onClick={this.onZoomIn}>
-                <i aria-hidden="true" className="dtable-font dtable-icon-enlarge"></i>
+                <DTableIcon symbol="plus-sign" />
               </div>
               <div className="dtable-ui-geolocation-zoom-control-btn" onClick={this.onZoomOut}>
-                <i aria-hidden="true" className="dtable-font dtable-icon-narrow"></i>
+                <DTableIcon symbol="minus_sign" />
               </div>
             </div>
           </div>
@@ -386,7 +387,7 @@ class MapSelectionEditor extends React.Component {
     return (
       <MobileFullScreenPage className="dtable-ui-mobile-geolocation-map-selection-editor" onClose={this.onClose}>
         <Header onLeftClick={this.onClose}>
-          <i className="dtable-font dtable-icon-return"></i>
+          <DTableIcon symbol="arrow-left" />
           <>{column.name}</>
         </Header>
         <Body>

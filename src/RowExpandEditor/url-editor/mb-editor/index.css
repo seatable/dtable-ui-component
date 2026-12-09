@@ -4,6 +4,9 @@
 }
 
 .dtable-ui-mobile-row-expand-url-editor-container .dtable-ui-mobile-row-expand-jump-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   height: 22px;
   line-height: 22px;
   position: absolute;

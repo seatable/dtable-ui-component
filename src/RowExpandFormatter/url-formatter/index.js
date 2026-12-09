@@ -2,6 +2,7 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import classnames from 'classnames';
 import toaster from '../../toaster';
+import DTableIcon from '../../DTableIcon';
 import { getTrimmedString } from '../../utils/editor-utils';
 import { normalizeUrl, openUrlLink } from '../../utils/utils';
 
@@ -30,7 +31,9 @@ class UrlFormatter extends React.Component {
       <div className={classname}>
         <span className="url-formatter-value row-expand-jump-link-value text-truncate">{value}</span>
         {getTrimmedString(value) &&
-          <span className="dtable-font dtable-icon-url row-expand-jump-link-btn" onClick={this.onOpenUrlLink}></span>
+          <span className="row-expand-jump-link-btn" onClick={this.onOpenUrlLink}>
+            <DTableIcon symbol="url-filled" />
+          </span>
         }
       </div>
     );

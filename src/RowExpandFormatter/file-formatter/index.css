@@ -60,7 +60,8 @@
   margin-left: 5px;
 }
 
-.dtable-ui.row-expand-file-formatter .row-expand-item-file .dtable-ui-file-icons-choice .file-icon .dtable-font {
+.dtable-ui.row-expand-file-formatter .row-expand-item-file .dtable-ui-file-icons-choice .file-icon .dtable-font,
+.dtable-ui.row-expand-file-formatter .row-expand-item-file .dtable-ui-file-icons-choice .file-icon .multicolor-icon {
   font-size: 12px;
   transform: scale(.7);
 }
