@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="32px" height="32px" viewBox="0 0 32 32" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <title>fixed</title>
+    <g id="fixed" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <path d="M4.5,22.5 L4.5,16.8786797 L8,13.378 L8,3 L6,3 L6,0 L26,0 L26,3 L24,3 L24,13.379 L27.0606602,16.4393398 L27.5,16.8786797 L27.5,22.5 L17.5,22.5 L17.5,30.5 L16,32 L14.5,30.5 L14.5,22.5 L4.5,22.5 Z M21,3 L11,3 L11,14.6213203 L10.5606602,15.0606602 L7.5,18.12 L7.5,19.5 L24.5,19.5 L24.5,18.121 L21,14.6213203 L21,3 Z" id="形状结合" fill="currentColor"></path>
+    </g>
+</svg>
