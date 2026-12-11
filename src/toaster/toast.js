@@ -59,6 +59,8 @@ export default class Toast extends React.PureComponent {
   };
 
   containerRef = React.createRef();
+  heightRaf = null;
+  heightTimer = null;
 
   componentDidUpdate(prevProps) {
     if (prevProps.isShown !== this.props.isShown) {
@@ -77,6 +79,7 @@ export default class Toast extends React.PureComponent {
   componentWillUnmount() {
     this._isMounted = false;
     this.clearCloseTimer();
+    this.clearHeightUpdate();
   }
 
   close = (event) => {
@@ -115,12 +118,31 @@ export default class Toast extends React.PureComponent {
     this.startCloseTimer();
   };
 
+  clearHeightUpdate = () => {
+    if (this.heightRaf !== null && typeof cancelAnimationFrame === 'function') {
+      cancelAnimationFrame(this.heightRaf);
+      this.heightRaf = null;
+    }
+    if (this.heightTimer !== null) {
+      clearTimeout(this.heightTimer);
+      this.heightTimer = null;
+    }
+  };
+
   onRef = ref => {
     if (ref === null) return;
-    setTimeout(() => {
-      const { height } = ref.getBoundingClientRect();
-      this.containerRef.current.style.height = height + 'px';
-    }, 1);
+    this.clearHeightUpdate();
+    const updateHeight = () => {
+      this.heightRaf = null;
+      this.heightTimer = null;
+      if (!this._isMounted || !this.containerRef.current) return;
+      this.containerRef.current.style.height = `${ref.offsetHeight}px`;
+    };
+    if (typeof requestAnimationFrame === 'function') {
+      this.heightRaf = requestAnimationFrame(updateHeight);
+    } else {
+      this.heightTimer = setTimeout(updateHeight, 0);
+    }
   };
 
   render() {
@@ -143,7 +165,7 @@ export default class Toast extends React.PureComponent {
             }}
             ref={this.containerRef}
           >
-            <div ref={this.onRef} style={{ padding: 8 }}>
+            <div ref={this.onRef} className="dtable-toast-content" style={{ padding: 8 }}>
               <Alert
                 intent={this.props.intent}
                 title={this.props.title}
