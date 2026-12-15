@@ -9,41 +9,27 @@
 }
 
 .dtable-toast-container {
+  --dtable-toast-transition: 240ms cubic-bezier(0.175, 0.885, 0.320, 1.175);
   display: flex;
   flex-direction: column;
   align-items: center;
   height: 0;
-  transition: all 240ms cubic-bezier(0.0, 0.0, 0.2, 1);
-}
-
-@keyframes openAnimation {
-  from {
-    opacity: 0;
-    transform: translateY(-120%);
-  }
-  to {
-    transform: translateY(0);
-  }
-}
-
-@keyframes closeAnimation {
-  from {
-    transform: scale(1);
-    opacity: 1;
-  }
-  to {
-    transform: scale(0.9);
-    opacity: 0;
-  }
+  opacity: 0;
+  transform: translateY(-120%);
+  transition: height 240ms cubic-bezier(0.0, 0.0, 0.2, 1),
+    opacity var(--dtable-toast-transition),
+    transform var(--dtable-toast-transition);
 }
 
 .dtable-toast-container.entering,
 .dtable-toast-container.entered {
-  animation: openAnimation 240ms cubic-bezier(0.175, 0.885, 0.320, 1.175) both;
+  opacity: 1;
+  transform: none;
 }
 
 .dtable-toast-container.exiting {
-  animation: closeAnimation 120ms cubic-bezier(0.4, 0.0, 1, 1) both;
+  --dtable-toast-transition: 120ms cubic-bezier(0.4, 0.0, 1, 1);
+  transform: scale(0.9);
 }
 
 .dtable-toast-alert-container {
