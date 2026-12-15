@@ -15,7 +15,7 @@ class Alert extends React.PureComponent {
   getIconSymbol(intent) {
     switch (intent) {
       case 'success':
-        return 'check-circle-stroked';
+        return 'check-circle-filled';
       case 'warning':
         return 'exclamation-triangle-filled';
       case 'none':
@@ -23,7 +23,7 @@ class Alert extends React.PureComponent {
       case 'danger':
         return 'exclamation-circle-filled';
       default:
-        return 'check-circle-stroked';
+        return 'check-circle-filled';
     }
   }
 
