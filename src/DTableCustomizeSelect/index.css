@@ -1,11 +1,12 @@
 .seatable-customize-select {
   position: relative;
   display: flex;
-  padding: 0 16px;
+  padding: 0 12px;
   border-radius: 4px;
   align-items: center;
   justify-content: space-between;
   max-width: 900px;
+  min-height: 38px;
   user-select: none;
   text-align: left;
   line-height: 1.5;
@@ -50,10 +51,12 @@
 .seatable-customize-select .selected-option {
   display: flex;
   flex: 1;
+  min-width: 0;
   overflow: hidden;
   flex-wrap: nowrap;
   align-items: center;
   justify-content: space-between;
+  gap: 8px;
   background: inherit;
   height: 20px;
 }
@@ -93,11 +96,14 @@
 }
 
 .seatable-customize-select .select-placeholder {
-  line-height: 1;
+  line-height: 20px;
   font-size: 14px;
   white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
   color: var(--bs-bg-placeholder-color);
-  margin-right: 8px;
+  flex: 1;
+  min-width: 0;
 }
 
 .seatable-customize-select .disabled .select-placeholder {
@@ -107,8 +113,8 @@
 .seatable-customize-select .selected-option-show {
   height: 20px;
   line-height: 20px;
-  margin-right: 8px;
-  width: calc(100% - 20px);
+  flex: 1;
+  min-width: 0;
   display: block;
   text-overflow: ellipsis;
   overflow: hidden;

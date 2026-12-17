@@ -1,15 +1,53 @@
 .seatable-option-group {
   position: absolute;
   left: 0;
-  min-height: 60px;
-  min-width: 100%;
-  max-width: 15rem;
+  min-height: 48px;
+  min-width: max(100%, 200px);
+  width: max-content;
+  max-width: 300px;
   padding-top: 0;
   box-shadow: var(--bs-border-secondary-shadow);
   background: #fff;
   border: 1px solid var(--bs-border-secondary-color);
   border-radius: 4px;
   z-index: 10001;
+}
+
+.seatable-option-group .editor-list-delete {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  padding: 8px;
+  background-color: #fafafa;
+  border-bottom: 1px solid #eee;
+  border-radius: 4px 4px 0 0;
+}
+
+.seatable-option-group.has-selected-header .seatable-select-search {
+  padding: 8px;
+  height: auto;
+  border-bottom: none;
+}
+
+.seatable-option-group.has-selected-header .seatable-select-search .select-search-control {
+  height: 32px;
+  border: 1px solid var(--bs-border-color);
+  border-radius: 4px;
+  padding: 4px 32px 4px 12px;
+}
+
+.seatable-option-group.has-selected-header .seatable-select-search .select-search-control:focus {
+  border: 1px solid var(--bs-bg-border-color);
+}
+
+.seatable-option-group.has-selected-header .seatable-select-search .clear-icon-x {
+  top: 14px;
+  right: 14px;
+}
+
+.seatable-option-group.has-selected-header .seatable-option-group-content {
+  padding: 0 8px 8px;
 }
 
 .seatable-option-group .seatable-select-search {
@@ -36,6 +74,7 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 16px;
   width: 100%;
   line-height: 24px;
   padding: 0.25rem 8px;
@@ -63,10 +102,13 @@
 .seatable-option-group .dtable-icon-check,
 .seatable-option-group .multicolor-icon-check-mark {
   color: var(--bs-icon-color);
+  font-size: 14px;
+  flex-shrink: 0;
 }
 
 .select-label {
-  width: 100%;
+  flex: 1;
+  min-width: 0;
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;
