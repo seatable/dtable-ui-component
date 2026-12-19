@@ -43,7 +43,7 @@
 }
 
 .seatable-option-group-collaborator-selector .seatable-select-search {
-  padding: 0 8px;
+  padding: 0 8px 2px 0;
   height: 30px;
   border-bottom: 0;
   flex-shrink: 0;
@@ -56,6 +56,12 @@
 
 .seatable-option-group-collaborator-selector .seatable-select-search .select-search-control:focus {
   border: 1px solid var(--bs-blue);
+}
+
+.seatable-option-group-collaborator-selector .seatable-select-search .clear-icon-x {
+  top: 0;
+  right: 8px;
+  margin: 4px;
 }
 
 .seatable-option-group-collaborator-selector .seatable-option-group .seatable-option-group-content {

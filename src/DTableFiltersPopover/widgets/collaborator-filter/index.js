@@ -1,6 +1,6 @@
 import React, { Component } from 'react';
 import PropTypes from 'prop-types';
-import { FILTER_PREDICATE_TYPE } from 'dtable-utils';
+import { FILTER_PREDICATE_TYPE, searchCollaborators } from 'dtable-utils';
 import CollaboratorItem from '../../../CollaboratorItem';
 import CollaboratorFormatter from '../../../CollaboratorFormatter';
 import DTableCustomizeSelect from '../../../DTableCustomizeSelect';
@@ -33,18 +33,21 @@ class CollaboratorFilter extends Component {
       FILTER_PREDICATE_TYPE.HAS_NONE_OF,
       FILTER_PREDICATE_TYPE.IS_EXACTLY,
     ];
-  }
-
-  createCollaboratorOptions = (collaborators) => {
-    return collaborators.map((collaborator) => {
+    const { collaborators } = props;
+    this.options = Array.isArray(collaborators) ? collaborators.map((collaborator) => {
       return {
         value: collaborator.email,
+        raw: collaborator,
         label: (
           <CollaboratorItem collaborator={collaborator} className="m-0" />
         )
       };
-    });
-  };
+    }) : [];
+    this.searchRule = (raw, searchVal) => {
+      const collaborator = searchCollaborators([raw], searchVal);
+      return collaborator.length > 0;
+    };
+  }
 
   render() {
     const {
@@ -70,18 +73,19 @@ class CollaboratorFilter extends Component {
         />
       )
     } : {};
-    let options = Array.isArray(collaborators) ? this.createCollaboratorOptions(collaborators) : [];
     return (
       <DTableCustomizeSelect
         className="collaborator-selector"
         value={value}
         onSelectOption={onSelectCollaborator}
-        options={options}
+        options={this.options}
         placeholder={placeholder}
         isLocked={readOnly}
         supportMultipleSelect={isSupportMultipleSelect}
         searchable={true}
         searchPlaceholder={getLocale('Search_collaborator')}
+        noOptionsPlaceholder={getLocale('No_collaborators_available')}
+        searchRule={this.searchRule}
         isShowSelected={true}
         isInModal={isInModal}
       />

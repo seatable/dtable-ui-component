@@ -271,7 +271,7 @@ class SelectOptionGroup extends Component {
       );
     }
     return this.filterOptions.map((opt, i) => {
-      let key = opt.value.column ? opt.value.column.key : i;
+      let key = opt.value?.column?.key || opt?.value?.key || opt?.value || i;
       let isActive = this.state.activeIndex === i;
       let isSelected = false;
       if (value) {
