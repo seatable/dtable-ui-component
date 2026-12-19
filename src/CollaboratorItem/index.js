@@ -49,31 +49,25 @@ const CollaboratorItem = ({
       return () => isMounted = false;
     }
 
-    if (!isValidEmail(value)) {
-      collaborator = {
-        email: value,
-        name: value,
-        avatar_url: DefaultAvatar,
-      };
-      updateCollaboratorsCache(collaborator);
-      isMounted && setCollaborator(collaborator);
+    const isEmail = isValidEmail(value);
+    collaborator = {
+      email: value,
+      name: isEmail ? getLocale('Unknown') : value,
+      avatar_url: DefaultAvatar,
+    };
+    setCollaborator(collaborator);
+
+    if (!isEmail || !queryUser) {
       return () => isMounted = false;
     }
 
-    if (!queryUser) {
-      collaborator = {
-        email: value,
-        name: getLocale('Unknown'),
-        avatar_url: DefaultAvatar,
-      };
-      updateCollaboratorsCache(collaborator);
-      return () => isMounted = false;
-    }
-
-    queryUser && queryUser(value, (userMap) => {
-      collaborator = userMap[value];
-      updateCollaboratorsCache(collaborator);
-      isMounted && setCollaborator(collaborator);
+    queryUser(value, (userMap) => {
+      const result = userMap && userMap[value];
+      if (!isMounted || !result || typeof result !== 'object' || result.email !== value || typeof result.name !== 'string' || !result.name) {
+        return;
+      }
+      updateCollaboratorsCache(result);
+      setCollaborator(result);
     });
     return () => isMounted = false;
   // eslint-disable-next-line react-hooks/exhaustive-deps

@@ -89,7 +89,10 @@ class FilterItem extends React.Component {
       nextProps.filterColumn !== currentProps.filterColumn ||
       nextProps.filterConjunction !== currentProps.filterConjunction ||
       nextProps.conjunctionOptions !== currentProps.conjunctionOptions ||
-      nextProps.filterColumnOptions !== currentProps.filterColumnOptions
+      nextProps.filterColumnOptions !== currentProps.filterColumnOptions ||
+      nextProps.collaborators !== currentProps.collaborators ||
+      nextProps.departments !== currentProps.departments ||
+      nextProps.userDepartmentIdsMap !== currentProps.userDepartmentIdsMap
     );
     return shouldUpdated;
   }

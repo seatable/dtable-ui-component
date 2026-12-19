@@ -1,5 +1,6 @@
-import { fireEvent, render, within } from '@testing-library/react';
+import { act, fireEvent, render, within } from '@testing-library/react';
 import { CellType, FILTER_CONJUNCTION_TYPE, FILTER_PREDICATE_TYPE } from 'dtable-utils';
+import CollaboratorItem from '../../src/CollaboratorItem';
 import FiltersList from '../../src/DTableFiltersPopover/widgets/filter-list';
 
 jest.mock('../../src/DTableIcon', () => ({
@@ -58,5 +59,109 @@ describe('filters list collaborator conditions', () => {
       filter_conjunction: FILTER_CONJUNCTION_TYPE.AND,
       filters: [filters[0], { filter_conjunction: FILTER_CONJUNCTION_TYPE.AND, filters: [{ ...filter, filter_term: [cached.email] }] }],
     });
+  });
+
+  it('keeps a missing user removable without interrupting other callbacks in the batch', () => {
+    const missingEmail = 'missing@example.com';
+    const found = { email: 'found@example.com', name: 'Found collaborator', avatar_url: '' };
+    const callbacks = [];
+    const queryUser = jest.fn((email, callback) => callbacks.push(callback));
+    const cache = {};
+    const updateCollaboratorsCache = jest.fn(user => { cache[user.email] = user; });
+    const updateFilters = jest.fn();
+    const filter = {
+      column_key: 'people',
+      filter_predicate: FILTER_PREDICATE_TYPE.HAS_ANY_OF,
+      filter_term: [missingEmail, found.email],
+    };
+    const { container } = render(
+      <FiltersList
+        columns={[{ key: 'people', name: 'People', type: CellType.COLLABORATOR }]}
+        filters={[filter]}
+        filterConjunction={FILTER_CONJUNCTION_TYPE.AND}
+        collaborators={[]}
+        queryUser={queryUser}
+        updateCollaboratorsCache={updateCollaboratorsCache}
+        updateFilters={updateFilters}
+      />
+    );
+
+    act(() => callbacks.forEach(callback => callback({ [found.email]: found })));
+
+    expect(queryUser).toHaveBeenCalledTimes(2);
+    expect(within(container).getByTitle('Unknown')).toBeInTheDocument();
+    expect(within(container).getByTitle(found.name)).toBeInTheDocument();
+    expect(updateCollaboratorsCache).toHaveBeenCalledTimes(1);
+    expect(cache).toEqual({ [found.email]: found });
+
+    fireEvent.click(within(container).getByTitle('Unknown').querySelector('.collaborator-remove'));
+    expect(updateFilters).toHaveBeenCalledWith({
+      filter_conjunction: FILTER_CONJUNCTION_TYPE.AND,
+      filters: [{ ...filter, filter_term: [found.email] }],
+    });
+  });
+
+  it.each([undefined, null, {}, { email: 'other@example.com', name: 'Other' }, { email: 'missing@example.com' }])(
+    'keeps an invalid lookup result removable without caching it: %s',
+    result => {
+      const email = 'missing@example.com';
+      const updateCollaboratorsCache = jest.fn();
+      const onDeleteCollaborator = jest.fn();
+      const { getByTitle } = render(
+        <CollaboratorItem
+          collaborator={email}
+          queryUser={(value, callback) => callback(result == null ? result : { [value]: result })}
+          updateCollaboratorsCache={updateCollaboratorsCache}
+          enableDeleteCollaborator={true}
+          onDeleteCollaborator={onDeleteCollaborator}
+        />
+      );
+
+      fireEvent.click(getByTitle('Unknown').querySelector('.collaborator-remove'));
+      expect(onDeleteCollaborator).toHaveBeenCalledWith(expect.objectContaining({ email }));
+      expect(updateCollaboratorsCache).not.toHaveBeenCalled();
+    }
+  );
+
+  it.each(['missing@example.com', 'legacy-id'])(
+    'shows a removable placeholder without caching when lookup is unavailable: %s',
+    value => {
+      const updateCollaboratorsCache = jest.fn();
+      const onDeleteCollaborator = jest.fn();
+      const { container } = render(
+        <CollaboratorItem
+          collaborator={value}
+          updateCollaboratorsCache={updateCollaboratorsCache}
+          enableDeleteCollaborator={true}
+          onDeleteCollaborator={onDeleteCollaborator}
+        />
+      );
+
+      fireEvent.click(container.querySelector('.collaborator-remove'));
+      expect(onDeleteCollaborator).toHaveBeenCalledWith(expect.objectContaining({ email: value }));
+      expect(updateCollaboratorsCache).not.toHaveBeenCalled();
+    }
+  );
+
+  it('keeps the original identifier removable while waiting and ignores a response after unmount', () => {
+    const user = { email: 'pending@example.com', name: 'Pending user', avatar_url: '' };
+    const queryUser = jest.fn();
+    const updateCollaboratorsCache = jest.fn();
+    const onDeleteCollaborator = jest.fn();
+    const { getByTitle, unmount } = render(
+      <CollaboratorItem
+        collaborator={user.email}
+        queryUser={queryUser}
+        updateCollaboratorsCache={updateCollaboratorsCache}
+        enableDeleteCollaborator={true}
+        onDeleteCollaborator={onDeleteCollaborator}
+      />
+    );
+
+    fireEvent.click(getByTitle('Unknown').querySelector('.collaborator-remove'));
+    expect(onDeleteCollaborator).toHaveBeenCalledWith(expect.objectContaining({ email: user.email }));
+    unmount();
+    act(() => queryUser.mock.calls[0][1]({ [user.email]: user }));
+    expect(updateCollaboratorsCache).not.toHaveBeenCalled();
   });
 });
