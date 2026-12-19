@@ -202,17 +202,11 @@ class FilterItem extends React.Component {
     this.props.updateFilter(index, newFilter);
   };
 
-  onSelectCreator = (value) => {
+  onSelectCreator = (email) => {
     const { index, filter } = this.props;
-    const collaborator = value && (value.columnOption || value.value || value);
-    if (!collaborator || !collaborator.email) {
-      return;
-    }
-    let newFilter = getUpdatedFilterByCreator(filter, collaborator);
+    let newFilter = getUpdatedFilterByCreator(filter, email);
     // the predicate is 'is' or 'is not'
-    if (!newFilter) {
-      return;
-    }
+    if (!newFilter) return;
     this.resetState(newFilter);
     this.props.updateFilter(index, newFilter);
 

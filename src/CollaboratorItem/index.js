@@ -77,7 +77,7 @@ const CollaboratorItem = ({
     });
     return () => isMounted = false;
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [value]);
 
   if (!collaborator) return null;
 

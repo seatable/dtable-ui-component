@@ -48,12 +48,11 @@ export const isFilterTermArray = (column, filterPredicate) => {
   return false;
 };
 
-export const getUpdatedFilterByCreator = (filter, collaborator) => {
+export const getUpdatedFilterByCreator = (filter, selectedEmail) => {
   const multipleSelectType = [FILTER_PREDICATE_TYPE.CONTAINS, FILTER_PREDICATE_TYPE.NOT_CONTAIN];
   let { filter_predicate, filter_term: filterTerm } = filter;
   if (multipleSelectType.includes(filter_predicate)) {
     filterTerm = filterTerm ? filter.filter_term.slice(0) : [];
-    let selectedEmail = collaborator.email;
     let collaborator_index = filterTerm.indexOf(selectedEmail);
     if (collaborator_index > -1) {
       filterTerm.splice(collaborator_index, 1);
@@ -61,10 +60,10 @@ export const getUpdatedFilterByCreator = (filter, collaborator) => {
       filterTerm.push(selectedEmail);
     }
   } else {
-    if (filterTerm[0] === collaborator.email) {
+    if (filterTerm[0] === selectedEmail) {
       return;
     }
-    filterTerm = [collaborator.email];
+    filterTerm = [selectedEmail];
   }
   return Object.assign({}, filter, { filter_term: filterTerm });
 };

@@ -33,8 +33,14 @@ class CollaboratorFilter extends Component {
       FILTER_PREDICATE_TYPE.HAS_NONE_OF,
       FILTER_PREDICATE_TYPE.IS_EXACTLY,
     ];
-    const { collaborators } = props;
-    this.options = Array.isArray(collaborators) ? collaborators.map((collaborator) => {
+    this.searchRule = (raw, searchVal) => {
+      const collaborator = searchCollaborators([raw], searchVal);
+      return collaborator.length > 0;
+    };
+  }
+
+  createCollaboratorOptions = (collaborators) => {
+    return Array.isArray(collaborators) ? collaborators.map((collaborator) => {
       return {
         value: collaborator.email,
         raw: collaborator,
@@ -43,11 +49,7 @@ class CollaboratorFilter extends Component {
         )
       };
     }) : [];
-    this.searchRule = (raw, searchVal) => {
-      const collaborator = searchCollaborators([raw], searchVal);
-      return collaborator.length > 0;
-    };
-  }
+  };
 
   render() {
     const {
@@ -55,13 +57,12 @@ class CollaboratorFilter extends Component {
       onSelectCollaborator, queryUser, collaboratorsCache, updateCollaboratorsCache,
     } = this.props;
     const isSupportMultipleSelect = this.supportMultipleSelectOptions.indexOf(filter_predicate) > -1 ? true : false;
-    const selectCollaborators = Array.isArray(filterTerm) && filterTerm.length > 0 ? collaborators.filter(col => filterTerm.includes(col.email)) : [];
-    const selectCollaboratorEmails = selectCollaborators.length > 0 ? selectCollaborators.map(item => item.email) : [];
-    let value = selectCollaborators.length > 0 ? {
-      value: selectCollaboratorEmails,
+    const validFilterTerm = Array.isArray(filterTerm) && filterTerm.length > 0 ? filterTerm : [];
+    const value = validFilterTerm.length > 0 ? {
+      value: validFilterTerm,
       label: (
         <CollaboratorFormatter
-          value={selectCollaboratorEmails}
+          value={validFilterTerm}
           containerClassName="seatable-collaborator-selector-value"
           collaboratorClassName="m-0"
           collaborators={collaborators}
@@ -73,12 +74,13 @@ class CollaboratorFilter extends Component {
         />
       )
     } : {};
+    const options = this.createCollaboratorOptions(collaborators);
     return (
       <DTableCustomizeSelect
         className="collaborator-selector"
         value={value}
         onSelectOption={onSelectCollaborator}
-        options={this.options}
+        options={options}
         placeholder={placeholder}
         isLocked={readOnly}
         supportMultipleSelect={isSupportMultipleSelect}
