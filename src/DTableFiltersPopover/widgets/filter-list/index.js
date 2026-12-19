@@ -204,6 +204,9 @@ class FiltersList extends Component {
           conjunctionOptions={conjunctionOptions}
           columnOptions={columnOptions}
           collaborators={collaborators}
+          queryUser={queryUser}
+          collaboratorsCache={collaboratorsCache}
+          updateCollaboratorsCache={updateCollaboratorsCache}
           userDepartmentIdsMap={userDepartmentIdsMap}
           departments={departments}
           firstDayOfWeek={firstDayOfWeek}
