@@ -1,51 +1,94 @@
-import React from 'react';
-import PropTypes from 'prop-types';
-import classnames from 'classnames';
-import DTableIcon from '../DTableIcon';
+import React, { useEffect, useState } from 'react';
+import { isValidEmail } from 'dtable-utils';
+import Collaborator from './collaborator';
+import DefaultAvatar from '../assets/images/avatar/default_avatar.png';
+import { getLocale } from '../lang';
 
-import './index.css';
+const CollaboratorItem = ({
+  className,
+  collaborator: value,
+  collaborators,
+  queryUser,
+  collaboratorsCache = {},
+  updateCollaboratorsCache = () => {},
+  enableDeleteCollaborator = false,
+  onDeleteCollaborator,
+}) => {
+  const [collaborator, setCollaborator] = useState(null);
 
-const propTypes = {
-  collaborator: PropTypes.shape({
-    name: PropTypes.string.isRequired,
-    avatar_url: PropTypes.string.isRequired,
-    email: PropTypes.string,
-  }),
-  className: PropTypes.string,
-  enableDeleteCollaborator: PropTypes.bool,
-  onDeleteCollaborator: PropTypes.func,
+  useEffect(() => {
+    let isMounted = true;
+    if (!value) {
+      isMounted && setCollaborator(null);
+      return () => isMounted = false;
+    }
+    if (Object.prototype.toString.call(value).slice(8, -1) === 'Object') {
+      isMounted && setCollaborator(value);
+      return () => isMounted = false;
+    }
+    let collaborator = collaborators && collaborators.find(c => c.email === value);
+    if (collaborator) {
+      isMounted && setCollaborator(collaborator);
+      return () => isMounted = false;
+    }
+
+    if (value === 'anonymous') {
+      collaborator = {
+        email: 'anonymous',
+        name: 'anonymous',
+        avatar_url: DefaultAvatar,
+        name_pinyin: 'anonymous',
+      };
+      isMounted && setCollaborator(collaborator);
+      return () => isMounted = false;
+    }
+
+    collaborator = collaboratorsCache[value];
+    if (collaborator) {
+      isMounted && setCollaborator(collaborator);
+      return () => isMounted = false;
+    }
+
+    if (!isValidEmail(value)) {
+      collaborator = {
+        email: value,
+        name: value,
+        avatar_url: DefaultAvatar,
+      };
+      updateCollaboratorsCache(collaborator);
+      isMounted && setCollaborator(collaborator);
+      return () => isMounted = false;
+    }
+
+    if (!queryUser) {
+      collaborator = {
+        email: value,
+        name: getLocale('Unknown'),
+        avatar_url: DefaultAvatar,
+      };
+      updateCollaboratorsCache(collaborator);
+      return () => isMounted = false;
+    }
+
+    queryUser && queryUser(value, (userMap) => {
+      collaborator = userMap[value];
+      updateCollaboratorsCache(collaborator);
+      isMounted && setCollaborator(collaborator);
+    });
+    return () => isMounted = false;
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  if (!collaborator) return null;
+
+  return (
+    <Collaborator
+      collaborator={collaborator}
+      className={className}
+      enableDeleteCollaborator={enableDeleteCollaborator}
+      onDeleteCollaborator={onDeleteCollaborator}
+    />
+  );
 };
-
-class CollaboratorItem extends React.Component {
-
-  static defaultProps = {
-    enableDelete: false
-  };
-
-  onDeleteCollaborator = (event) => {
-    event.stopPropagation();
-    event && event.nativeEvent.stopImmediatePropagation();
-    this.props.onDeleteCollaborator(this.props.collaborator);
-  };
-
-  render() {
-    const { className, collaborator, enableDeleteCollaborator } = this.props;
-    return (
-      <div title={collaborator.name} className={classnames('dtable-ui collaborator-item', className)}>
-        <span className="collaborator-avatar">
-          <img className="collaborator-avatar-icon" alt={collaborator.name} src={collaborator.avatar_url} />
-        </span>
-        <span className="collaborator-name">{collaborator.name}</span>
-        {enableDeleteCollaborator && (
-          <span className="collaborator-remove" onClick={this.onDeleteCollaborator}>
-            <DTableIcon symbol="close" />
-          </span>
-        )}
-      </div>
-    );
-  }
-}
-
-CollaboratorItem.propTypes = propTypes;
 
 export default CollaboratorItem;

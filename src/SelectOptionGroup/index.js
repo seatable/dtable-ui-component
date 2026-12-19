@@ -1,15 +1,51 @@
 import React, { Component } from 'react';
 import PropTypes from 'prop-types';
 import classnames from 'classnames';
+import { isNumber } from 'dtable-utils';
 import ClickOutside from '../ClickOutside';
 import DTableCustomizeSearchInput from '../DTableCustomizeSearchInput';
 import DTableIcon from '../DTableIcon';
 import Option from './option';
 import KeyCodes from './KeyCodes';
+import { getMenuPlacement } from './placement';
+import { getTarget } from '../utils/dom';
 
 import './index.css';
 
 const OPTION_HEIGHT = 32;
+const INDENT = 4;
+
+const initOffset = (offset) => {
+  if (!offset && offset !== 0) return [0, INDENT];
+  if (isNumber(offset)) return [offset, offset];
+  if (Array.isArray(offset)) {
+    if (offset.length === 0) return [0, INDENT];
+    if (offset.length === 1) return [offset[0], offset[0]];
+    return [offset[0], offset[1]];
+  }
+  return [0, INDENT];
+};
+
+const getInitStyle = (props) => {
+  const { minWidth, isInModal, target } = props;
+  const offset = initOffset(props.offset);
+  const targetElement = getTarget(target);
+  const targetPosition = targetElement.getBoundingClientRect();
+  const style = isInModal ? {
+    position: 'fixed',
+    left: targetPosition.x,
+    top: targetPosition.y + targetPosition.height + offset[1],
+    minWidth: targetPosition.width,
+    opacity: 0,
+  } : {
+    left: offset[0],
+    top: targetPosition.height + offset[1],
+  };
+  if (minWidth) {
+    style.minWidth = minWidth;
+  }
+  return style;
+};
 
 class SelectOptionGroup extends Component {
 
@@ -19,39 +55,128 @@ class SelectOptionGroup extends Component {
       searchVal: '',
       activeIndex: -1,
       disableHover: false,
+      placement: 'bottom'
     };
     this.filterOptions = null;
     this.timer = null;
-    this.searchInputRef = React.createRef();
+    this.initStyle = getInitStyle(props);
+    this.isFlipped = false;
   }
 
   componentDidMount() {
+    this.previousFocus = document.activeElement;
     window.addEventListener('keydown', this.onHotKey);
-    setTimeout(() => {
-      this.resetMenuStyle();
-    }, 1);
+    if (this.props.isInModal) {
+      window.addEventListener('resize', this.onWindowResize);
+      document.addEventListener('scroll', this.onDocumentScroll, true);
+      this.observeTarget();
+    }
+    const focusTarget = this.optionsContainerRef;
+    focusTarget?.focus({ preventScroll: true });
+    setTimeout(() => this.resetMenuStyle(false), 1);
+  }
+
+  componentDidUpdate(prevProps, prevState) {
+    if (!this.props.isInModal) return;
+    if (prevProps.target !== this.props.target) {
+      this.disconnectTargetObserver();
+      this.observeTarget();
+      this.resetMenuStyle(true);
+    }
   }
 
   componentWillUnmount() {
+    if (this.optionsContainerRef?.contains(document.activeElement)) {
+      const target = getTarget(this.props.target);
+      const restore = target?.closest('input, button, select, textarea, a[href], [tabindex]') || this.previousFocus;
+      if (restore?.isConnected) restore.focus({ preventScroll: true });
+    }
     this.filterOptions = null;
     this.timer && clearTimeout(this.timer);
     window.removeEventListener('keydown', this.onHotKey);
+    if (this.props.isInModal) {
+      window.removeEventListener('resize', this.onWindowResize);
+      document.removeEventListener('scroll', this.onDocumentScroll, true);
+      this.disconnectTargetObserver();
+    }
   }
 
-  resetMenuStyle = () => {
-    const { isInModal, position } = this.props;
-    const { top, height } = this.optionGroupRef.getBoundingClientRect();
+  getTargetPosition = () => {
+    const { target } = this.props;
+    const targetElement = getTarget(target);
+    return targetElement.getBoundingClientRect();
+  };
+
+  observeTarget = () => {
+    const target = getTarget(this.props.target);
+    if (!target || typeof ResizeObserver === 'undefined') return;
+    this.targetObserver = new ResizeObserver(this.onTargetResize);
+    this.targetObserver.observe(target);
+  };
+
+  disconnectTargetObserver = () => {
+    this.targetObserver && this.targetObserver.disconnect();
+    this.targetObserver = null;
+  };
+
+  onWindowResize = () => {
+    this.resetMenuStyle(Boolean(this.state.searchVal));
+  };
+
+  onDocumentScroll = () => {
+    this.resetMenuStyle(Boolean(this.state.searchVal));
+  };
+
+  onTargetResize = () => {
+    this.resetMenuStyle(false);
+  };
+
+  resetMenuStyle = (keepFlipped) => {
+    if (!this.optionsContainerRef) return;
+    const { isInModal } = this.props;
+    const position = this.getTargetPosition();
+    const offset = initOffset(this.props.offset);
+    const { top, height } = this.optionsContainerRef.getBoundingClientRect();
     if (isInModal) {
-      if (position.y + position.height + height > window.innerHeight) {
-        this.optionGroupRef.style.top = (position.y - height) + 'px';
+      this.optionsContainerRef.style.left = position.x + 'px';
+      this.optionsContainerRef.style.minWidth = position.width + 'px';
+      const placement = getMenuPlacement({
+        position,
+        viewportHeight: window.innerHeight,
+        offset: offset[1],
+        menuHeight: height,
+        isFlipped: this.isFlipped,
+        keepFlipped,
+      });
+      this.isFlipped = placement.isFlipped;
+      if (this.isFlipped) {
+        this.optionsContainerRef.style.top = 'unset';
+        this.optionsContainerRef.style.bottom = (window.innerHeight - position.top + offset[1]) + 'px';
+        this.optionsContainerRef.style.maxHeight = placement.maxHeight + 'px';
+        this.setState({ placement: 'bottom' });
+      } else {
+        this.optionsContainerRef.style.top = (position.y + position.height + offset[1]) + 'px';
+        this.optionsContainerRef.style.bottom = 'unset';
+        this.optionsContainerRef.style.maxHeight = placement.maxHeight + 'px';
+        this.setState({ placement: 'top' });
       }
-      this.optionGroupRef.style.opacity = 1;
-      this.searchInputRef.current && this.searchInputRef.current.inputRef.focus();
+      this.optionsContainerRef.style.opacity = 1;
+      this.searchInputRef && this.searchInputRef?.setFocus();
+      return;
+    }
+    if (height + top > window.innerHeight) {
+      const { height: parentNodeHeight, top: parentNodeTop } = this.optionsContainerRef.parentNode.getBoundingClientRect();
+      this.optionsContainerRef.style.top = 'unset';
+      this.optionsContainerRef.style.bottom = parentNodeHeight + offset[1] + 'px';
+      setTimeout(() => {
+        const { top } = this.optionsContainerRef.getBoundingClientRect();
+        if (top < 0) {
+          this.optionsContainerRef.style.maxHeight = parentNodeTop - offset[1] - 10 + 'px';
+        }
+      }, 1);
+      this.setState({ placement: 'bottom' });
     } else {
-      if (height + top > window.innerHeight) {
-        const borderWidth = 2;
-        this.optionGroupRef.style.top = -1 * (height + borderWidth) + 'px';
-      }
+      this.setState({ placement: 'top' });
     }
   };
 
@@ -176,30 +301,18 @@ class SelectOptionGroup extends Component {
   };
 
   render() {
-    const { searchable, searchPlaceholder, top, left, minWidth, value, isShowSelected, isInModal, position,
-      className, addOptionAble, component } = this.props;
-    const { AddOption } = component || {};
-    let { searchVal } = this.state;
-    let style = { top: top || 0, left: left || 0 };
-    if (minWidth) {
-      style = { top: top || 0, left: left || 0, minWidth };
-    }
-    if (isInModal) {
-      style = {
-        position: 'fixed',
-        left: position.x,
-        top: position.y + position.height,
-        minWidth: position.width,
-        opacity: 0,
-      };
-    }
-    style.top = style.top + 4;
+    const { searchable, searchPlaceholder, isShowSelected, className, addOptionAble, AddOption, value } = this.props;
+    const { searchVal, placement } = this.state;
     return (
       <ClickOutside ref={ref => this.clickOutsideRef = ref} onClickOutside={this.props.onClickOutside}>
         <div
-          className={classnames('seatable-option-group', className ? 'seatable-option-group-' + className : '', { 'pt-0': isShowSelected, })}
-          ref={(ref) => this.optionGroupRef = ref}
-          style={style}
+          className={classnames('seatable-option-group',
+            className ? 'seatable-option-group-' + className : '',
+            `placement-${placement}`,
+            { 'pt-0': isShowSelected }
+          )}
+          ref={(ref) => this.optionsContainerRef = ref}
+          style={this.initStyle}
           onMouseDown={this.onMouseDown}
         >
           {isShowSelected &&
@@ -214,7 +327,7 @@ class SelectOptionGroup extends Component {
                 clearValue={this.clearSearch}
                 autoFocus={true}
                 isClearable={true}
-                ref={this.searchInputRef}
+                ref={ref => this.searchInputRef = ref}
               />
             </div>
           )}

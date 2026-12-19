@@ -1,9 +1,12 @@
-import React, { Component, Fragment } from 'react';
+import React, { Component } from 'react';
 import PropTypes from 'prop-types';
 import { FILTER_PREDICATE_TYPE } from 'dtable-utils';
+import CollaboratorItem from '../../../CollaboratorItem';
+import CollaboratorFormatter from '../../../CollaboratorFormatter';
 import DTableCustomizeSelect from '../../../DTableCustomizeSelect';
-import DTableIcon from '../../../DTableIcon';
 import { getLocale } from '../../../lang';
+
+import './index.css';
 
 const propTypes = {
   filterIndex: PropTypes.number,
@@ -15,6 +18,9 @@ const propTypes = {
   placeholder: PropTypes.string,
   isInModal: PropTypes.bool,
   readOnly: PropTypes.bool,
+  queryUser: PropTypes.func,
+  collaboratorsCache: PropTypes.object,
+  updateCollaboratorsCache: PropTypes.func,
 };
 
 class CollaboratorFilter extends Component {
@@ -29,79 +35,54 @@ class CollaboratorFilter extends Component {
     ];
   }
 
-  createCollaboratorOptions = (filterIndex, collaborators, filterTerm) => {
+  createCollaboratorOptions = (collaborators) => {
     return collaborators.map((collaborator) => {
       return {
-        value: { filterIndex, columnOption: collaborator },
+        value: collaborator.email,
         label: (
-          <Fragment>
-            <div className="select-option-name option-collaborator">
-              <div className="collaborator-container">
-                <div className="collaborator">
-                  <span className="collaborator-avatar-container">
-                    <img className="collaborator-avatar" alt={collaborator.name} src={collaborator.avatar_url} />
-                  </span>
-                  <span
-                    className="collaborator-name text-truncate"
-                    style={{ maxWidth: '200px' }}
-                    title={collaborator.name}
-                    aria-label={collaborator.name}
-                  >{collaborator.name}
-                  </span>
-                </div>
-              </div>
-            </div>
-          </Fragment>
+          <CollaboratorItem collaborator={collaborator} className="m-0" />
         )
       };
     });
   };
 
-  onClick = (e, collaborator) => {
-    e.stopPropagation();
-    this.props.onSelectCollaborator({ columnOption: collaborator });
-  };
-
   render() {
-    let { filterIndex, filterTerm, collaborators, placeholder, filter_predicate, isInModal, readOnly } = this.props;
-    let isSupportMultipleSelect = this.supportMultipleSelectOptions.indexOf(filter_predicate) > -1 ? true : false;
-    let selectedCollaborators = Array.isArray(filterTerm) && filterTerm.length > 0 && filterTerm.map((item) => {
-      let collaborator = collaborators.find(c => c.email === item);
-      if (!collaborator) return null;
-      return (
-        <div key={item} className="collaborator">
-          <span className="collaborator-avatar-container">
-            <img className="collaborator-avatar" alt={collaborator.name} src={collaborator.avatar_url} />
-          </span>
-          <span
-            className="collaborator-name text-truncate"
-            title={collaborator.name}
-            aria-label={collaborator.name}
-          >{collaborator.name}
-          </span>
-          <span className="remove-container">
-            <span className="remove-icon" onClick={(e) => { this.onClick(e, collaborator); }}>
-              <DTableIcon symbol="close" />
-            </span>
-          </span>
-        </div>
-      );
-    });
-    let selectCollaborators = Array.isArray(filterTerm) && filterTerm.length > 0 ? collaborators.filter(col => filterTerm.includes(col.email)) : [];
-    let value = selectedCollaborators ? { value: selectCollaborators, label: (<>{selectedCollaborators}</>) } : {};
-    let options = Array.isArray(filterTerm) ? this.createCollaboratorOptions(filterIndex, collaborators, filterTerm) : [];
+    const {
+      filterTerm, collaborators, placeholder, filter_predicate, isInModal, readOnly,
+      onSelectCollaborator, queryUser, collaboratorsCache, updateCollaboratorsCache,
+    } = this.props;
+    const isSupportMultipleSelect = this.supportMultipleSelectOptions.indexOf(filter_predicate) > -1 ? true : false;
+    const selectCollaborators = Array.isArray(filterTerm) && filterTerm.length > 0 ? collaborators.filter(col => filterTerm.includes(col.email)) : [];
+    const selectCollaboratorEmails = selectCollaborators.length > 0 ? selectCollaborators.map(item => item.email) : [];
+    let value = selectCollaborators.length > 0 ? {
+      value: selectCollaboratorEmails,
+      label: (
+        <CollaboratorFormatter
+          value={selectCollaboratorEmails}
+          containerClassName="seatable-collaborator-selector-value"
+          collaboratorClassName="m-0"
+          collaborators={collaborators}
+          enableDeleteCollaborator={!readOnly}
+          onDeleteCollaborator={collaborator => onSelectCollaborator(collaborator.email)}
+          queryUser={queryUser}
+          collaboratorsCache={collaboratorsCache}
+          updateCollaboratorsCache={updateCollaboratorsCache}
+        />
+      )
+    } : {};
+    let options = Array.isArray(collaborators) ? this.createCollaboratorOptions(collaborators) : [];
     return (
       <DTableCustomizeSelect
-        className="dtable-ui-collaborator-selector"
+        className="collaborator-selector"
         value={value}
-        onSelectOption={this.props.onSelectCollaborator}
+        onSelectOption={onSelectCollaborator}
         options={options}
         placeholder={placeholder}
         isLocked={readOnly}
         supportMultipleSelect={isSupportMultipleSelect}
         searchable={true}
         searchPlaceholder={getLocale('Search_collaborator')}
-        isShowSelected={false}
+        isShowSelected={true}
         isInModal={isInModal}
       />
     );

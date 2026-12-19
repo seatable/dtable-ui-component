@@ -62,18 +62,8 @@
   color: var(--bs-icon-color);
 }
 
-.seatable-customize-select.dtable-ui-collaborator-selector .seatable-option-group .seatable-option-group-content,
 .seatable-customize-select.selector-group .seatable-option-group .seatable-option-group-content {
   padding: 10px;
-}
-
-.seatable-customize-select.dtable-ui-collaborator-selector .seatable-option-group .seatable-option-group-content {
-  padding: 10px 0;
-}
-
-.seatable-customize-select.dtable-ui-collaborator-selector .option {
-  padding: 5px 0 5px 10px !important;
-  line-height: 20px;
 }
 
 .seatable-customize-select.selector-group .option {

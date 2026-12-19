@@ -27,6 +27,9 @@ const propTypes = {
   collaborators: PropTypes.array,
   isInModal: PropTypes.bool,
   firstDayOfWeek: PropTypes.string,
+  queryUser: PropTypes.func,
+  collaboratorsCache: PropTypes.object,
+  updateCollaboratorsCache: PropTypes.func,
 };
 
 class FiltersList extends Component {
@@ -181,7 +184,10 @@ class FiltersList extends Component {
   };
 
   renderFilter = (filter, index, filterColumn) => {
-    const { filterConjunction, isInModal, columns, collaborators, userDepartmentIdsMap, departments, lang, firstDayOfWeek, readOnly } = this.props;
+    const {
+      filterConjunction, isInModal, columns, collaborators, userDepartmentIdsMap, departments, lang, firstDayOfWeek, readOnly,
+      queryUser, collaboratorsCache, updateCollaboratorsCache,
+    } = this.props;
     const conjunctionOptions = this.getConjunctionOptions();
     const columnOptions = this.getColumnOptions();
 
@@ -233,6 +239,9 @@ class FiltersList extends Component {
         updateConjunction={this.modifyFilterConjunction}
         firstDayOfWeek={firstDayOfWeek}
         readOnly={readOnly}
+        queryUser={queryUser}
+        collaboratorsCache={collaboratorsCache}
+        updateCollaboratorsCache={updateCollaboratorsCache}
       />
     );
   };

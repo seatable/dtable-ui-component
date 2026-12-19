@@ -50,8 +50,10 @@ const propTypes = {
   collaborators: PropTypes.array,
   errMsg: PropTypes.string,
   firstDayOfWeek: PropTypes.string,
+  queryUser: PropTypes.func,
+  collaboratorsCache: PropTypes.object,
+  updateCollaboratorsCache: PropTypes.func,
 };
-
 
 class FilterItem extends React.Component {
 
@@ -193,9 +195,9 @@ class FilterItem extends React.Component {
     this.props.updateFilter(index, newFilter);
   };
 
-  onSelectCollaborator = ({ columnOption: collaborator }) => {
+  onSelectCollaborator = (email) => {
     const { index, filter } = this.props;
-    let newFilter = getUpdatedFilterByCollaborator(filter, collaborator);
+    let newFilter = getUpdatedFilterByCollaborator(filter, email);
     this.resetState(newFilter);
     this.props.updateFilter(index, newFilter);
   };
@@ -532,6 +534,9 @@ class FilterItem extends React.Component {
             collaborators={collaborators}
             onSelectCollaborator={this.onSelectCollaborator}
             isInModal={this.props.isInModal}
+            queryUser={this.props.queryUser}
+            collaboratorsCache={this.props.collaboratorsCache}
+            updateCollaboratorsCache={this.props.updateCollaboratorsCache}
             readOnly={readOnly}
           />
         );
@@ -551,6 +556,9 @@ class FilterItem extends React.Component {
             isInModal={this.props.isInModal}
             readOnly={readOnly}
             filter_predicate={filter_predicate}
+            queryUser={this.props.queryUser}
+            collaboratorsCache={this.props.collaboratorsCache}
+            updateCollaboratorsCache={this.props.updateCollaboratorsCache}
           />
         );
       }
@@ -661,6 +669,9 @@ class FilterItem extends React.Component {
           placeholder={getLocale('Add_collaborator')}
           isInModal={this.props.isInModal}
           readOnly={readOnly}
+          queryUser={this.props.queryUser}
+          collaboratorsCache={this.props.collaboratorsCache}
+          updateCollaboratorsCache={this.props.updateCollaboratorsCache}
         />
       );
     }

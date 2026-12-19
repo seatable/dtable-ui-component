@@ -97,9 +97,8 @@ export const getUpdatedFilterBySelectMultiple = (filter, columnOption) => {
   return Object.assign({}, filter, { filter_term: filterTerm });
 };
 
-export const getUpdatedFilterByCollaborator = (filter, collaborator) => {
+export const getUpdatedFilterByCollaborator = (filter, selectedEmail) => {
   let filterTerm = filter.filter_term ? filter.filter_term.slice(0) : [];
-  let selectedEmail = collaborator.email;
   let collaborator_index = filterTerm.indexOf(selectedEmail);
   if (collaborator_index > -1) {
     filterTerm.splice(collaborator_index, 1);

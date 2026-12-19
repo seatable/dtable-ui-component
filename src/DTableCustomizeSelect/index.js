@@ -62,12 +62,6 @@ class DTableCustomizeSelect extends Component {
     document.removeEventListener('mousedown', this.handleDocumentMouseDown, true);
   }
 
-  getSelectedOptionTop = () => {
-    if (!this.selector) return 38;
-    const { height } = this.selector.getBoundingClientRect();
-    return height;
-  };
-
   getFilterOptions = (searchValue) => {
     const { options, searchable } = this.props;
     if (!searchable) return options || [];
@@ -117,7 +111,7 @@ class DTableCustomizeSelect extends Component {
             addOptionAble={addOptionAble}
             component={component}
             isShowSelected={this.props.isShowSelected}
-            top={this.getSelectedOptionTop()}
+            target={this.selector}
             options={options}
             onSelectOption={this.props.onSelectOption}
             searchable={searchable}
@@ -137,9 +131,8 @@ class DTableCustomizeSelect extends Component {
               addOptionAble={addOptionAble}
               component={component}
               isShowSelected={this.props.isShowSelected}
-              position={this.selector.getBoundingClientRect()}
+              target={this.selector}
               isInModal={isInModal}
-              top={this.getSelectedOptionTop()}
               options={options}
               onSelectOption={this.props.onSelectOption}
               searchable={searchable}
