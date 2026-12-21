@@ -38,6 +38,7 @@ const RowExpandDialog = forwardRef(({
 
   const modalRef = useRef(null);
   const isChangedRef = useRef(false);
+  const prevDefaultRowIdRef = useRef(defaultRow && defaultRow._id);
   const update = useRef({});
 
   const initStyle = useMemo(() => {
@@ -73,6 +74,7 @@ const RowExpandDialog = forwardRef(({
 
   const initRowData = useCallback(() => {
     setLoading(true);
+    prevDefaultRowIdRef.current = defaultRow && defaultRow._id;
     setRow(defaultRow);
     let validColumns = defaultColumns.map(c => ({ ...c, editable: checkEditable(c, defaultRow), width: 320 }));
     if (isInsertingRow) {
@@ -160,10 +162,22 @@ const RowExpandDialog = forwardRef(({
   }, []);
 
   useEffect(() => {
-    if (isAnimationEnd && defaultRow) {
+    if (!isAnimationEnd || !defaultRow) return;
+    const nextId = defaultRow._id;
+    const prevId = prevDefaultRowIdRef.current;
+    if (nextId !== prevId) {
+      prevDefaultRowIdRef.current = nextId;
+      isChangedRef.current = false;
+      update.current = {};
       setRow(defaultRow);
+      return;
     }
-  }, [defaultRow, isAnimationEnd]);
+    setRow(
+      (!saveImmediately || isInsertingRow) && Object.keys(update.current).length > 0
+        ? { ...defaultRow, ...update.current }
+        : defaultRow
+    );
+  }, [defaultRow, isAnimationEnd, isInsertingRow, saveImmediately]);
 
   useImperativeHandle(ref, () => ({
     getData: () => ({ row, columns }),

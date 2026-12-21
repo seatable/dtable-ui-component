@@ -1,4 +1,4 @@
-import React, { useState, useCallback, useEffect, Fragment } from 'react';
+import React, { useState, useCallback, useEffect, useMemo, Fragment } from 'react';
 import PropTypes from 'prop-types';
 import classnames from 'classnames';
 import FileItemFormatter from '../FileItemFormatter';
@@ -27,9 +27,11 @@ const FileFormatter = ({
   const getFileItemImageUrlList = useCallback((value) => {
     let newFileImageUrlList = [];
     value.forEach(fileItem => {
+      if (!fileItem) return;
       const { url, name } = fileItem;
-      let assetFileIndex = typeof url === 'string' ? url.indexOf('/asset') : -1;
-      if (assetFileIndex > -1) {
+      const hasUrl = typeof url === 'string' && url.length > 0;
+      const assetFileIndex = hasUrl ? url.indexOf('/asset') : -1;
+      if (hasUrl && (assetFileIndex > -1 || typeof getImageUrl === 'function')) {
         const isImage = imageCheck(name);
         if (isImage) {
           newFileImageUrlList.push(url);
@@ -37,7 +39,20 @@ const FileFormatter = ({
       }
     });
     setFileImageUrlList(newFileImageUrlList);
-  }, []);
+  }, [getImageUrl]);
+
+  const displayImageUrlList = useMemo(() => (
+    typeof getImageUrl === 'function'
+      ? fileImageUrlList.map((url) => getImageUrl(url))
+      : fileImageUrlList
+  ), [fileImageUrlList, getImageUrl]);
+
+  const handleLightboxDownload = useCallback((imgUrl, e) => {
+    if (typeof downloadImage !== 'function') return;
+    const idx = displayImageUrlList.indexOf(imgUrl);
+    const origUrl = idx >= 0 ? fileImageUrlList[idx] : imgUrl;
+    downloadImage(origUrl, e);
+  }, [displayImageUrlList, downloadImage, fileImageUrlList]);
 
   useEffect(() => {
     if (!isSupportOpenFile) return;
@@ -112,12 +127,12 @@ const FileFormatter = ({
           workspaceID={workspaceID}
           dtableUuid={dtableUuid}
           readOnly={true}
-          imageItems={fileImageUrlList}
+          imageItems={displayImageUrlList}
           imageIndex={largeImageIndex}
           closeImagePopup={hideLargeImage}
           moveToPrevImage={movePrev}
           moveToNextImage={moveNext}
-          downloadImage={downloadImage}
+          downloadImage={downloadImage ? handleLightboxDownload : undefined}
         />
       )}
     </div>

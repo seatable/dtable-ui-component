@@ -94,24 +94,30 @@ class LinkFormatter extends React.Component {
     this.otherTableID = '';
 
     this.state = {
-      value: props.linkMetaData ? this.getLinkedCellValue(props.row) : (props.value || []),
+      value: props.linkMetaData ? this.getLinkedCellValue(props.row, props) : (props.value || []),
     };
   }
 
   UNSAFE_componentWillReceiveProps(nextProps) {
     if (nextProps.linkMetaData) {
       const { row: nextRow } = nextProps;
-      if (nextRow?._id !== this.props.row?._id) {
-        this.setState({ value: this.getLinkedCellValue(nextRow) });
+      if (
+        !this.props.linkMetaData ||
+        nextProps.linkMetaData !== this.props.linkMetaData ||
+        nextRow?._id !== this.props.row?._id ||
+        nextProps.currentTableId !== this.props.currentTableId ||
+        nextProps.column !== this.props.column
+      ) {
+        this.setState({ value: this.getLinkedCellValue(nextRow, nextProps) });
       }
-    } else if (nextProps.value !== this.props.value) {
+    } else if (this.props.linkMetaData || nextProps.value !== this.props.value) {
       this.setState({ value: nextProps.value || [] });
     }
   }
 
-  getLinkedCellValue = (row) => {
-    if (!row || !this.props.linkMetaData) return [];
-    const { column, currentTableId, linkMetaData } = this.props;
+  getLinkedCellValue = (row, props = this.props) => {
+    if (!row || !props.linkMetaData) return [];
+    const { column, currentTableId, linkMetaData } = props;
     const { link_id, table_id, other_table_id } = column.data || {};
     this.linkID = link_id;
     this.tableID = currentTableId === table_id ? table_id : other_table_id;
