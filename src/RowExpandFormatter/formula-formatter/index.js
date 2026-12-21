@@ -17,14 +17,33 @@ import { getLocale } from '../../lang';
 import '../../FormulaFormatter/index.css';
 import './index.css';
 
+const flattenNestedValues = (items) => {
+  if (!Array.isArray(items)) return [];
+  const result = [];
+  const visit = (item) => {
+    if (Array.isArray(item)) {
+      item.forEach(visit);
+    } else if (item !== null && item !== undefined && item !== '') {
+      result.push(item);
+    }
+  };
+  visit(items);
+  return result;
+};
+
 export default class RowExpandFormulaFormatter extends React.Component {
 
   static propTypes = {
     value: PropTypes.any,
     column: PropTypes.object,
+    row: PropTypes.object,
     containerClassName: PropTypes.string,
     collaborators: PropTypes.array,
     departments: PropTypes.array,
+    config: PropTypes.object,
+    onOpenFile: PropTypes.func,
+    preferCustomOpenFile: PropTypes.bool,
+    downloadImage: PropTypes.func,
   };
 
   getGridCellClassName = (resultType) => {
@@ -87,7 +106,25 @@ export default class RowExpandFormulaFormatter extends React.Component {
     let formatterProps = this.getFormatterProps(array_type, array_data, collaborators, departments);
 
     if (isArrayFormatColumn(array_type)) {
-      formatterProps.value = value;
+      if (array_type === CellType.IMAGE) {
+        const rawImages = flattenNestedValues(value);
+        const { config, row } = this.props;
+        const getImageUrl = config && typeof config.getImageUrl === 'function' ? config.getImageUrl : null;
+        const displayImages = getImageUrl ? rawImages.map((imgUrl) => getImageUrl(imgUrl, column, row)) : rawImages;
+        formatterProps.value = displayImages;
+        if (formatterProps.downloadImage) {
+          const baseDownload = formatterProps.downloadImage;
+          formatterProps.downloadImage = (imgUrl, e) => {
+            const idx = displayImages.indexOf(imgUrl);
+            const origUrl = idx >= 0 ? rawImages[idx] : imgUrl;
+            baseDownload(origUrl, e, column, row);
+          };
+        }
+      } else if (array_type === CellType.FILE) {
+        formatterProps.value = flattenNestedValues(value);
+      } else {
+        formatterProps.value = value;
+      }
       return this.renderBorder(this.createColumnFormatter(Formatter, formatterProps));
     }
 
@@ -157,24 +194,64 @@ export default class RowExpandFormulaFormatter extends React.Component {
   }
 
   getFormatterProps = (array_type, array_data, collaborators, departments) => {
+    const safeArrayData = array_data || {};
+    const { config, onOpenFile, preferCustomOpenFile, downloadImage, column, row } = this.props;
+    const { server, workspaceID, dtableUuid } = config || {};
     switch (array_type) {
       case CellType.DURATION: {
-        const { duration_format } = array_data;
+        const { duration_format } = safeArrayData;
         return { format: duration_format };
       }
       case CellType.NUMBER:
       case CellType.RATE:
       case CellType.DEPARTMENT_SINGLE_SELECT: {
-        return { column: { data: array_data }, readOnly: true, departments };
+        return { column: { data: safeArrayData }, readOnly: true, departments };
       }
       case CellType.GEOLOCATION: {
-        return { data: array_data };
+        return { data: safeArrayData };
+      }
+      case CellType.FILE: {
+        const getImageUrl = config && typeof config.getImageUrl === 'function'
+          ? (url) => config.getImageUrl(url, column, row)
+          : undefined;
+        return {
+          ...safeArrayData,
+          server,
+          workspaceID,
+          dtableUuid,
+          isSupportOpenFile: typeof onOpenFile === 'function',
+          onOpenFile: typeof onOpenFile === 'function'
+            ? (preferCustomOpenFile ? (fileItem, previewerUrl) => onOpenFile(fileItem, column, row, previewerUrl) : onOpenFile)
+            : undefined,
+          preferCustomOpenFile,
+          getImageUrl,
+          downloadImage: typeof downloadImage === 'function' ? (url, e) => downloadImage(url, e, column, row) : undefined,
+        };
+      }
+      case CellType.IMAGE: {
+        return {
+          ...safeArrayData,
+          server,
+          dtableUuid,
+          isSupportPreview: true,
+          downloadImage,
+          readOnly: true,
+        };
+      }
+      case CellType.DIGITAL_SIGN: {
+        return {
+          ...safeArrayData,
+          config,
+        };
+      }
+      case CellType.CHECKBOX: {
+        return {
+          ...safeArrayData,
+          checkboxStyle: safeArrayData.checkbox_style || {},
+        };
       }
       default: {
-        if (array_type === CellType.CHECKBOX) {
-          array_data.checkboxStyle = array_data.checkbox_style;
-        }
-        return { ...array_data, collaborators };
+        return { ...safeArrayData, collaborators };
       }
     }
   };

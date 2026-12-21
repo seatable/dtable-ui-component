@@ -192,7 +192,7 @@ class Body extends React.Component {
         column={column}
         row={row}
         component={formatter}
-        downloadImage={getDownLoadFiles ? this.downloadImage : null}
+        downloadImage={props.downloadImage || (getDownLoadFiles ? this.downloadImage : null)}
       />
     );
   };

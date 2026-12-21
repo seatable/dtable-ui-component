@@ -57,7 +57,7 @@ class FilterGroup extends Component {
   };
 
   renderConjunction = () => {
-    const { index, filterConjunction, conjunctionOptions } = this.props;
+    const { index, filterConjunction, conjunctionOptions, isInModal, readOnly } = this.props;
     switch (index) {
       case 0: {
         return null;
@@ -69,6 +69,8 @@ class FilterGroup extends Component {
             value={activeConjunction}
             options={conjunctionOptions}
             onSelectOption={this.onSelectGroupConjunction}
+            isInModal={isInModal}
+            isLocked={readOnly}
           />
         );
       }
@@ -162,6 +164,7 @@ FilterGroup.propTypes = {
   index: PropTypes.number,
   isInModal: PropTypes.bool,
   level: PropTypes.number,
+  readOnly: PropTypes.bool,
   filterConjunction: PropTypes.string,
   filter: PropTypes.object,
   conjunctionOptions: PropTypes.array,

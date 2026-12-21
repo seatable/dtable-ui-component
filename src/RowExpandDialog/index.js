@@ -132,9 +132,11 @@ const RowExpandDialog = forwardRef(({
   }, [row, isInsertingRow, onSave, onToggle]);
 
   useEffect(() => {
+    let innerTimer = null;
     // use setTimeout to make sure real dom rendered
-    setTimeout(() => {
-      let dom = modalRef.current.firstChild;
+    const outerTimer = setTimeout(() => {
+      let dom = modalRef.current && modalRef.current.firstChild;
+      if (!dom) return;
       const { width, maxWidth, marginLeft, height } = style;
       dom.style.width = `${width}px`;
       dom.style.maxWidth = `${maxWidth}px`;
@@ -143,14 +145,25 @@ const RowExpandDialog = forwardRef(({
       dom.style.marginRight = 'unset';
       dom.style.marginTop = '28px';
       // after animation, change style and run callback
-      setTimeout(() => {
+      innerTimer = setTimeout(() => {
+        if (!modalRef.current || !modalRef.current.firstChild) return;
         setAnimationEnd(true);
         dom.style.transition = 'none';
         initRowData();
       }, 280);
     }, 1);
+    return () => {
+      clearTimeout(outerTimer);
+      if (innerTimer) clearTimeout(innerTimer);
+    };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
+  useEffect(() => {
+    if (isAnimationEnd && defaultRow) {
+      setRow(defaultRow);
+    }
+  }, [defaultRow, isAnimationEnd]);
 
   useImperativeHandle(ref, () => ({
     getData: () => ({ row, columns }),

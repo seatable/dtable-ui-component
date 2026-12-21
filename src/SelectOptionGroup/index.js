@@ -71,13 +71,18 @@ class SelectOptionGroup extends Component {
     } else if (keyCode === KeyCodes.Enter) {
       let option = this.filterOptions && this.filterOptions[this.state.activeIndex];
       if (option) {
-        this.props.onSelectOption(option.value);
-        if (!this.props.supportMultipleSelect) {
-          this.props.closeSelect();
-        }
+        this.selectOption(option.value);
       }
     } else if (keyCode === KeyCodes.Tab || keyCode === KeyCodes.Escape) {
       this.props.closeSelect();
+    }
+  };
+
+  selectOption = (value, event) => {
+    const { onSelectOption, closeSelect, supportMultipleSelect } = this.props;
+    onSelectOption(value, event);
+    if (!supportMultipleSelect) {
+      closeSelect();
     }
   };
 
@@ -145,7 +150,7 @@ class SelectOptionGroup extends Component {
   };
 
   renderOptGroup = (searchVal) => {
-    let { noOptionsPlaceholder, onSelectOption, value } = this.props;
+    let { noOptionsPlaceholder, value } = this.props;
     this.filterOptions = this.props.getFilterOptions(searchVal);
     if (this.filterOptions.length === 0) {
       return (
@@ -170,7 +175,7 @@ class SelectOptionGroup extends Component {
           index={i}
           isActive={isActive}
           value={opt.value}
-          onSelectOption={onSelectOption}
+          onSelectOption={this.selectOption}
           changeIndex={this.changeIndex}
           supportMultipleSelect={this.props.supportMultipleSelect}
           disableHover={this.state.disableHover}

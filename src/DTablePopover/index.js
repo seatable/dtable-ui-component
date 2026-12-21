@@ -33,6 +33,7 @@ class DTablePopover extends React.Component {
   onKeyDown = (e) => {
     const { canHideDTablePopover, hideDTablePopoverWithEsc } = this.props;
     if (e.keyCode === 27 && typeof hideDTablePopoverWithEsc === 'function') {
+      if (this.dtablePopoverRef?.querySelector('.seatable-customize-select.focus')) return;
       e.preventDefault();
       hideDTablePopoverWithEsc();
     } else if (e.keyCode === 13) {

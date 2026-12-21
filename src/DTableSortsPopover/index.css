@@ -1,0 +1,81 @@
+.dtable-ui-sorts-popover .dtable-ui-sort-item {
+  align-items: center;
+  display: flex;
+  padding: 0;
+  position: relative;
+}
+
+.dtable-ui-sorts-popover .dtable-ui-sort-item.is-dragging {
+  opacity: 0.45;
+}
+
+.dtable-ui-sorts-popover .dtable-ui-sort-item.is-drag-over::after {
+  background-color: #666;
+  bottom: -4px;
+  content: '';
+  height: 1px;
+  left: 0;
+  position: absolute;
+  width: 100%;
+}
+
+.dtable-ui-sorts-popover .dtable-ui-sort-item.is-drag-over-top::after {
+  bottom: auto;
+  top: -4px;
+}
+
+.dtable-ui-sorts-popover .dtable-ui-sort-delete {
+  align-items: center;
+  background: transparent;
+  border: 0;
+  border-radius: 4px;
+  color: var(--bs-icon-color, #666);
+  cursor: pointer;
+  display: inline-flex;
+  flex-shrink: 0;
+  font-size: 14px;
+  height: 24px;
+  justify-content: center;
+  margin-right: 8px;
+  padding: 0;
+  width: 24px;
+}
+
+.dtable-ui-sorts-popover .dtable-ui-sort-delete:hover {
+  background-color: rgba(0, 0, 0, 0.04);
+  color: #212529;
+}
+
+.dtable-ui-sorts-popover .dtable-ui-sort-column {
+  width: 160px;
+  flex-shrink: 0;
+}
+
+.dtable-ui-sorts-popover .dtable-ui-sort-column .seatable-customize-select {
+  height: 38px;
+  width: 160px;
+}
+
+.dtable-ui-sorts-popover .dtable-ui-sort-type {
+  margin-left: 8px;
+  width: 128px;
+  flex-shrink: 0;
+}
+
+.dtable-ui-sorts-popover .dtable-ui-sort-type .seatable-customize-select {
+  height: 38px;
+  width: 128px;
+}
+
+.dtable-ui-sorts-popover .dtable-ui-sort-drag {
+  align-items: center;
+  color: #666;
+  cursor: grab;
+  display: inline-flex;
+  flex-shrink: 0;
+  font-size: 14px;
+  height: 24px;
+  justify-content: center;
+  margin-left: 16px;
+  width: 24px;
+}

@@ -21,6 +21,8 @@ class RowExpandFormatter extends React.Component {
     departments: PropTypes.array,
     onClickButton: PropTypes.func,
     downloadFile: PropTypes.func,
+    onOpenFile: PropTypes.func,
+    preferCustomOpenFile: PropTypes.bool,
     deleteFile: PropTypes.func,
     downloadImage: PropTypes.func,
     onRotateImage: PropTypes.func,
@@ -196,9 +198,12 @@ class RowExpandFormatter extends React.Component {
           <Formatter
             value={cellValue}
             column={column}
+            row={row}
             downloadFile={this.props.downloadFile}
+            onOpenFile={this.props.onOpenFile}
             deleteFile={this.props.deleteFile}
             config={this.props.config}
+            readOnly={this.props.readOnly}
           />
         );
       }
@@ -207,10 +212,13 @@ class RowExpandFormatter extends React.Component {
           <Formatter
             value={cellValue}
             column={column}
+            row={row}
+            server={this.props.config?.server || ''}
             downloadImage={this.props.downloadImage}
             deleteFile={this.props.deleteFile}
             onRotateImage={this.props.onRotateImage}
             config={this.props.config}
+            readOnly={this.props.readOnly}
           />
         );
       }
@@ -233,17 +241,22 @@ class RowExpandFormatter extends React.Component {
           <Formatter
             value={cellValue}
             column={column}
+            row={row}
             collaborators={collaborators}
             containerClassName={containerClassName}
             departments={this.props.departments}
+            config={this.props.config}
+            onOpenFile={this.props.onOpenFile}
+            preferCustomOpenFile={this.props.preferCustomOpenFile}
+            downloadImage={this.props.downloadImage}
           />
         );
       }
       case CellType.LINK: {
         // handle link column do not have column.data.display_column
         const { data } = column;
-        const { display_column_key, array_type, array_data } = data;
-        if (!data.display_column) {
+        const { display_column_key, array_type, array_data } = data || {};
+        if (data && !data.display_column) {
           column = {
             ...column,
             data: {
@@ -260,6 +273,7 @@ class RowExpandFormatter extends React.Component {
           <Formatter
             value={cellValue}
             column={column}
+            row={row}
             collaborators={collaborators}
             containerClassName={containerClassName}
             renderEmpty={() => null}
@@ -301,7 +315,18 @@ class RowExpandFormatter extends React.Component {
         return (<Formatter data={column.data} containerClassName={containerClassName} onClickButton={this.props.onClickButton} />);
       }
       case CellType.DIGITAL_SIGN: {
-        return (<Formatter value={cellValue} containerClassName={containerClassName} config={this.props.config} />);
+        const { config } = this.props;
+        const signUrl = cellValue && typeof cellValue === 'object' ? cellValue.sign_image_url : '';
+        const proxiedSignUrl = signUrl && config && typeof config.getImageUrl === 'function'
+          ? config.getImageUrl(signUrl, column, row)
+          : '';
+        const signValue = proxiedSignUrl && proxiedSignUrl !== signUrl
+          ? { ...cellValue, sign_image_url: proxiedSignUrl }
+          : cellValue;
+        const signConfig = proxiedSignUrl && proxiedSignUrl !== signUrl
+          ? { server: config.server }
+          : config;
+        return (<Formatter value={signValue} containerClassName={containerClassName} config={signConfig} />);
       }
       case CellType.DEPARTMENT_SINGLE_SELECT: {
         return (<Formatter value={cellValue} departments={this.props.departments} />);
