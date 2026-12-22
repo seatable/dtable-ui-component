@@ -38,6 +38,7 @@ const RowExpandDialog = forwardRef(({
 
   const modalRef = useRef(null);
   const isChangedRef = useRef(false);
+  const prevDefaultRowIdRef = useRef(defaultRow && defaultRow._id);
   const update = useRef({});
 
   const initStyle = useMemo(() => {
@@ -73,6 +74,7 @@ const RowExpandDialog = forwardRef(({
 
   const initRowData = useCallback(() => {
     setLoading(true);
+    prevDefaultRowIdRef.current = defaultRow && defaultRow._id;
     setRow(defaultRow);
     let validColumns = defaultColumns.map(c => ({ ...c, editable: checkEditable(c, defaultRow), width: 320 }));
     if (isInsertingRow) {
@@ -132,9 +134,11 @@ const RowExpandDialog = forwardRef(({
   }, [row, isInsertingRow, onSave, onToggle]);
 
   useEffect(() => {
+    let innerTimer = null;
     // use setTimeout to make sure real dom rendered
-    setTimeout(() => {
-      let dom = modalRef.current.firstChild;
+    const outerTimer = setTimeout(() => {
+      let dom = modalRef.current && modalRef.current.firstChild;
+      if (!dom) return;
       const { width, maxWidth, marginLeft, height } = style;
       dom.style.width = `${width}px`;
       dom.style.maxWidth = `${maxWidth}px`;
@@ -143,14 +147,37 @@ const RowExpandDialog = forwardRef(({
       dom.style.marginRight = 'unset';
       dom.style.marginTop = '28px';
       // after animation, change style and run callback
-      setTimeout(() => {
+      innerTimer = setTimeout(() => {
+        if (!modalRef.current || !modalRef.current.firstChild) return;
         setAnimationEnd(true);
         dom.style.transition = 'none';
         initRowData();
       }, 280);
     }, 1);
+    return () => {
+      clearTimeout(outerTimer);
+      if (innerTimer) clearTimeout(innerTimer);
+    };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
+  useEffect(() => {
+    if (!isAnimationEnd || !defaultRow) return;
+    const nextId = defaultRow._id;
+    const prevId = prevDefaultRowIdRef.current;
+    if (nextId !== prevId) {
+      prevDefaultRowIdRef.current = nextId;
+      isChangedRef.current = false;
+      update.current = {};
+      setRow(defaultRow);
+      return;
+    }
+    setRow(
+      (!saveImmediately || isInsertingRow) && Object.keys(update.current).length > 0
+        ? { ...defaultRow, ...update.current }
+        : defaultRow
+    );
+  }, [defaultRow, isAnimationEnd, isInsertingRow, saveImmediately]);
 
   useImperativeHandle(ref, () => ({
     getData: () => ({ row, columns }),

@@ -21,6 +21,31 @@ const propTypes = {
   column: PropTypes.object,
   containerClassName: PropTypes.string,
   collaborators: PropTypes.array,
+  departments: PropTypes.array,
+  server: PropTypes.string,
+  workspaceID: PropTypes.oneOfType([PropTypes.string, PropTypes.number]),
+  dtableUuid: PropTypes.string,
+  isSupportOpenFile: PropTypes.bool,
+  onOpenFile: PropTypes.func,
+  preferCustomOpenFile: PropTypes.bool,
+  getImageUrl: PropTypes.func,
+  isSupportPreview: PropTypes.bool,
+  downloadImage: PropTypes.func,
+  readOnly: PropTypes.bool,
+};
+
+const flattenNestedValues = (items) => {
+  if (!Array.isArray(items)) return [];
+  const result = [];
+  const visit = (item) => {
+    if (Array.isArray(item)) {
+      item.forEach(visit);
+    } else if (item !== null && item !== undefined && item !== '') {
+      result.push(item);
+    }
+  };
+  visit(items);
+  return result;
 };
 
 class FormulaFormatter extends React.Component {
@@ -66,7 +91,9 @@ class FormulaFormatter extends React.Component {
     let formatterProps = this.getFormatterProps(array_type, array_data, collaborators);
 
     if (isArrayFormatColumn(array_type)) {
-      formatterProps.value = value;
+      formatterProps.value = (array_type === CellType.FILE || array_type === CellType.IMAGE)
+        ? flattenNestedValues(value)
+        : value;
       return this.createColumnFormatter(Formatter, formatterProps);
     }
 
@@ -100,18 +127,73 @@ class FormulaFormatter extends React.Component {
   }
 
   getFormatterProps = (array_type, array_data, collaborators) => {
+    const safeArrayData = array_data || {};
+    const {
+      departments,
+      server,
+      workspaceID,
+      dtableUuid,
+      isSupportOpenFile,
+      onOpenFile,
+      preferCustomOpenFile,
+      getImageUrl,
+      isSupportPreview,
+      downloadImage,
+      readOnly = true,
+    } = this.props;
     switch (array_type) {
       case CellType.DURATION: {
-        const { duration_format } = array_data;
+        const { duration_format } = safeArrayData;
         return { format: duration_format };
       }
       case CellType.NUMBER:
       case CellType.RATE:
       case CellType.GEOLOCATION: {
-        return { data: array_data };
+        return { data: safeArrayData };
+      }
+      case CellType.CHECKBOX: {
+        return {
+          ...safeArrayData,
+          checkboxStyle: safeArrayData.checkbox_style || {},
+        };
+      }
+      case CellType.FILE: {
+        return {
+          ...safeArrayData,
+          server,
+          workspaceID,
+          dtableUuid,
+          isSupportOpenFile,
+          onOpenFile,
+          preferCustomOpenFile,
+          getImageUrl,
+          downloadImage,
+        };
+      }
+      case CellType.IMAGE: {
+        return {
+          ...safeArrayData,
+          server,
+          dtableUuid,
+          isSupportPreview,
+          downloadImage,
+          readOnly,
+        };
+      }
+      case CellType.DIGITAL_SIGN: {
+        return {
+          ...safeArrayData,
+          config: { server, workspaceID, dtableUuid },
+        };
+      }
+      case CellType.DEPARTMENT_SINGLE_SELECT: {
+        return {
+          ...safeArrayData,
+          departments: departments || [],
+        };
       }
       default: {
-        return { ...array_data, collaborators };
+        return { ...safeArrayData, collaborators };
       }
     }
   };

@@ -11,7 +11,9 @@ export default class RowExpandFileFormatter extends React.PureComponent {
     value: PropTypes.oneOfType([PropTypes.string, PropTypes.array]),
     containerClassName: PropTypes.string,
     column: PropTypes.object,
+    row: PropTypes.object,
     downloadFile: PropTypes.func,
+    onOpenFile: PropTypes.func,
     deleteFile: PropTypes.func,
     readOnly: PropTypes.bool,
   };
@@ -22,7 +24,7 @@ export default class RowExpandFileFormatter extends React.PureComponent {
   };
 
   render() {
-    let { value, containerClassName, column, downloadFile, deleteFile, readOnly, config } = this.props;
+    let { value, containerClassName, column, row, downloadFile, onOpenFile, deleteFile, readOnly, config } = this.props;
     if (!Array.isArray(value) || value.length === 0) {
       return null;
     }
@@ -35,8 +37,10 @@ export default class RowExpandFileFormatter extends React.PureComponent {
               key={index}
               index={index}
               column={column}
+              row={row}
               config={config}
               downloadFile={downloadFile}
+              onOpenFile={onOpenFile}
               deleteFile={deleteFile}
               readOnly={readOnly}
             />

@@ -95,6 +95,9 @@ export { default as FieldDisplaySetting } from './FieldDisplaySetting';
 
 // popover
 export { default as DTableFiltersPopover } from './DTableFiltersPopover';
+export { default as DTableSortsPopover } from './DTableSortsPopover';
+export { default as DTableGroupbysPopover } from './DTableGroupbysPopover';
+export { default as DTableRowHeightPopover, ROW_HEIGHT_TYPE } from './DTableRowHeightPopover';
 
 // clickOutside
 export { default as ClickOutside } from './ClickOutside';

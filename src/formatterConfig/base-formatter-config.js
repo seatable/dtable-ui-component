@@ -21,6 +21,7 @@ import EmailFormatter from '../EmailFormatter';
 import DurationFormatter from '../DurationFormatter';
 import RateFormatter from '../RateFormatter';
 import ButtonFormatter from '../ButtonFormatter';
+import DigitalSignFormatter from '../DigitalSignFormatter';
 import DepartmentSingleSelectFormatter from '../DepartmentSingleSelectFormatter';
 
 const BaseFormatterConfig = {
@@ -46,6 +47,7 @@ const BaseFormatterConfig = {
   [CellType.DURATION]: <DurationFormatter />,
   [CellType.RATE]: <RateFormatter />,
   [CellType.BUTTON]: <ButtonFormatter />,
+  [CellType.DIGITAL_SIGN]: <DigitalSignFormatter />,
   [CellType.DEPARTMENT_SINGLE_SELECT]: <DepartmentSingleSelectFormatter />,
 };
 

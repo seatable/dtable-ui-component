@@ -14,9 +14,11 @@ const FileFormatter = ({
   renderItem,
   isSupportOpenFile = false,
   onOpenFile,
+  preferCustomOpenFile = false,
   server,
   workspaceID,
   dtableUuid,
+  getImageUrl,
   downloadImage,
 }) => {
   const [largeImageIndex, setLargeImageIndex] = useState(-1);
@@ -47,22 +49,27 @@ const FileFormatter = ({
   }, []);
 
   const openFile = useCallback((fileItem) => {
-    if (!isSupportOpenFile) return;
-    let openFileUrl = fileItem.url;
+    if (!isSupportOpenFile || !fileItem) return;
+    let openFileUrl = typeof fileItem.url === 'string' ? fileItem.url : '';
+    let assetFileIndex = openFileUrl.indexOf('/asset');
+    let previewerUrl = assetFileIndex > -1 ? openFileUrl.replace('/asset', '/asset-preview') : openFileUrl;
+    if (preferCustomOpenFile && typeof onOpenFile === 'function') {
+      onOpenFile(fileItem, previewerUrl);
+      return;
+    }
     const imageIndex = fileImageUrlList.indexOf(openFileUrl);
     if (imageIndex > -1) {
       showLargeImage(imageIndex);
       return;
     }
-    let previewerUrl;
-    let assetFileIndex = openFileUrl.indexOf('/asset');
     if (assetFileIndex > -1) {
-      previewerUrl = openFileUrl.replace('/asset', '/asset-preview');
-      if (!onOpenFile) window.open(previewerUrl, '_blank');
-      onOpenFile(previewerUrl);
+      if (typeof onOpenFile === 'function') {
+        onOpenFile(previewerUrl);
+      } else {
+        window.open(previewerUrl, '_blank');
+      }
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [fileImageUrlList, isSupportOpenFile, showLargeImage]);
+  }, [fileImageUrlList, isSupportOpenFile, onOpenFile, preferCustomOpenFile, showLargeImage]);
 
   const moveNext = useCallback(() => {
     setLargeImageIndex((prevIndex) => (prevIndex + 1) % fileImageUrlList.length);
@@ -95,7 +102,7 @@ const FileFormatter = ({
   return (
     <div className={className}>
       {value.map((item, index) => {
-        const dom = (<FileItemFormatter openFile={openFile} file={item} config={{ server, dtableUuid, workspaceID }} />);
+        const dom = (<FileItemFormatter openFile={openFile} file={item} config={{ server, dtableUuid, workspaceID, getImageUrl }} />);
         if (renderItem) return (<Fragment key={index}>{renderItem(dom)}</Fragment>);
         return (<Fragment key={index}>{dom}</Fragment>);
       })}
@@ -124,9 +131,11 @@ FileFormatter.propTypes = {
   renderItem: PropTypes.func,
   onOpenFile: PropTypes.func,
   isSupportOpenFile: PropTypes.bool,
+  preferCustomOpenFile: PropTypes.bool,
   server: PropTypes.string,
-  workspaceID: PropTypes.string,
+  workspaceID: PropTypes.oneOfType([PropTypes.string, PropTypes.number]),
   dtableUuid: PropTypes.string,
+  getImageUrl: PropTypes.func,
   downloadImage: PropTypes.func
 };
 

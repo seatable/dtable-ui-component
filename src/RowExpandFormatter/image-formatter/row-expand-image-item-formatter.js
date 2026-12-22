@@ -14,7 +14,9 @@ export default class RowExpandImageItemFormatter extends Component {
     onImageClick: PropTypes.func,
     index: PropTypes.number.isRequired,
     url: PropTypes.string.isRequired,
+    originalUrl: PropTypes.string,
     column: PropTypes.object.isRequired,
+    row: PropTypes.object,
     readOnly: PropTypes.bool,
   };
 
@@ -42,7 +44,8 @@ export default class RowExpandImageItemFormatter extends Component {
   onClickDownload = (e) => {
     e.preventDefault();
     e.stopPropagation();
-    this.props.downloadFile(this.props.url, e);
+    const { downloadFile, originalUrl, url, column, row } = this.props;
+    downloadFile(originalUrl || url, e, column, row);
   };
 
   onDelete = (e) => {
@@ -56,9 +59,15 @@ export default class RowExpandImageItemFormatter extends Component {
   };
 
   render() {
-    const { url, column, index, readOnly, downloadFile, deleteFile } = this.props;
+    const { url, originalUrl, column, index, readOnly, downloadFile, deleteFile } = this.props;
     const id = 'image-list-preview-item' + column.key + index;
-    const name = decodeURI(url.slice(url.lastIndexOf('/') + 1));
+    const sourceUrl = (originalUrl || url || '').split('?')[0];
+    let name = sourceUrl.slice(sourceUrl.lastIndexOf('/') + 1);
+    try {
+      name = decodeURI(name);
+    } catch {
+      // keep raw name if malformed URI encoding
+    }
     return (
       <>
         <div key={`image-${index}`} className="row-expand-item-image" id={id} onClick={this.onClickImage}>

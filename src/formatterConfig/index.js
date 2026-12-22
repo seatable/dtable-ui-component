@@ -7,6 +7,7 @@ import FormulaFormatter from '../FormulaFormatter';
 const FormatterConfig = {
   ...BaseFormatterConfig,
   [CellType.FORMULA]: <FormulaFormatter />,
+  [CellType.LINK_FORMULA]: <FormulaFormatter />,
   [CellType.LINK]: <LinkFormatter />,
 };
 

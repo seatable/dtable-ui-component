@@ -3,13 +3,14 @@ import PropTypes from 'prop-types';
 import { Button } from 'reactstrap';
 import { FILTER_CONJUNCTION_TYPE, getValidFilters } from 'dtable-utils';
 import CommonAddTool from '../DTableCommonAddTool';
-import { getDefaultFilter, getDefaultFilterGroup } from './utils';
+import { getDefaultFilter, getDefaultFilterGroup, getFilterColumns } from './utils';
 import FiltersList from './widgets/filter-list';
 import DTablePopover from '../DTablePopover';
 import DTableIcon from '../DTableIcon';
 import { SUPPORT_CONJUNCTIONS } from './constants';
 import { getLocale } from '../lang';
 
+import '../common/view-control-popover.css';
 import './index.css';
 
 /**
@@ -27,6 +28,7 @@ class DTableFiltersPopover extends Component {
     className: '',
     placement: 'auto-start',
     isSupportAdvanced: false,
+    useViewControlStyle: false,
   };
 
   constructor(props) {
@@ -88,25 +90,35 @@ class DTableFiltersPopover extends Component {
   };
 
   render() {
-    const { target, columns, placement, isSupportAdvanced, departments, lang, readOnly, userDepartmentIdsMap, firstDayOfWeek } = this.props;
+    const {
+      target, columns, placement, isSupportAdvanced, departments, lang, readOnly,
+      userDepartmentIdsMap, firstDayOfWeek, useViewControlStyle, boundariesElement,
+    } = this.props;
     const { filters, filterConjunction } = this.state;
-    const canAddFilter = columns.length > 0;
+    const canAddFilter = getFilterColumns(columns).length > 0;
+    const popoverClassName = useViewControlStyle
+      ? 'dtable-ui-view-control-popover dtable-ui-filter-popover'
+      : 'dtable-ui-filter-popover';
+    const resolvedBoundariesElement = boundariesElement !== undefined
+      ? boundariesElement
+      : (useViewControlStyle ? undefined : document.body);
     return (
       <DTablePopover
         target={target}
         placement={placement}
-        popoverClassName="dtable-ui-filter-popover"
+        popoverClassName={popoverClassName}
         hideDTablePopover={this.props.hidePopover}
         hideDTablePopoverWithEsc={this.props.hidePopover}
-        boundariesElement={document.body}
+        boundariesElement={resolvedBoundariesElement}
       >
         <div ref={ref => this.dtablePopoverRef = ref} onClick={this.onPopoverInsideClick} className={this.props.className}>
           <FiltersList
             isInModal
+            className={useViewControlStyle ? 'dtable-ui-view-control-list' : undefined}
             filterConjunction={filterConjunction}
             filters={filters}
             columns={columns}
-            emptyPlaceholder={getLocale('No_filters')}
+            emptyPlaceholder={getLocale(useViewControlStyle ? 'No_filters_applied_to_this_view' : 'No_filters')}
             collaborators={this.props.collaborators}
             readOnly={readOnly}
             userDepartmentIdsMap={userDepartmentIdsMap}
@@ -115,7 +127,21 @@ class DTableFiltersPopover extends Component {
             firstDayOfWeek={firstDayOfWeek}
             updateFilters={this.updateFilters}
           />
-          {!isSupportAdvanced && !readOnly &&
+          {useViewControlStyle && !readOnly &&
+            <div className="dtable-ui-view-control-actions dtable-popover-footer">
+              <button type="button" className="dtable-ui-view-control-add" onClick={this.addFilter} disabled={!canAddFilter}>
+                <DTableIcon symbol="plus-sign" />
+                {getLocale('Add_filter')}
+              </button>
+              {isSupportAdvanced && (
+                <button type="button" className="dtable-ui-view-control-add" onClick={this.addFilterGroup} disabled={!canAddFilter}>
+                  <DTableIcon symbol="plus-sign" />
+                  {getLocale('Add_filter_group')}
+                </button>
+              )}
+            </div>
+          }
+          {!useViewControlStyle && !isSupportAdvanced && !readOnly &&
             <CommonAddTool
               className={`popover-add-tool ${canAddFilter ? '' : 'disabled'}`}
               callBack={canAddFilter ? () => this.addFilter() : () => {}}
@@ -123,7 +149,7 @@ class DTableFiltersPopover extends Component {
               addIconClassName="popover-add-icon"
             />
           }
-          {isSupportAdvanced && !readOnly &&
+          {!useViewControlStyle && isSupportAdvanced && !readOnly &&
             <div className="add-buttons">
               <Button
                 className="mr-4"
@@ -177,6 +203,8 @@ DTableFiltersPopover.propTypes = {
   placement: PropTypes.string,
   isSupportAdvanced: PropTypes.bool,
   readOnly: PropTypes.bool,
+  useViewControlStyle: PropTypes.bool,
+  boundariesElement: PropTypes.any,
 };
 
 export default DTableFiltersPopover;

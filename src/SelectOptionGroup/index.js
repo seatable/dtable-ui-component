@@ -39,18 +39,25 @@ class SelectOptionGroup extends Component {
   }
 
   resetMenuStyle = () => {
+    if (!this.optionGroupRef) return;
     const { isInModal, position } = this.props;
-    const { top, height } = this.optionGroupRef.getBoundingClientRect();
+    const { top, left, width, height } = this.optionGroupRef.getBoundingClientRect();
     if (isInModal) {
-      if (position.y + position.height + height > window.innerHeight) {
-        this.optionGroupRef.style.top = (position.y - height) + 'px';
+      if (position.y + position.height + 4 + height > window.innerHeight) {
+        this.optionGroupRef.style.top = Math.max(8, position.y - height - 4) + 'px';
+      }
+      if (left + width > window.innerWidth - 8) {
+        this.optionGroupRef.style.left = Math.max(8, window.innerWidth - width - 8) + 'px';
       }
       this.optionGroupRef.style.opacity = 1;
       this.searchInputRef.current && this.searchInputRef.current.inputRef.focus();
     } else {
       if (height + top > window.innerHeight) {
         const borderWidth = 2;
-        this.optionGroupRef.style.top = -1 * (height + borderWidth) + 'px';
+        this.optionGroupRef.style.top = -1 * (height + borderWidth + 4) + 'px';
+      }
+      if (left + width > window.innerWidth - 8) {
+        this.optionGroupRef.style.left = (window.innerWidth - width - left - 8) + 'px';
       }
     }
   };
@@ -64,13 +71,18 @@ class SelectOptionGroup extends Component {
     } else if (keyCode === KeyCodes.Enter) {
       let option = this.filterOptions && this.filterOptions[this.state.activeIndex];
       if (option) {
-        this.props.onSelectOption(option.value);
-        if (!this.props.supportMultipleSelect) {
-          this.props.closeSelect();
-        }
+        this.selectOption(option.value);
       }
     } else if (keyCode === KeyCodes.Tab || keyCode === KeyCodes.Escape) {
       this.props.closeSelect();
+    }
+  };
+
+  selectOption = (value, event) => {
+    const { onSelectOption, closeSelect, supportMultipleSelect } = this.props;
+    onSelectOption(value, event);
+    if (!supportMultipleSelect) {
+      closeSelect();
     }
   };
 
@@ -138,7 +150,7 @@ class SelectOptionGroup extends Component {
   };
 
   renderOptGroup = (searchVal) => {
-    let { noOptionsPlaceholder, onSelectOption, value } = this.props;
+    let { noOptionsPlaceholder, value } = this.props;
     this.filterOptions = this.props.getFilterOptions(searchVal);
     if (this.filterOptions.length === 0) {
       return (
@@ -163,7 +175,7 @@ class SelectOptionGroup extends Component {
           index={i}
           isActive={isActive}
           value={opt.value}
-          onSelectOption={onSelectOption}
+          onSelectOption={this.selectOption}
           changeIndex={this.changeIndex}
           supportMultipleSelect={this.props.supportMultipleSelect}
           disableHover={this.state.disableHover}
@@ -180,30 +192,39 @@ class SelectOptionGroup extends Component {
       className, addOptionAble, component } = this.props;
     const { AddOption } = component || {};
     let { searchVal } = this.state;
+    const resolvedMinWidth = Math.max(minWidth || 0, 200);
     let style = { top: top || 0, left: left || 0 };
     if (minWidth) {
-      style = { top: top || 0, left: left || 0, minWidth };
+      style = { top: top || 0, left: left || 0, minWidth: resolvedMinWidth };
     }
     if (isInModal) {
       style = {
         position: 'fixed',
         left: position.x,
         top: position.y + position.height,
-        minWidth: position.width,
+        minWidth: Math.max(position.width, resolvedMinWidth),
         opacity: 0,
       };
     }
     style.top = style.top + 4;
+    const selectedHeaderContent = isShowSelected && value ? (value.selectedLabel || value.label) : null;
     return (
       <ClickOutside ref={ref => this.clickOutsideRef = ref} onClickOutside={this.props.onClickOutside}>
         <div
-          className={classnames('seatable-option-group', className ? 'seatable-option-group-' + className : '', { 'pt-0': isShowSelected, })}
+          className={classnames(
+            'seatable-option-group',
+            className ? 'seatable-option-group-' + className : '',
+            {
+              'pt-0': isShowSelected,
+              'has-selected-header': isShowSelected,
+            }
+          )}
           ref={(ref) => this.optionGroupRef = ref}
           style={style}
           onMouseDown={this.onMouseDown}
         >
-          {isShowSelected &&
-            <div className="editor-list-delete mb-2" onClick={(e) => e.stopPropagation()}>{value.label || ''}</div>
+          {selectedHeaderContent &&
+            <div className="editor-list-delete" onClick={(e) => e.stopPropagation()}>{selectedHeaderContent}</div>
           }
           {searchable && (
             <div className="seatable-select-search">

@@ -19,7 +19,7 @@ class FilterItemUtils {
       label: (
         <Fragment>
           <span className="filter-header-icon">
-            <DTableColumnIcon column={column} />
+            <DTableColumnIcon column={column} ariaHidden={true} />
           </span>
           <span className='select-option-name' title={name} aria-label={name} >
             {name}

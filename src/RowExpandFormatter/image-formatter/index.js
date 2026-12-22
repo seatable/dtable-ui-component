@@ -21,6 +21,8 @@ export default class RowExpandImageFormatter extends React.Component {
     moveToNextRowImage: PropTypes.func,
     onCloseCallback: PropTypes.func,
     column: PropTypes.object,
+    row: PropTypes.object,
+    config: PropTypes.object,
   };
 
   static defaultProps = {
@@ -64,21 +66,33 @@ export default class RowExpandImageFormatter extends React.Component {
   };
 
   render() {
-    const { value, server, containerClassName, readOnly, column } = this.props;
+    const { value, server, containerClassName, readOnly, column, row, config } = this.props;
     const { isPreviewImage, previewImageIndex } = this.state;
     if (!Array.isArray(value) || value.length === 0) {
       return null;
     }
+    const getImageUrl = config && typeof config.getImageUrl === 'function' ? config.getImageUrl : null;
+    const displayImages = getImageUrl ? value.map((item) => getImageUrl(item, column, row)) : value;
+    const handleLightboxDownload = this.props.downloadImage
+      ? (imgUrl, e) => {
+        const idx = displayImages.indexOf(imgUrl);
+        const origUrl = idx >= 0 ? value[idx] : imgUrl;
+        this.props.downloadImage(origUrl, e, column, row);
+      }
+      : undefined;
+
     return (
       <Fragment>
         <div className={classnames('dtable-ui cell-formatter-container row-expand-image-formatter', containerClassName)}>
           {value.map((item, index) => {
             return (
               <RowExpandImageImageFormatter
-                url={item}
+                url={displayImages[index]}
+                originalUrl={item}
                 key={index}
                 index={index}
                 column={column}
+                row={row}
                 downloadFile={this.props.downloadImage}
                 deleteFile={this.props.deleteFile}
                 readOnly={readOnly}
@@ -89,13 +103,13 @@ export default class RowExpandImageFormatter extends React.Component {
         </div>
         {isPreviewImage && (
           <ImagePreviewerLightbox
-            imageItems={value}
+            imageItems={displayImages}
             imageIndex={previewImageIndex}
             closeImagePopup={this.closeImagePopup}
             moveToPrevImage={this.movePrev}
             moveToNextImage={this.moveNext}
             deleteImage={this.props.deleteFile}
-            downloadImage={this.props.downloadImage}
+            downloadImage={handleLightboxDownload}
             onRotateImage={this.props.rotateImage}
             onViewOriginal={this.props.onViewOriginal}
             readOnly={readOnly}
