@@ -28,6 +28,7 @@ const propTypes = {
   isSupportOpenFile: PropTypes.bool,
   onOpenFile: PropTypes.func,
   preferCustomOpenFile: PropTypes.bool,
+  getImageUrl: PropTypes.func,
   isSupportPreview: PropTypes.bool,
   downloadImage: PropTypes.func,
   readOnly: PropTypes.bool,
