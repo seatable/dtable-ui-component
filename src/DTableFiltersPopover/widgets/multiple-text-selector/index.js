@@ -5,6 +5,7 @@ import ClickOutside from '../../../ClickOutside';
 import DTableIcon from '../../../DTableIcon';
 
 import './index.css';
+import isHotkey from 'is-hotkey';
 
 const MultipleTextSelector = ({
   value,
@@ -41,7 +42,7 @@ const MultipleTextSelector = ({
   const onEmailChange = useCallback((event) => {
     const newValue = event.target.value;
     if (newValue === text) return;
-    if (newValue.endsWith(',') || newValue.endsWith('，')) {
+    if (newValue.endsWith(';') || newValue.endsWith('；')) {
       const newText = newValue.slice(0, -1).trim();
       if (!newText || texts.includes(newText)) {
         setText('');
@@ -68,6 +69,20 @@ const MultipleTextSelector = ({
     setText('');
     onChange && onChange(newEmails);
     return newEmails;
+  }, [text, texts, onChange]);
+
+  const onKeyDown = useCallback((event) => {
+    event.stopPropagation();
+    if (isHotkey('enter', event)) {
+      const newText = text.trim();
+      if (newText && !texts.includes(newText)) {
+        const newTexts = [...texts, newText];
+        setTexts(newTexts);
+        setText('');
+        onChange && onChange(newTexts);
+        return;
+      }
+    }
   }, [text, texts, onChange]);
 
   useImperativeHandle(ref, () => ({
@@ -103,6 +118,7 @@ const MultipleTextSelector = ({
             value={text}
             onChange={onEmailChange}
             onFocus={() => setFocus(true)}
+            onKeyDown={onKeyDown}
             onBlur={formatToEmail}
           />
         )}
