@@ -1,0 +1,114 @@
+import React, { forwardRef, useCallback, useEffect, useImperativeHandle, useRef, useState } from 'react';
+import { Input } from 'reactstrap';
+import classnames from 'classnames';
+import ClickOutside from '../../../ClickOutside';
+import DTableIcon from '../../../DTableIcon';
+
+import './index.css';
+
+const MultipleTextSelector = ({
+  value,
+  readonly = false,
+  onChange,
+}, ref) => {
+  const [focus, setFocus] = useState(false);
+  const [text, setText] = useState('');
+  const [texts, setTexts] = useState(Array.isArray(value) ? value.filter(Boolean) : []);
+
+  const inputRef = useRef(null);
+
+  useEffect(() => {
+    setTexts(Array.isArray(value) ? value.filter(Boolean) : []);
+  }, [value]);
+
+  const handleClick = useCallback((event) => {
+    event.stopPropagation();
+    event.nativeEvent.stopImmediatePropagation();
+    if (readonly) return;
+    setFocus(true);
+    if (!inputRef.current) return;
+    inputRef.current.focus();
+  }, [readonly]);
+
+  const handleRemove = useCallback((event, textToRemove) => {
+    event.stopPropagation();
+    event.nativeEvent.stopImmediatePropagation();
+    const newTexts = texts.filter(item => item !== textToRemove);
+    setTexts(newTexts);
+    onChange && onChange(newTexts);
+  }, [texts, onChange]);
+
+  const onEmailChange = useCallback((event) => {
+    const newValue = event.target.value;
+    if (newValue === text) return;
+    if (newValue.endsWith(',') || newValue.endsWith('，')) {
+      const newText = newValue.slice(0, -1).trim();
+      if (!newText || texts.includes(newText)) {
+        setText('');
+        return;
+      }
+      const newTexts = [...texts, newText];
+      setTexts(newTexts);
+      setText('');
+      onChange && onChange(newTexts);
+      return;
+    }
+    setText(newValue);
+  }, [text, texts, onChange]);
+
+  const formatToEmail = useCallback(() => {
+    const newEmail = text.trim();
+    if (!newEmail || texts.includes(newEmail)) {
+      setText('');
+      return texts;
+    }
+
+    const newEmails = [...texts, newEmail];
+    setTexts(newEmails);
+    setText('');
+    onChange && onChange(newEmails);
+    return newEmails;
+  }, [text, texts, onChange]);
+
+  useImperativeHandle(ref, () => ({
+    getValue: formatToEmail,
+  }), [formatToEmail]);
+
+  return (
+    <ClickOutside onClickOutside={() => setFocus(false)}>
+      <div
+        className={classnames('seatable-multiple-text-selector form-control', {
+          'focus': focus,
+          'readonly': readonly,
+          'invalid': texts.length === 0,
+        })}
+        onClick={handleClick}
+      >
+        {texts.length > 0 && texts.map((text, index) => {
+          return (
+            <div className={classnames('seatable-multiple-text-item', { 'cursor-pointer': !readonly })} key={`${text}_${index}`} title={text}>
+              <div className="flex-1 text-truncate seatable-multiple-text-value">{text}</div>
+              {!readonly && (
+                <div className="link-item-remove seatable-icon-btn" onClick={(event) => handleRemove(event, text)}>
+                  <DTableIcon symbol="close" />
+                </div>
+              )}
+            </div>
+          );
+        })}
+        {!readonly && (
+          <Input
+            innerRef={inputRef}
+            className="seatable-multiple-text-input"
+            value={text}
+            onChange={onEmailChange}
+            onFocus={() => setFocus(true)}
+            onBlur={formatToEmail}
+          />
+        )}
+      </div>
+    </ClickOutside>
+  );
+};
+
+export default forwardRef(MultipleTextSelector);

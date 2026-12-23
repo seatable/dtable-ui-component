@@ -32,6 +32,7 @@ import {
 import { DELETED_OPTION_BACKGROUND_COLOR, DELETED_OPTION_TIPS, EMPTY_PREDICATE, INPUT_CMP_TYPE_MAP } from '../constants';
 import { isCheckboxColumn } from '../../utils/column-utils';
 import { getLocale } from '../../lang';
+import MultipleTextSelector from './multiple-text-selector';
 
 const propTypes = {
   index: PropTypes.number.isRequired,
@@ -309,6 +310,13 @@ class FilterItem extends React.Component {
     }
   };
 
+  onSelectMultipleText = (values) => {
+    const { index, filter } = this.props;
+    let newFilter = Object.assign({}, filter, { filter_term: values });
+    this.resetState(newFilter);
+    this.props.updateFilter(index, newFilter);
+  };
+
   renderConjunction = () => {
     const { index, filterConjunction, conjunctionOptions, readOnly, isInModal } = this.props;
     switch (index) {
@@ -335,6 +343,13 @@ class FilterItem extends React.Component {
     }
 
   };
+
+  renderMultipleText = (value) => {
+    const { readOnly } = this.props;
+    return (
+      <MultipleTextSelector value={value} readonly={readOnly} onChange={this.onSelectMultipleText} />
+    );
+  }
 
   renderMultipleSelectOption = (options = [], filterTerm) => {
     const { filter, readOnly } = this.props;
@@ -622,7 +637,7 @@ class FilterItem extends React.Component {
   renderFilterTermByArrayType = (filterPredicate, filterTerm, index, filterColumn) => {
     const { collaborators, departments, readOnly } = this.props;
     const { data } = filterColumn || {};
-    const { array_type, array_data } = data || {};
+    const { array_type, array_data, is_multiple = false } = data || {};
     if (!array_type) {
       return null;
     }
@@ -663,6 +678,10 @@ class FilterItem extends React.Component {
           readOnly={readOnly}
         />
       );
+    }
+
+    if (array_type === CellType.TEXT && is_multiple) {
+      return this.renderMultipleText(filterTerm);
     }
     return this.getInputComponent(INPUT_CMP_TYPE_MAP.TEXT);
   };

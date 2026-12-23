@@ -134,6 +134,10 @@
   color: #798d99;
 }
 
+.dtable-ui-filters-list .filter-item .filter-term:has(.seatable-multiple-text-selector) {
+  max-width: 600px;
+}
+
 .dtable-ui-filters-list .filter-conjunction {
   width: 88px;
 }
