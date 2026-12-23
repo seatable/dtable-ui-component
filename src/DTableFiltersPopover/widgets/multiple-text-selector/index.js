@@ -14,12 +14,12 @@ const MultipleTextSelector = ({
 }, ref) => {
   const [focus, setFocus] = useState(false);
   const [text, setText] = useState('');
-  const [texts, setTexts] = useState(Array.isArray(value) ? value.filter(Boolean) : []);
+  const [texts, setTexts] = useState(Array.isArray(value) ? value.filter(Boolean) : [`${value || ''}`].filter(Boolean));
 
   const inputRef = useRef(null);
 
   useEffect(() => {
-    setTexts(Array.isArray(value) ? value.filter(Boolean) : []);
+    setTexts(Array.isArray(value) ? value.filter(Boolean) : [`${value || ''}`].filter(Boolean));
   }, [value]);
 
   const handleClick = useCallback((event) => {
