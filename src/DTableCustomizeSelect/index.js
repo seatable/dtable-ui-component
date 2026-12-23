@@ -25,7 +25,13 @@ class DTableCustomizeSelect extends Component {
     */
     if (this.state.isShowSelectOptions) event.stopPropagation();
     const target = event.target;
-    if (target && target.closest && (target.closest('.seatable-option-group') || target.closest('.editor-list-delete'))) return;
+    if (target && target.closest && (
+      target.closest('.editor-list-delete') ||
+      target.closest('.seatable-select-search') ||
+      (target.closest('.seatable-option-group') && !target.closest('.seatable-select-option'))
+    )) {
+      return;
+    }
     const eventClassName = getEventClassName(event);
     if (this.props.isLocked || eventClassName.indexOf('option-search-control') > -1 || eventClassName === 'seatable-select-search') return;
     // Prevent closing by pressing the spacebar in the search input
