@@ -206,7 +206,10 @@ class NumberEditor extends React.Component {
   };
 
   onBlur = () => {
-    if (!this.hasUserEditedValue) return true;
+    if (!this.hasUserEditedValue) {
+      if (this.props.isInModal && this.props.onBlur) this.props.onBlur();
+      return true;
+    }
 
     const inputValue = this.getInputNode().value.trim();
     const value = this.getValue();
