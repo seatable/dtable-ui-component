@@ -70,7 +70,16 @@ const isValidNumberInput = (value, column) => {
   let valueWithoutSign = normalizedValue;
   if (valueWithoutSign.startsWith('+')) valueWithoutSign = valueWithoutSign.slice(1);
 
-  const valueWithoutThousands = thousands ? valueWithoutSign.split(thousands).join('') : valueWithoutSign;
+  if (format === 'percent') {
+    const percentIndex = valueWithoutSign.indexOf('%');
+    if (percentIndex !== -1 && (percentIndex !== valueWithoutSign.length - 1 || percentIndex !== valueWithoutSign.lastIndexOf('%'))) {
+      return false;
+    }
+  }
+
+  const usesUnconfiguredCommaGrouping = !thousands && decimal === '.' && (!data.thousands || data.thousands === 'no');
+  const groupingSeparator = thousands || (usesUnconfiguredCommaGrouping ? ',' : '');
+  const valueWithoutThousands = groupingSeparator ? valueWithoutSign.split(groupingSeparator).join('') : valueWithoutSign;
   if (replaceNumberNotAllowInput(valueWithoutThousands, format, currencySymbol) !== valueWithoutThousands) {
     return false;
   }
@@ -93,15 +102,15 @@ const isValidNumberInput = (value, column) => {
   const [integer, fraction] = groups;
   if (fraction !== undefined && !/^\d*$/.test(fraction)) return false;
 
-  if (thousands && integer.includes(thousands)) {
-    const groupSeparatorPattern = thousands === ' ' ? ' ' : thousands === '.' ? '\\.' : ',';
+  if (groupingSeparator && integer.includes(groupingSeparator)) {
+    const groupSeparatorPattern = groupingSeparator === ' ' ? ' ' : groupingSeparator === '.' ? '\\.' : ',';
     const groupPattern = new RegExp(`^\\d{1,3}(?:${groupSeparatorPattern}\\d{3})+$`);
     if (!groupPattern.test(integer)) return false;
   } else if (!/^\d*$/.test(integer)) {
     return false;
   }
 
-  const ungroupedInteger = thousands ? integer.split(thousands).join('') : integer;
+  const ungroupedInteger = groupingSeparator ? integer.split(groupingSeparator).join('') : integer;
   const ungroupedValue = fraction === undefined ? ungroupedInteger : `${ungroupedInteger}${decimal}${fraction}`;
   if (!NUMBER_INPUT_PATTERN.test(ungroupedValue)) return false;
 
