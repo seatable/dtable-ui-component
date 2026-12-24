@@ -77,6 +77,10 @@ class DTableFiltersPopover extends Component {
     this.props.hidePopover();
   };
 
+  onClosePopoverWithEsc = () => {
+    this.props.hidePopover();
+  };
+
   onSubmitFilters = () => {
     const { filters, filterConjunction } = this.state;
     const update = { filters, filter_conjunction: filterConjunction };
@@ -98,7 +102,7 @@ class DTableFiltersPopover extends Component {
         placement={placement}
         popoverClassName="dtable-ui-filter-popover"
         hideDTablePopover={this.onClosePopover}
-        hideDTablePopoverWithEsc={this.onClosePopover}
+        hideDTablePopoverWithEsc={this.onClosePopoverWithEsc}
         boundariesElement={document.body}
       >
         <div ref={ref => this.dtablePopoverRef = ref} onClick={this.onPopoverInsideClick} className={this.props.className}>
