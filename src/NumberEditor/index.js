@@ -6,11 +6,25 @@ import { isMac } from '../utils/utils';
 import toaster from '../toaster';
 import { getLocale } from '../lang';
 
-const SCIENTIFIC_INPUT_START_PATTERN = /^[+-]?(?:\d+(?:\.\d*)?|\.\d+)[eE]/;
-const NUMBER_INPUT_PATTERN = /^-?(?:\d+(?:\.\d*)?|\.\d+)$/;
+const NUMBER_INPUT_PATTERN = /^(?:\d+(?:[.,]\d*)?|[.,]\d+)$/;
 
-const expandScientificNotation = (value) => {
-  const match = value.match(/^([+-]?)(\d*)(?:\.(\d*))?[eE]([+-]?\d+)$/);
+const getNumberSeparators = (data = {}) => {
+  const decimal = data.decimal === 'comma' ? ',' : '.';
+  const thousandsMap = { comma: ',', dot: '.', space: ' ', no: '' };
+  const thousands = thousandsMap[data.thousands] || '';
+  return { decimal, thousands: thousands === decimal ? '' : thousands };
+};
+
+const getScientificInputStartPattern = (data) => {
+  const { decimal } = getNumberSeparators(data);
+  const decimalPattern = decimal === '.' ? '\\.' : ',';
+  return new RegExp(`^[+-]?(?:\\d+(?:${decimalPattern}\\d*)?|${decimalPattern}\\d+)[eE]`);
+};
+
+const expandScientificNotation = (value, data) => {
+  const { decimal } = getNumberSeparators(data);
+  const decimalPattern = decimal === '.' ? '\\.' : ',';
+  const match = value.match(new RegExp(`^([+-]?)(\\d*)(?:${decimalPattern}(\\d*))?[eE]([+-]?\\d+)$`));
   if (!match) return null;
 
   const [, sign, integer, fraction = '', exponentString] = match;
@@ -32,6 +46,10 @@ const expandScientificNotation = (value) => {
   return Number.isFinite(Number(expandedValue)) ? expandedValue : null;
 };
 
+const getScientificNumberValue = (value, data) => {
+  return formatStringToNumber(value, { ...data, decimal: 'dot', thousands: 'no' });
+};
+
 const isValidNumberInput = (value, column) => {
   if (!value) return true;
 
@@ -40,31 +58,52 @@ const isValidNumberInput = (value, column) => {
   const currencySymbol = format === 'custom_currency' ? data.currency_symbol : null;
   const normalizedValue = value.replace(/。/g, '.');
 
-  if (SCIENTIFIC_INPUT_START_PATTERN.test(normalizedValue)) {
-    const expandedValue = expandScientificNotation(normalizedValue);
+  const scientificInputStartPattern = getScientificInputStartPattern(data);
+  if (scientificInputStartPattern.test(normalizedValue)) {
+    const expandedValue = expandScientificNotation(normalizedValue, data);
     if (expandedValue === null) return false;
-    const parsedValue = formatStringToNumber(expandedValue, data);
+    const parsedValue = getScientificNumberValue(expandedValue, data);
     return typeof parsedValue === 'number' && Number.isFinite(parsedValue);
   }
 
-  if (replaceNumberNotAllowInput(normalizedValue, format, currencySymbol) !== normalizedValue) {
+  const { decimal, thousands } = getNumberSeparators(data);
+  let valueWithoutSign = normalizedValue;
+  if (valueWithoutSign.startsWith('+')) valueWithoutSign = valueWithoutSign.slice(1);
+
+  const valueWithoutThousands = thousands ? valueWithoutSign.split(thousands).join('') : valueWithoutSign;
+  if (replaceNumberNotAllowInput(valueWithoutThousands, format, currencySymbol) !== valueWithoutThousands) {
     return false;
   }
 
-  let parseableValue = normalizedValue;
-  if (data.decimal && data.thousands && data.decimal === 'comma') {
-    if (data.thousands === 'dot') {
-      parseableValue = parseableValue.replace(/,/, '@');
-      parseableValue = parseableValue.replace(/\./g, ',');
-      parseableValue = parseableValue.replace(/@/, '.');
-    } else {
-      parseableValue = parseableValue.replace(/\./g, '');
-      parseableValue = parseableValue.replace(/,/, '.');
-    }
+  const allowedSymbols = {
+    percent: ['%'],
+    yuan: ['¥', '￥'],
+    dollar: ['$'],
+    euro: ['€'],
+    custom_currency: [currencySymbol],
+  }[format] || [];
+  let numericValue = valueWithoutSign;
+  allowedSymbols.filter(Boolean).forEach((symbol) => {
+    numericValue = numericValue.split(symbol).join('');
+  });
+
+  const signlessNumericValue = numericValue.startsWith('-') ? numericValue.slice(1) : numericValue;
+  const groups = signlessNumericValue.split(decimal);
+  if (groups.length > 2) return false;
+  const [integer, fraction] = groups;
+  if (fraction !== undefined && !/^\d*$/.test(fraction)) return false;
+
+  if (thousands && integer.includes(thousands)) {
+    const groupSeparatorPattern = thousands === ' ' ? ' ' : thousands === '.' ? '\\.' : ',';
+    const groupPattern = new RegExp(`^\\d{1,3}(?:${groupSeparatorPattern}\\d{3})+$`);
+    if (!groupPattern.test(integer)) return false;
+  } else if (!/^\d*$/.test(integer)) {
+    return false;
   }
 
-  const numericValue = parseableValue.replace(/[^.-\d]/g, '');
-  if (!NUMBER_INPUT_PATTERN.test(numericValue)) return false;
+  const ungroupedInteger = thousands ? integer.split(thousands).join('') : integer;
+  const ungroupedValue = fraction === undefined ? ungroupedInteger : `${ungroupedInteger}${decimal}${fraction}`;
+  if (!NUMBER_INPUT_PATTERN.test(ungroupedValue)) return false;
 
   const parsedValue = formatStringToNumber(normalizedValue, data);
   return typeof parsedValue === 'number' && Number.isFinite(parsedValue);
@@ -112,7 +151,7 @@ class NumberEditor extends React.Component {
     const isValid = isValidNumberInput(initValue, this.props.column);
     const value = !isValid
       ? rawValue
-      : SCIENTIFIC_INPUT_START_PATTERN.test(initValue)
+      : getScientificInputStartPattern(data).test(initValue)
         ? initValue
         : replaceNumberNotAllowInput(initValue, format, currency_symbol);
     if (value === this.state.value) {
@@ -138,11 +177,12 @@ class NumberEditor extends React.Component {
     const value = this.getInputNode().value.trim();
     const { column } = this.props;
     if (!isValidNumberInput(value, column)) return null;
-    if (SCIENTIFIC_INPUT_START_PATTERN.test(value)) {
-      const expandedValue = expandScientificNotation(value);
-      return expandedValue === null ? null : formatStringToNumber(expandedValue, column.data);
+    const { data = {} } = column || {};
+    if (getScientificInputStartPattern(data).test(value)) {
+      const expandedValue = expandScientificNotation(value, data);
+      return expandedValue === null ? null : getScientificNumberValue(expandedValue, data);
     }
-    return formatStringToNumber(value, column.data);
+    return formatStringToNumber(value, data);
   };
 
   getInputNode = () => {
