@@ -7,6 +7,12 @@ import DTableIcon from '../../../DTableIcon';
 import './index.css';
 import isHotkey from 'is-hotkey';
 
+const normalizeTexts = (value) => {
+  const isEmpty = item => item === null || item === undefined || item === '';
+  if (Array.isArray(value)) return value.filter(item => !isEmpty(item));
+  return isEmpty(value) ? [] : [`${value}`];
+};
+
 const MultipleTextSelector = ({
   value,
   readonly = false,
@@ -14,12 +20,12 @@ const MultipleTextSelector = ({
 }, ref) => {
   const [focus, setFocus] = useState(false);
   const [text, setText] = useState('');
-  const [texts, setTexts] = useState(Array.isArray(value) ? value.filter(Boolean) : [`${value || ''}`].filter(Boolean));
+  const [texts, setTexts] = useState(normalizeTexts(value));
 
   const inputRef = useRef(null);
 
   useEffect(() => {
-    setTexts(Array.isArray(value) ? value.filter(Boolean) : [`${value || ''}`].filter(Boolean));
+    setTexts(normalizeTexts(value));
   }, [value]);
 
   const handleClick = useCallback((event) => {
@@ -113,9 +119,10 @@ const MultipleTextSelector = ({
         onClick={handleClick}
       >
         {texts.length > 0 && texts.map((text, index) => {
+          const displayText = String(text);
           return (
-            <div className={classnames('seatable-multiple-text-item', { 'cursor-pointer': !readonly })} key={`${text}_${index}`} title={text}>
-              <div className="flex-1 text-truncate seatable-multiple-text-value">{text}</div>
+            <div className={classnames('seatable-multiple-text-item', { 'cursor-pointer': !readonly })} key={`${displayText}_${index}`} title={displayText}>
+              <div className="flex-1 text-truncate seatable-multiple-text-value">{displayText}</div>
               {!readonly && (
                 <div className="link-item-remove seatable-icon-btn" onClick={(event) => handleRemove(event, text)}>
                   <DTableIcon symbol="close" />

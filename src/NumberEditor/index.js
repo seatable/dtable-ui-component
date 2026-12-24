@@ -4,6 +4,31 @@ import { replaceNumberNotAllowInput, getNumberDisplayString, DEFAULT_NUMBER_FORM
 import { KeyCodes } from '../constants';
 import { isMac } from '../utils/utils';
 
+const SCIENTIFIC_INPUT_START_PATTERN = /^[+-]?(?:\d+(?:\.\d*)?|\.\d+)[eE]/;
+
+const expandScientificNotation = (value) => {
+  const match = value.match(/^([+-]?)(\d*)(?:\.(\d*))?[eE]([+-]?\d+)$/);
+  if (!match) return null;
+
+  const [, sign, integer, fraction = '', exponentString] = match;
+  const digits = `${integer}${fraction}`;
+  const exponent = Number(exponentString);
+  if (!digits || !Number.isSafeInteger(exponent) || Math.abs(exponent) > 308) return null;
+
+  const decimalIndex = integer.length + exponent;
+  let expandedValue;
+  if (decimalIndex <= 0) {
+    expandedValue = `0.${'0'.repeat(-decimalIndex)}${digits}`;
+  } else if (decimalIndex >= digits.length) {
+    expandedValue = `${digits}${'0'.repeat(decimalIndex - digits.length)}`;
+  } else {
+    expandedValue = `${digits.slice(0, decimalIndex)}.${digits.slice(decimalIndex)}`;
+  }
+
+  expandedValue = `${sign}${expandedValue}`;
+  return Number.isFinite(Number(expandedValue)) ? expandedValue : null;
+};
+
 class NumberEditor extends React.Component {
 
   constructor(props) {
@@ -42,7 +67,9 @@ class NumberEditor extends React.Component {
 
     // Prevent the repetition of periods bug in the Chinese input method of the Windows system
     if (!isMac() && initValue.indexOf('.。') > -1) return;
-    let value = replaceNumberNotAllowInput(initValue, format, currency_symbol);
+    const value = SCIENTIFIC_INPUT_START_PATTERN.test(initValue)
+      ? initValue.replace(/。/g, '.')
+      : replaceNumberNotAllowInput(initValue, format, currency_symbol);
     if (value === this.state.value) {
       return;
     }
@@ -63,8 +90,12 @@ class NumberEditor extends React.Component {
   };
 
   getValue = () => {
-    const value = this.getInputNode().value;
+    const value = this.getInputNode().value.trim();
     const { column } = this.props;
+    if (SCIENTIFIC_INPUT_START_PATTERN.test(value)) {
+      const expandedValue = expandScientificNotation(value);
+      return expandedValue === null ? null : formatStringToNumber(expandedValue, column.data);
+    }
     return formatStringToNumber(value, column.data);
   };
 
