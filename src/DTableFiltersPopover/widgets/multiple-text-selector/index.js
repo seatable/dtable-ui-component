@@ -42,14 +42,20 @@ const MultipleTextSelector = ({
   const onEmailChange = useCallback((event) => {
     const newValue = event.target.value;
     if (newValue === text) return;
+
+    // Pasted text is literal, so backslashes and semicolons keep their original value.
+    if (event.nativeEvent.inputType === 'insertFromPaste') {
+      setText(newValue);
+      return;
+    }
+
     // Prefix a trailing semicolon with a backslash to enter it as part of the value.
-    const unescapedValue = newValue.replace(/\\([;；])/g, '$1');
     if (/\\[;；]$/.test(newValue)) {
-      setText(unescapedValue);
+      setText(newValue.slice(0, -2) + newValue.slice(-1));
       return;
     }
     if (newValue.endsWith(';') || newValue.endsWith('；')) {
-      const newText = unescapedValue.slice(0, -1).trim();
+      const newText = newValue.slice(0, -1).trim();
       if (!newText || texts.includes(newText)) {
         setText('');
         return;
@@ -60,7 +66,7 @@ const MultipleTextSelector = ({
       onChange && onChange(newTexts);
       return;
     }
-    setText(unescapedValue);
+    setText(newValue);
   }, [text, texts, onChange]);
 
   const formatToEmail = useCallback(() => {

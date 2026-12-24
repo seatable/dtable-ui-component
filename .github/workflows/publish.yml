@@ -32,9 +32,4 @@ jobs:
 
       # npm publish runs the existing prepublishOnly build.
       - name: Publish with OIDC
-        run: |
-          if node -e "process.exit(require('./package.json').version.includes('-') ? 0 : 1)"; then
-            npm publish --tag test
-          else
-            npm publish
-          fi
+        run: npm publish

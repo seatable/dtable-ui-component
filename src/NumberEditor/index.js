@@ -13,6 +13,19 @@ class NumberEditor extends React.Component {
     };
   }
 
+  componentDidUpdate(prevProps) {
+    const { value, column } = this.props;
+    if (value === prevProps.value && column === prevProps.column) {
+      return;
+    }
+
+    const { data = {} } = column || {};
+    const displayValue = typeof value === 'number' ? getNumberDisplayString(value, data) : value == null ? '' : value;
+    if (displayValue !== this.state.value) {
+      this.setState({ value: displayValue });
+    }
+  }
+
   onChange = (event) => {
     const { data } = this.props.column; // data maybe 'null'
     const format = (data && data.format) ? data.format : DEFAULT_NUMBER_FORMAT;
@@ -79,9 +92,9 @@ class NumberEditor extends React.Component {
     if (this.props.isInModal) {
       this.input.focus();
     }
-    const { data = {} } = this.props.column;
+    const { data = {} } = this.props.column || {};
     let { value } = this.state;
-    value = getNumberDisplayString(value, data) || '';
+    value = typeof value === 'number' ? getNumberDisplayString(value, data) : value == null ? '' : value;
     this.setState({ value });
   }
 

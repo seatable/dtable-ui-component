@@ -217,9 +217,8 @@ class FilterItem extends React.Component {
 
   };
 
-  onFilterTermCheckboxChanged = () => {
-    const value = this.checkboxEditor?.getValue();
-    this.onFilterTermChanged(!!value);
+  onFilterTermCheckboxChanged = (value) => {
+    this.onFilterTermChanged(value);
   };
 
   onFilterTermTextChanged = (value) => {
@@ -275,7 +274,6 @@ class FilterItem extends React.Component {
       return (
         <div className="checkbox-filter-term">
           <CheckboxEditor
-            ref={ref => this.checkboxEditor = ref}
             column={column || filterColumn}
             value={filterTerm}
             className='dtable-ui-filter-item-checkbox'
