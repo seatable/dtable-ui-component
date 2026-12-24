@@ -125,6 +125,7 @@ class NumberEditor extends React.Component {
     this.state = {
       value: props.value || props.value === 0 ? props.value : '',
     };
+    this.hasUserEditedValue = false;
   }
 
   componentDidUpdate(prevProps) {
@@ -135,6 +136,7 @@ class NumberEditor extends React.Component {
       return;
     }
 
+    this.hasUserEditedValue = false;
     if (displayValue !== this.state.value) {
       this.setState({ value: displayValue });
     }
@@ -166,6 +168,7 @@ class NumberEditor extends React.Component {
     if (value === this.state.value) {
       return;
     }
+    this.hasUserEditedValue = true;
     this.setState({ value });
   };
 
@@ -203,14 +206,18 @@ class NumberEditor extends React.Component {
   };
 
   onBlur = () => {
+    if (!this.hasUserEditedValue) return true;
+
     const inputValue = this.getInputNode().value.trim();
     const value = this.getValue();
     if (inputValue && (typeof value !== 'number' || !Number.isFinite(value))) {
       toaster.danger(getLocale('Invalid_number'));
+      this.hasUserEditedValue = false;
       this.setState({ value: this.getDisplayValue(this.props.value, this.props.column) });
       return false;
     }
 
+    this.hasUserEditedValue = false;
     this.props.isInModal ? this.props.onCommit(value) : this.props.onBlur();
     return true;
   };
