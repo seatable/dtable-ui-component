@@ -37,10 +37,10 @@ const MultipleTextSelector = ({
     inputRef.current.focus();
   }, [readonly]);
 
-  const handleRemove = useCallback((event, textToRemove) => {
+  const handleRemove = useCallback((event, indexToRemove) => {
     event.stopPropagation();
     event.nativeEvent.stopImmediatePropagation();
-    const newTexts = texts.filter(item => item !== textToRemove);
+    const newTexts = [...texts.slice(0, indexToRemove), ...texts.slice(indexToRemove + 1)];
     setTexts(newTexts);
     onChange && onChange(newTexts);
   }, [texts, onChange]);
@@ -124,7 +124,7 @@ const MultipleTextSelector = ({
             <div className={classnames('seatable-multiple-text-item', { 'cursor-pointer': !readonly })} key={`${displayText}_${index}`} title={displayText}>
               <div className="flex-1 text-truncate seatable-multiple-text-value">{displayText}</div>
               {!readonly && (
-                <div className="link-item-remove seatable-icon-btn" onClick={(event) => handleRemove(event, text)}>
+                <div className="link-item-remove seatable-icon-btn" onClick={(event) => handleRemove(event, index)}>
                   <DTableIcon symbol="close" />
                 </div>
               )}

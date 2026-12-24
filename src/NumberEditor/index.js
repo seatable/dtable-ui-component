@@ -7,6 +7,7 @@ import toaster from '../toaster';
 import { getLocale } from '../lang';
 
 const SCIENTIFIC_INPUT_START_PATTERN = /^[+-]?(?:\d+(?:\.\d*)?|\.\d+)[eE]/;
+const NUMBER_INPUT_PATTERN = /^-?(?:\d+(?:\.\d*)?|\.\d+)$/;
 
 const expandScientificNotation = (value) => {
   const match = value.match(/^([+-]?)(\d*)(?:\.(\d*))?[eE]([+-]?\d+)$/);
@@ -29,6 +30,44 @@ const expandScientificNotation = (value) => {
 
   expandedValue = `${sign}${expandedValue}`;
   return Number.isFinite(Number(expandedValue)) ? expandedValue : null;
+};
+
+const isValidNumberInput = (value, column) => {
+  if (!value) return true;
+
+  const { data = {} } = column || {};
+  const format = data.format || DEFAULT_NUMBER_FORMAT;
+  const currencySymbol = format === 'custom_currency' ? data.currency_symbol : null;
+  const normalizedValue = value.replace(/。/g, '.');
+
+  if (SCIENTIFIC_INPUT_START_PATTERN.test(normalizedValue)) {
+    const expandedValue = expandScientificNotation(normalizedValue);
+    if (expandedValue === null) return false;
+    const parsedValue = formatStringToNumber(expandedValue, data);
+    return typeof parsedValue === 'number' && Number.isFinite(parsedValue);
+  }
+
+  if (replaceNumberNotAllowInput(normalizedValue, format, currencySymbol) !== normalizedValue) {
+    return false;
+  }
+
+  let parseableValue = normalizedValue;
+  if (data.decimal && data.thousands && data.decimal === 'comma') {
+    if (data.thousands === 'dot') {
+      parseableValue = parseableValue.replace(/,/, '@');
+      parseableValue = parseableValue.replace(/\./g, ',');
+      parseableValue = parseableValue.replace(/@/, '.');
+    } else {
+      parseableValue = parseableValue.replace(/\./g, '');
+      parseableValue = parseableValue.replace(/,/, '.');
+    }
+  }
+
+  const numericValue = parseableValue.replace(/[^.-\d]/g, '');
+  if (!NUMBER_INPUT_PATTERN.test(numericValue)) return false;
+
+  const parsedValue = formatStringToNumber(normalizedValue, data);
+  return typeof parsedValue === 'number' && Number.isFinite(parsedValue);
 };
 
 class NumberEditor extends React.Component {
@@ -65,13 +104,17 @@ class NumberEditor extends React.Component {
     if (data && data.format === 'custom_currency') {
       currency_symbol = data['currency_symbol'];
     }
-    const initValue = event.target.value.trim();
+    const rawValue = event.target.value.trim();
 
     // Prevent the repetition of periods bug in the Chinese input method of the Windows system
-    if (!isMac() && initValue.indexOf('.。') > -1) return;
-    const value = SCIENTIFIC_INPUT_START_PATTERN.test(initValue)
-      ? initValue.replace(/。/g, '.')
-      : replaceNumberNotAllowInput(initValue, format, currency_symbol);
+    if (!isMac() && rawValue.indexOf('.。') > -1) return;
+    const initValue = rawValue.replace(/。/g, '.');
+    const isValid = isValidNumberInput(initValue, this.props.column);
+    const value = !isValid
+      ? rawValue
+      : SCIENTIFIC_INPUT_START_PATTERN.test(initValue)
+        ? initValue
+        : replaceNumberNotAllowInput(initValue, format, currency_symbol);
     if (value === this.state.value) {
       return;
     }
@@ -94,6 +137,7 @@ class NumberEditor extends React.Component {
   getValue = () => {
     const value = this.getInputNode().value.trim();
     const { column } = this.props;
+    if (!isValidNumberInput(value, column)) return null;
     if (SCIENTIFIC_INPUT_START_PATTERN.test(value)) {
       const expandedValue = expandScientificNotation(value);
       return expandedValue === null ? null : formatStringToNumber(expandedValue, column.data);
