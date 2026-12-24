@@ -44,7 +44,7 @@ const MultipleTextSelector = ({
     if (newValue === text) return;
 
     // Pasted text is literal, so backslashes and semicolons keep their original value.
-    if (event.nativeEvent.inputType === 'insertFromPaste') {
+    if (event.nativeEvent?.inputType === 'insertFromPaste') {
       setText(newValue);
       return;
     }

@@ -15,16 +15,21 @@ class NumberEditor extends React.Component {
 
   componentDidUpdate(prevProps) {
     const { value, column } = this.props;
-    if (value === prevProps.value && column === prevProps.column) {
+    const displayValue = this.getDisplayValue(value, column);
+    const prevDisplayValue = this.getDisplayValue(prevProps.value, prevProps.column);
+    if (value === prevProps.value && displayValue === prevDisplayValue) {
       return;
     }
 
-    const { data = {} } = column || {};
-    const displayValue = typeof value === 'number' ? getNumberDisplayString(value, data) : value == null ? '' : value;
     if (displayValue !== this.state.value) {
       this.setState({ value: displayValue });
     }
   }
+
+  getDisplayValue = (value, column) => {
+    const { data = {} } = column || {};
+    return typeof value === 'number' ? getNumberDisplayString(value, data) : value == null ? '' : value;
+  };
 
   onChange = (event) => {
     const { data } = this.props.column; // data maybe 'null'
@@ -92,9 +97,7 @@ class NumberEditor extends React.Component {
     if (this.props.isInModal) {
       this.input.focus();
     }
-    const { data = {} } = this.props.column || {};
-    let { value } = this.state;
-    value = typeof value === 'number' ? getNumberDisplayString(value, data) : value == null ? '' : value;
+    const value = this.getDisplayValue(this.state.value, this.props.column);
     this.setState({ value });
   }
 
