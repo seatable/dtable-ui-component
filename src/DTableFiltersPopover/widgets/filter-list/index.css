@@ -129,6 +129,15 @@
   min-width: 70px;
 }
 
+.dtable-ui-filters-list .filter-item .filter-term .option-group-content .option.option-active .dtable-font,
+.dtable-ui-filters-list .filter-item .filter-term .option-group-content .option.option-active .multicolor-icon {
+  color: #798d99;
+}
+
+.dtable-ui-filters-list .filter-item .filter-term:has(.seatable-multiple-text-selector) {
+  max-width: 600px;
+}
+
 .dtable-ui-filters-list .filter-conjunction {
   width: 88px;
 }
