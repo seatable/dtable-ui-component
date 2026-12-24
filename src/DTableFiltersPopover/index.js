@@ -73,6 +73,7 @@ class DTableFiltersPopover extends Component {
   };
 
   onClosePopover = () => {
+    if (document.getElementsByClassName('rc-calendar-picker')[0]) return;
     this.props.hidePopover();
   };
 
@@ -96,8 +97,8 @@ class DTableFiltersPopover extends Component {
         target={target}
         placement={placement}
         popoverClassName="dtable-ui-filter-popover"
-        hideDTablePopover={this.props.hidePopover}
-        hideDTablePopoverWithEsc={this.props.hidePopover}
+        hideDTablePopover={this.onClosePopover}
+        hideDTablePopoverWithEsc={this.onClosePopover}
         boundariesElement={document.body}
       >
         <div ref={ref => this.dtablePopoverRef = ref} onClick={this.onPopoverInsideClick} className={this.props.className}>
