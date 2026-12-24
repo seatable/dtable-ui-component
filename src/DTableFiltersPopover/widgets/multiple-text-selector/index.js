@@ -10,7 +10,7 @@ import isHotkey from 'is-hotkey';
 const normalizeTexts = (value) => {
   const isEmpty = item => item === null || item === undefined || item === '';
   if (Array.isArray(value)) return value.filter(item => !isEmpty(item));
-  return isEmpty(value) ? [] : [`${value}`];
+  return isEmpty(value) ? [] : [value];
 };
 
 const MultipleTextSelector = ({
