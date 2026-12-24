@@ -63,13 +63,6 @@ const AsyncUserSelect = ({ className, emptyPlaceholder = '', searchPlaceholder =
     modifySelectedUsers(newSelectedUsers);
   }, [selectedUsers, modifySelectedUsers]);
 
-
-  const onKeyDown = useCallback((e) => {
-    if (e.keyCode === keyCodes.LeftArrow || e.keyCode === keyCodes.RightArrow) {
-      e.stopPropagation();
-    }
-  }, []);
-
   const selectUser = useCallback((user) => {
     const index = selectedUsers.findIndex(item => item.email === user.email);
     let newSelectedUsers = selectedUsers.slice(0);
