@@ -49,8 +49,14 @@ const MultipleTextSelector = ({
     const newValue = event.target.value;
     if (newValue === text) return;
 
+    const { isComposing, inputType } = event.nativeEvent || {};
+    if (isComposing || inputType === 'insertCompositionText' || inputType === 'insertFromComposition') {
+      setText(newValue);
+      return;
+    }
+
     // Pasted text is literal, so backslashes and semicolons keep their original value.
-    if (event.nativeEvent?.inputType === 'insertFromPaste') {
+    if (inputType === 'insertFromPaste') {
       setText(newValue);
       return;
     }
