@@ -19,7 +19,6 @@ const fs = require('fs');
 const chalk = require('react-dev-utils/chalk');
 const webpack = require('webpack');
 const WebpackDevServer = require('webpack-dev-server');
-const clearConsole = require('react-dev-utils/clearConsole');
 const checkRequiredFiles = require('react-dev-utils/checkRequiredFiles');
 const {
   choosePort,
@@ -74,7 +73,7 @@ checkBrowsers(paths.appPath, isInteractive)
     // run on a different port. `choosePort()` Promise resolves to the next free port.
     return choosePort(HOST, DEFAULT_PORT);
   })
-  .then(port => {
+  .then(async port => {
     if (port == null) {
       // We have not found a port.
       return;
@@ -114,22 +113,18 @@ checkBrowsers(paths.appPath, isInteractive)
     };
     const devServer = new WebpackDevServer(serverConfig, compiler);
     // Launch WebpackDevServer.
-    devServer.startCallback(() => {
-      if (isInteractive) {
-        // clearConsole();
-      }
+    await devServer.start();
 
-      if (env.raw.FAST_REFRESH && semver.lt(react.version, '16.10.0')) {
-        console.log(
-          chalk.yellow(
-            `Fast Refresh requires React 16.10 or higher. You are using React ${react.version}.`
-          )
-        );
-      }
+    if (env.raw.FAST_REFRESH && semver.lt(react.version, '16.10.0')) {
+      console.log(
+        chalk.yellow(
+          `Fast Refresh requires React 16.10 or higher. You are using React ${react.version}.`
+        )
+      );
+    }
 
-      console.log(chalk.cyan('Starting the development server...\n'));
-      openBrowser(urls.localUrlForBrowser);
-    });
+    console.log(chalk.cyan('Starting the development server...\n'));
+    openBrowser(urls.localUrlForBrowser);
 
     async function stopServer() {
       try {
