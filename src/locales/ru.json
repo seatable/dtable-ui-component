@@ -43,6 +43,7 @@
   "Add_a_creator": "Добавить создателя",
   "Add_a_last_modifier": "Добавить последний изменивший",
   "Invalid_filter": "Недопустимый фильтр",
+  "Invalid_number": "Введите допустимое число.",
   "Search_column": "Поиск столбца",
   "No_results": "Нет результатов.",
   "Select_option(s)": "Выберите опцию(и)",

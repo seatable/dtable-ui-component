@@ -3,6 +3,8 @@ import PropTypes from 'prop-types';
 import { replaceNumberNotAllowInput, getNumberDisplayString, DEFAULT_NUMBER_FORMAT, formatStringToNumber } from 'dtable-utils';
 import { KeyCodes } from '../constants';
 import { isMac } from '../utils/utils';
+import toaster from '../toaster';
+import { getLocale } from '../lang';
 
 const SCIENTIFIC_INPUT_START_PATTERN = /^[+-]?(?:\d+(?:\.\d*)?|\.\d+)[eE]/;
 
@@ -80,8 +82,8 @@ class NumberEditor extends React.Component {
     let { selectionStart, selectionEnd, value } = event.currentTarget;
     if (event.keyCode === KeyCodes.Enter || event.keyCode === KeyCodes.Esc) {
       event.preventDefault();
-      this.onBlur();
-      if (this.props.selectDownCell) this.props.selectDownCell();
+      const isValid = this.onBlur();
+      if (isValid && this.props.selectDownCell) this.props.selectDownCell();
     } else if ((event.keyCode === KeyCodes.LeftArrow && selectionStart === 0) ||
       (event.keyCode === KeyCodes.RightArrow && selectionEnd === value.length)
     ) {
@@ -108,7 +110,16 @@ class NumberEditor extends React.Component {
   };
 
   onBlur = () => {
-    this.props.isInModal ? this.props.onCommit(this.getValue()) : this.props.onBlur();
+    const inputValue = this.getInputNode().value.trim();
+    const value = this.getValue();
+    if (inputValue && (typeof value !== 'number' || !Number.isFinite(value))) {
+      toaster.danger(getLocale('Invalid_number'));
+      this.setState({ value: this.getDisplayValue(this.props.value, this.props.column) });
+      return false;
+    }
+
+    this.props.isInModal ? this.props.onCommit(value) : this.props.onBlur();
+    return true;
   };
 
   setInputRef = (input) => {
