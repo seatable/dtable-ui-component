@@ -24,6 +24,14 @@ class DTableCustomizeSelect extends Component {
       so it can be closed when other select is clicked.
     */
     if (this.state.isShowSelectOptions) event.stopPropagation();
+    const target = event.target;
+    if (target && target.closest && (
+      target.closest('.editor-list-delete') ||
+      target.closest('.seatable-select-search') ||
+      (target.closest('.seatable-option-group') && !target.closest('.seatable-select-option'))
+    )) {
+      return;
+    }
     const eventClassName = getEventClassName(event);
     if (this.props.isLocked || eventClassName.indexOf('option-search-control') > -1 || eventClassName === 'seatable-select-search') return;
     // Prevent closing by pressing the spacebar in the search input
@@ -34,10 +42,15 @@ class DTableCustomizeSelect extends Component {
   };
 
   onClick = (event) => {
-    if (this.props.isShowSelected && getEventClassName(event).includes('icon-fork-number')) {
+    const target = event.target;
+    if (this.props.isShowSelected && (
+      getEventClassName(event).includes('icon-fork-number') ||
+      (target && target.closest && target.closest('.editor-list-delete')) ||
+      (target && target.closest && target.closest('.remove-container'))
+    )) {
       return;
     }
-    if (!this.selector.contains(event.target)) {
+    if (!this.selector.contains(target)) {
       this.closeSelect();
     }
   };
