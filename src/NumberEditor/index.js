@@ -3,6 +3,33 @@ import PropTypes from 'prop-types';
 import { replaceNumberNotAllowInput, getNumberDisplayString, DEFAULT_NUMBER_FORMAT, formatStringToNumber } from 'dtable-utils';
 import { KeyCodes } from '../constants';
 import { isMac } from '../utils/utils';
+import toaster from '../toaster';
+import { getLocale } from '../lang';
+
+const SCIENTIFIC_INPUT_START_PATTERN = /^[+-]?(?:\d+(?:\.\d*)?|\.\d+)[eE]/;
+
+const expandScientificNotation = (value) => {
+  const match = value.match(/^([+-]?)(\d*)(?:\.(\d*))?[eE]([+-]?\d+)$/);
+  if (!match) return null;
+
+  const [, sign, integer, fraction = '', exponentString] = match;
+  const digits = `${integer}${fraction}`;
+  const exponent = Number(exponentString);
+  if (!digits || !Number.isSafeInteger(exponent) || Math.abs(exponent) > 308) return null;
+
+  const decimalIndex = integer.length + exponent;
+  let expandedValue;
+  if (decimalIndex <= 0) {
+    expandedValue = `0.${'0'.repeat(-decimalIndex)}${digits}`;
+  } else if (decimalIndex >= digits.length) {
+    expandedValue = `${digits}${'0'.repeat(decimalIndex - digits.length)}`;
+  } else {
+    expandedValue = `${digits.slice(0, decimalIndex)}.${digits.slice(decimalIndex)}`;
+  }
+
+  expandedValue = `${sign}${expandedValue}`;
+  return Number.isFinite(Number(expandedValue)) ? expandedValue : null;
+};
 
 class NumberEditor extends React.Component {
 
@@ -12,6 +39,24 @@ class NumberEditor extends React.Component {
       value: props.value || props.value === 0 ? props.value : '',
     };
   }
+
+  componentDidUpdate(prevProps) {
+    const { value, column } = this.props;
+    const displayValue = this.getDisplayValue(value, column);
+    const prevDisplayValue = this.getDisplayValue(prevProps.value, prevProps.column);
+    if (value === prevProps.value && displayValue === prevDisplayValue) {
+      return;
+    }
+
+    if (displayValue !== this.state.value) {
+      this.setState({ value: displayValue });
+    }
+  }
+
+  getDisplayValue = (value, column) => {
+    const { data = {} } = column || {};
+    return typeof value === 'number' ? getNumberDisplayString(value, data) : value == null ? '' : value;
+  };
 
   onChange = (event) => {
     const { data } = this.props.column; // data maybe 'null'
@@ -24,7 +69,9 @@ class NumberEditor extends React.Component {
 
     // Prevent the repetition of periods bug in the Chinese input method of the Windows system
     if (!isMac() && initValue.indexOf('.。') > -1) return;
-    let value = replaceNumberNotAllowInput(initValue, format, currency_symbol);
+    const value = SCIENTIFIC_INPUT_START_PATTERN.test(initValue)
+      ? initValue.replace(/。/g, '.')
+      : replaceNumberNotAllowInput(initValue, format, currency_symbol);
     if (value === this.state.value) {
       return;
     }
@@ -35,8 +82,8 @@ class NumberEditor extends React.Component {
     let { selectionStart, selectionEnd, value } = event.currentTarget;
     if (event.keyCode === KeyCodes.Enter || event.keyCode === KeyCodes.Esc) {
       event.preventDefault();
-      this.onBlur();
-      if (this.props.selectDownCell) this.props.selectDownCell();
+      const isValid = this.onBlur();
+      if (isValid && this.props.selectDownCell) this.props.selectDownCell();
     } else if ((event.keyCode === KeyCodes.LeftArrow && selectionStart === 0) ||
       (event.keyCode === KeyCodes.RightArrow && selectionEnd === value.length)
     ) {
@@ -45,8 +92,12 @@ class NumberEditor extends React.Component {
   };
 
   getValue = () => {
-    const value = this.getInputNode().value;
+    const value = this.getInputNode().value.trim();
     const { column } = this.props;
+    if (SCIENTIFIC_INPUT_START_PATTERN.test(value)) {
+      const expandedValue = expandScientificNotation(value);
+      return expandedValue === null ? null : formatStringToNumber(expandedValue, column.data);
+    }
     return formatStringToNumber(value, column.data);
   };
 
@@ -59,7 +110,16 @@ class NumberEditor extends React.Component {
   };
 
   onBlur = () => {
-    this.props.isInModal ? this.props.onCommit(this.getValue()) : this.props.onBlur();
+    const inputValue = this.getInputNode().value.trim();
+    const value = this.getValue();
+    if (inputValue && (typeof value !== 'number' || !Number.isFinite(value))) {
+      toaster.danger(getLocale('Invalid_number'));
+      this.setState({ value: this.getDisplayValue(this.props.value, this.props.column) });
+      return false;
+    }
+
+    this.props.isInModal ? this.props.onCommit(value) : this.props.onBlur();
+    return true;
   };
 
   setInputRef = (input) => {
@@ -79,9 +139,7 @@ class NumberEditor extends React.Component {
     if (this.props.isInModal) {
       this.input.focus();
     }
-    const { data = {} } = this.props.column;
-    let { value } = this.state;
-    value = getNumberDisplayString(value, data) || '';
+    const value = this.getDisplayValue(this.state.value, this.props.column);
     this.setState({ value });
   }
 

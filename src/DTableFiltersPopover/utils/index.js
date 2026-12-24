@@ -133,7 +133,7 @@ export const getColumnOptions = (column) => {
 
 const getFormulaColumnFilterOptions = (column) => {
   const { data } = column;
-  const { result_type, array_type, array_data } = data || {};
+  const { result_type, array_type, array_data, is_multiple = false } = data || {};
   if (result_type === FORMULA_RESULT_TYPE.BOOL) {
     return getColumnFilterOptions({ type: CellType.CHECKBOX });
   }
@@ -144,12 +144,12 @@ const getFormulaColumnFilterOptions = (column) => {
     return getColumnFilterOptions({ type: result_type });
   }
   if (result_type === FORMULA_RESULT_TYPE.ARRAY) {
-    return getFilterOptionsByArrayType(array_type, array_data);
+    return getFilterOptionsByArrayType(array_type, array_data || {}, is_multiple);
   }
   return getColumnFilterOptions({ type: CellType.TEXT });
 };
 
-const getFilterOptionsByArrayType = (array_type, array_data) => {
+const getFilterOptionsByArrayType = (array_type, array_data, is_multiple = false) => {
   if (!array_type) {
     return {};
   }
@@ -167,6 +167,10 @@ const getFilterOptionsByArrayType = (array_type, array_data) => {
   // only support: is
   if (checkType === CellType.CHECKBOX || checkType === CellType.BOOL) {
     return getColumnFilterOptions({ type: CellType.CHECKBOX });
+  }
+
+  if (checkType === CellType.TEXT && is_multiple) {
+    return getColumnFilterOptions({ type: CellType.MULTIPLE_SELECT });
   }
 
   const filterOptions = checkColumnHasFilterOptions({ type: checkType, data: array_data }) ?
