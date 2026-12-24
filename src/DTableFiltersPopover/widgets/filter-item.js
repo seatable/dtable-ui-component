@@ -258,7 +258,7 @@ class FilterItem extends React.Component {
     this.onFilterTermChanged(index);
   };
 
-  getInputComponent = (type) => {
+  getInputComponent = (type, column = this.props.filterColumn) => {
     const { filterColumn, readOnly, isInModal } = this.props;
     const { filterTerm } = this.state;
     if (type === INPUT_CMP_TYPE_MAP.TEXT) {
@@ -288,7 +288,7 @@ class FilterItem extends React.Component {
       return (
         <NumberEditor
           ref={ref => this.numberEditor = ref}
-          column={filterColumn}
+          column={column || filterColumn}
           value={filterTerm}
           onBlur={this.onFilterTermNumberChanged}
           readOnly={readOnly}
@@ -645,6 +645,9 @@ class FilterItem extends React.Component {
     if (array_type === CellType.SINGLE_SELECT || array_type === CellType.MULTIPLE_SELECT) {
       let { options = [] } = array_data || {};
       return this.renderMultipleSelectOption(options, filterTerm);
+    }
+    if (array_type === CellType.NUMBER) {
+      return this.getInputComponent(INPUT_CMP_TYPE_MAP.NUMBER, linkedColumn);
     }
     if (array_type === CellType.DEPARTMENT_SINGLE_SELECT) {
       return (

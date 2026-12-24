@@ -73,6 +73,7 @@ const MultipleTextSelector = ({
 
   const onKeyDown = useCallback((event) => {
     event.stopPropagation();
+    if (event.nativeEvent.isComposing) return;
     if (isHotkey('enter', event)) {
       const newText = text.trim();
       if (newText && !texts.includes(newText)) {
