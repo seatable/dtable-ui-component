@@ -42,8 +42,14 @@ const MultipleTextSelector = ({
   const onEmailChange = useCallback((event) => {
     const newValue = event.target.value;
     if (newValue === text) return;
+    // Prefix a trailing semicolon with a backslash to enter it as part of the value.
+    const unescapedValue = newValue.replace(/\\([;；])/g, '$1');
+    if (/\\[;；]$/.test(newValue)) {
+      setText(unescapedValue);
+      return;
+    }
     if (newValue.endsWith(';') || newValue.endsWith('；')) {
-      const newText = newValue.slice(0, -1).trim();
+      const newText = unescapedValue.slice(0, -1).trim();
       if (!newText || texts.includes(newText)) {
         setText('');
         return;
@@ -54,7 +60,7 @@ const MultipleTextSelector = ({
       onChange && onChange(newTexts);
       return;
     }
-    setText(newValue);
+    setText(unescapedValue);
   }, [text, texts, onChange]);
 
   const formatToEmail = useCallback(() => {

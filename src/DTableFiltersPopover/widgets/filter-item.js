@@ -276,7 +276,7 @@ class FilterItem extends React.Component {
         <div className="checkbox-filter-term">
           <CheckboxEditor
             ref={ref => this.checkboxEditor = ref}
-            column={filterColumn}
+            column={column || filterColumn}
             value={filterTerm}
             className='dtable-ui-filter-item-checkbox'
             onCommit={this.onFilterTermCheckboxChanged}
@@ -621,6 +621,9 @@ class FilterItem extends React.Component {
       }
       return this.getInputComponent(INPUT_CMP_TYPE_MAP.NUMBER, filterColumn);
     }
+    if (result_type === FORMULA_RESULT_TYPE.BOOL) {
+      return this.getInputComponent(INPUT_CMP_TYPE_MAP.CHECKBOX, filterColumn);
+    }
     if (result_type === FORMULA_RESULT_TYPE.ARRAY) {
       return this.renderFilterTermByArrayType(filterPredicate, filterTerm, index, filterColumn);
     }
@@ -648,6 +651,9 @@ class FilterItem extends React.Component {
     }
     if (array_type === CellType.NUMBER) {
       return this.getInputComponent(INPUT_CMP_TYPE_MAP.NUMBER, linkedColumn);
+    }
+    if (array_type === CellType.BOOL) {
+      return this.getInputComponent(INPUT_CMP_TYPE_MAP.CHECKBOX, linkedColumn);
     }
     if (array_type === CellType.DEPARTMENT_SINGLE_SELECT) {
       return (
