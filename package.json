@@ -163,6 +163,10 @@
     },
     "jsdom@26": {
       "parse5": "^8.1.1"
+    },
+    "css-select": "^7.0.0",
+    "renderkid": {
+      "htmlparser2": "^12.0.0"
     }
   }
 }
