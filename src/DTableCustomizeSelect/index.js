@@ -106,7 +106,7 @@ class DTableCustomizeSelect extends Component {
 
   render() {
     let { className, value, options, placeholder, searchable, searchPlaceholder, noOptionsPlaceholder,
-      isLocked, isInModal, addOptionAble, component } = this.props;
+      isLocked, isInModal, addOptionAble, component, optionGroupMinWidth } = this.props;
     return (
       <div
         ref={(node) => this.selector = node}
@@ -126,6 +126,8 @@ class DTableCustomizeSelect extends Component {
         </div>
         {this.state.isShowSelectOptions && !isInModal && (
           <SelectOptionGroup
+            className={className}
+            minWidth={optionGroupMinWidth}
             value={value}
             addOptionAble={addOptionAble}
             component={component}
@@ -146,6 +148,7 @@ class DTableCustomizeSelect extends Component {
           <ModalPortal>
             <SelectOptionGroup
               className={className}
+              minWidth={optionGroupMinWidth}
               value={value}
               addOptionAble={addOptionAble}
               component={component}
@@ -184,6 +187,7 @@ DTableCustomizeSelect.propTypes = {
   component: PropTypes.object,
   supportMultipleSelect: PropTypes.bool,
   isShowSelected: PropTypes.bool,
+  optionGroupMinWidth: PropTypes.number,
   isInModal: PropTypes.bool, // if select component in a modal (option group need ModalPortal to show)
 };
 

@@ -187,17 +187,16 @@ class SelectOptionGroup extends Component {
       className, addOptionAble, component } = this.props;
     const { AddOption } = component || {};
     let { searchVal } = this.state;
-    const resolvedMinWidth = Math.max(minWidth || 0, 200);
     let style = { top: top || 0, left: left || 0 };
     if (minWidth) {
-      style = { top: top || 0, left: left || 0, minWidth: resolvedMinWidth };
+      style = { top: top || 0, left: left || 0, minWidth: `max(100%, ${minWidth}px)` };
     }
     if (isInModal) {
       style = {
         position: 'fixed',
         left: position.x,
         top: position.y + position.height,
-        minWidth: Math.max(position.width, resolvedMinWidth),
+        minWidth: Math.max(position.width, minWidth || 0),
         opacity: 0,
       };
     }
