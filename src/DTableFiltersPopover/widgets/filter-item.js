@@ -50,8 +50,10 @@ const propTypes = {
   collaborators: PropTypes.array,
   errMsg: PropTypes.string,
   firstDayOfWeek: PropTypes.string,
+  queryUser: PropTypes.func,
+  collaboratorsCache: PropTypes.object,
+  updateCollaboratorsCache: PropTypes.func,
 };
-
 
 class FilterItem extends React.Component {
 
@@ -87,7 +89,10 @@ class FilterItem extends React.Component {
       nextProps.filterColumn !== currentProps.filterColumn ||
       nextProps.filterConjunction !== currentProps.filterConjunction ||
       nextProps.conjunctionOptions !== currentProps.conjunctionOptions ||
-      nextProps.filterColumnOptions !== currentProps.filterColumnOptions
+      nextProps.filterColumnOptions !== currentProps.filterColumnOptions ||
+      nextProps.collaborators !== currentProps.collaborators ||
+      nextProps.departments !== currentProps.departments ||
+      nextProps.userDepartmentIdsMap !== currentProps.userDepartmentIdsMap
     );
     return shouldUpdated;
   }
@@ -193,24 +198,18 @@ class FilterItem extends React.Component {
     this.props.updateFilter(index, newFilter);
   };
 
-  onSelectCollaborator = ({ columnOption: collaborator }) => {
+  onSelectCollaborator = (email) => {
     const { index, filter } = this.props;
-    let newFilter = getUpdatedFilterByCollaborator(filter, collaborator);
+    let newFilter = getUpdatedFilterByCollaborator(filter, email);
     this.resetState(newFilter);
     this.props.updateFilter(index, newFilter);
   };
 
-  onSelectCreator = (value) => {
+  onSelectCreator = (email) => {
     const { index, filter } = this.props;
-    const collaborator = value && (value.columnOption || value.value || value);
-    if (!collaborator || !collaborator.email) {
-      return;
-    }
-    let newFilter = getUpdatedFilterByCreator(filter, collaborator);
+    let newFilter = getUpdatedFilterByCreator(filter, email);
     // the predicate is 'is' or 'is not'
-    if (!newFilter) {
-      return;
-    }
+    if (!newFilter) return;
     this.resetState(newFilter);
     this.props.updateFilter(index, newFilter);
 
@@ -532,6 +531,9 @@ class FilterItem extends React.Component {
             collaborators={collaborators}
             onSelectCollaborator={this.onSelectCollaborator}
             isInModal={this.props.isInModal}
+            queryUser={this.props.queryUser}
+            collaboratorsCache={this.props.collaboratorsCache}
+            updateCollaboratorsCache={this.props.updateCollaboratorsCache}
             readOnly={readOnly}
           />
         );
@@ -551,6 +553,9 @@ class FilterItem extends React.Component {
             isInModal={this.props.isInModal}
             readOnly={readOnly}
             filter_predicate={filter_predicate}
+            queryUser={this.props.queryUser}
+            collaboratorsCache={this.props.collaboratorsCache}
+            updateCollaboratorsCache={this.props.updateCollaboratorsCache}
           />
         );
       }
@@ -661,6 +666,9 @@ class FilterItem extends React.Component {
           placeholder={getLocale('Add_collaborator')}
           isInModal={this.props.isInModal}
           readOnly={readOnly}
+          queryUser={this.props.queryUser}
+          collaboratorsCache={this.props.collaboratorsCache}
+          updateCollaboratorsCache={this.props.updateCollaboratorsCache}
         />
       );
     }
