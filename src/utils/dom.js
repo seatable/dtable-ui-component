@@ -62,17 +62,17 @@ const findDOMElements = (target) => {
 };
 
 const isArrayOrNodeList = (els) => {
-  if (els === null) return false;
+  if (els == null) return false;
   return Array.isArray(els) || (canUseDOM && typeof els.length === 'number');
 };
 
 export const getTarget = (target, allElements) => {
   const els = findDOMElements(target);
-  if (!allElements) {
+  if (allElements) {
     if (isArrayOrNodeList(els)) return els;
-    if (els === null) return null;
-    return els;
+    if (els == null) return [];
+    return [els];
   }
   if (isArrayOrNodeList(els)) return els[0];
-  return els[0];
+  return els;
 };

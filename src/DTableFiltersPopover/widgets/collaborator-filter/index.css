@@ -75,6 +75,6 @@
   align-content: flex-start;
 }
 
-.seatable-option-group-collaborator-selector seatable-option-group-content {
+.seatable-option-group-collaborator-selector .seatable-option-group-content {
   flex: 1;
 }

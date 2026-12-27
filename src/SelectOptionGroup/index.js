@@ -30,6 +30,21 @@ const getInitStyle = (props) => {
   const { minWidth, isInModal, target } = props;
   const offset = initOffset(props.offset);
   const targetElement = getTarget(target);
+  if (!targetElement) {
+    const fallbackStyle = isInModal ? {
+      position: 'fixed',
+      left: 0,
+      top: offset[1],
+      opacity: 0,
+    } : {
+      left: offset[0],
+      top: offset[1],
+    };
+    if (minWidth) {
+      fallbackStyle.minWidth = minWidth;
+    }
+    return fallbackStyle;
+  }
   const targetPosition = targetElement.getBoundingClientRect();
   const style = isInModal ? {
     position: 'fixed',
@@ -104,7 +119,7 @@ class SelectOptionGroup extends Component {
   getTargetPosition = () => {
     const { target } = this.props;
     const targetElement = getTarget(target);
-    return targetElement.getBoundingClientRect();
+    return targetElement ? targetElement.getBoundingClientRect() : null;
   };
 
   observeTarget = () => {
@@ -138,6 +153,7 @@ class SelectOptionGroup extends Component {
     const offset = initOffset(this.props.offset);
     const { top, height } = this.optionsContainerRef.getBoundingClientRect();
     if (isInModal) {
+      if (!position) return;
       this.optionsContainerRef.style.left = position.x + 'px';
       this.optionsContainerRef.style.minWidth = position.width + 'px';
       const placement = getMenuPlacement({
@@ -271,7 +287,10 @@ class SelectOptionGroup extends Component {
       );
     }
     return this.filterOptions.map((opt, i) => {
-      let key = opt.value?.column?.key || opt?.value?.key || opt?.value || i;
+      const primitiveKey = (typeof opt?.value === 'string' && opt.value !== '') || typeof opt?.value === 'number'
+        ? opt.value
+        : null;
+      let key = opt?.value?.column?.key ?? opt?.value?.key ?? opt?.value?.id ?? opt?.value?.columnOption?.id ?? primitiveKey ?? i;
       let isActive = this.state.activeIndex === i;
       let isSelected = false;
       if (value) {
@@ -301,7 +320,8 @@ class SelectOptionGroup extends Component {
   };
 
   render() {
-    const { searchable, searchPlaceholder, isShowSelected, className, addOptionAble, AddOption, value } = this.props;
+    const { searchable, searchPlaceholder, isShowSelected, className, addOptionAble, AddOption, component, value } = this.props;
+    const effectiveAddOption = AddOption || component?.AddOption;
     const { searchVal, placement } = this.state;
     return (
       <ClickOutside ref={ref => this.clickOutsideRef = ref} onClickOutside={this.props.onClickOutside}>
@@ -334,7 +354,7 @@ class SelectOptionGroup extends Component {
           <div className="seatable-option-group-content" ref={(ref) => this.optionGroupContentRef = ref}>
             {this.renderOptGroup(searchVal)}
           </div>
-          {addOptionAble && AddOption}
+          {addOptionAble && effectiveAddOption}
         </div>
       </ClickOutside>
     );
