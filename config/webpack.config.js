@@ -330,6 +330,7 @@ module.exports = function (webpackEnv) {
       fallback: {
         path: require.resolve('path-browserify'),
         process: require.resolve('process/browser'),
+        url: require.resolve('url/'),
       }
     },
     module: {
@@ -347,6 +348,11 @@ module.exports = function (webpackEnv) {
           // match the requirements. When no loader matches it will fall
           // back to the "file" loader at the end of the loader list.
           oneOf: [
+            {
+              test: /\.cjs$/,
+              include: /node_modules\/webpack-dev-middleware\/client\/modules\/logger/,
+              type: 'javascript/dynamic',
+            },
             // TODO: Merge this config once `image/avif` is in the mime-db
             // https://github.com/jshttp/mime-db
             {

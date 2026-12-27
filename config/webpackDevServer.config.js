@@ -13,6 +13,34 @@ const sockHost = process.env.WDS_SOCKET_HOST;
 const sockPath = process.env.WDS_SOCKET_PATH; // default: '/ws'
 const sockPort = process.env.WDS_SOCKET_PORT;
 
+function normalizeProxyConfig(proxy) {
+  if (!proxy) {
+    return proxy;
+  }
+
+  return proxy.map(proxyOptions => {
+    const options = { ...proxyOptions };
+    const { onError, onProxyReq } = options;
+    const on = { ...options.on };
+
+    delete options.onError;
+    delete options.onProxyReq;
+    delete options.logLevel;
+
+    if (onError) {
+      on.error = onError;
+    }
+    if (onProxyReq) {
+      on.proxyReq = onProxyReq;
+    }
+
+    return {
+      ...options,
+      ...(Object.keys(on).length > 0 && { on }),
+    };
+  });
+}
+
 module.exports = function (proxy, allowedHost) {
   const disableFirewall =
     !proxy || process.env.DANGEROUSLY_DISABLE_HOST_CHECK === 'true';
@@ -97,7 +125,7 @@ module.exports = function (proxy, allowedHost) {
       index: paths.publicUrlOrPath,
     },
     // `proxy` is run between `before` and `after` `webpack-dev-server` hooks
-    proxy,
+    proxy: normalizeProxyConfig(proxy),
     setupMiddlewares: (middlewares, devServer) => {
       if (!devServer) {
         throw new Error('webpack-dev-server is not defined');

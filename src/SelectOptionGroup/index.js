@@ -50,14 +50,14 @@ const getInitStyle = (props) => {
     position: 'fixed',
     left: targetPosition.x,
     top: targetPosition.y + targetPosition.height + offset[1],
-    minWidth: targetPosition.width,
+    minWidth: Math.max(targetPosition.width, minWidth || 0),
     opacity: 0,
   } : {
     left: offset[0],
     top: targetPosition.height + offset[1],
   };
-  if (minWidth) {
-    style.minWidth = minWidth;
+  if (!isInModal && minWidth) {
+    style.minWidth = `max(100%, ${minWidth}px)`;
   }
   return style;
 };
@@ -148,14 +148,17 @@ class SelectOptionGroup extends Component {
 
   resetMenuStyle = (keepFlipped) => {
     if (!this.optionsContainerRef) return;
-    const { isInModal } = this.props;
+    const { isInModal, minWidth } = this.props;
     const position = this.getTargetPosition();
     const offset = initOffset(this.props.offset);
-    const { top, height } = this.optionsContainerRef.getBoundingClientRect();
+    const { top, left, width, height } = this.optionsContainerRef.getBoundingClientRect();
     if (isInModal) {
       if (!position) return;
-      this.optionsContainerRef.style.left = position.x + 'px';
-      this.optionsContainerRef.style.minWidth = position.width + 'px';
+      const modalLeft = position.x + width > window.innerWidth - 8
+        ? Math.max(8, window.innerWidth - width - 8)
+        : position.x;
+      this.optionsContainerRef.style.left = modalLeft + 'px';
+      this.optionsContainerRef.style.minWidth = Math.max(position.width, minWidth || 0) + 'px';
       const placement = getMenuPlacement({
         position,
         viewportHeight: window.innerHeight,
@@ -193,6 +196,9 @@ class SelectOptionGroup extends Component {
       this.setState({ placement: 'bottom' });
     } else {
       this.setState({ placement: 'top' });
+    }
+    if (left + width > window.innerWidth - 8) {
+      this.optionsContainerRef.style.left = (window.innerWidth - width - left - 8) + 'px';
     }
   };
 
@@ -323,20 +329,25 @@ class SelectOptionGroup extends Component {
     const { searchable, searchPlaceholder, isShowSelected, className, addOptionAble, AddOption, component, value } = this.props;
     const effectiveAddOption = AddOption || component?.AddOption;
     const { searchVal, placement } = this.state;
+    const selectedHeaderContent = isShowSelected && value ? (value.selectedLabel || value.label) : null;
     return (
       <ClickOutside ref={ref => this.clickOutsideRef = ref} onClickOutside={this.props.onClickOutside}>
         <div
-          className={classnames('seatable-option-group',
+          className={classnames(
+            'seatable-option-group',
             className ? 'seatable-option-group-' + className : '',
             `placement-${placement}`,
-            { 'pt-0': isShowSelected }
+            {
+              'pt-0': isShowSelected,
+              'has-selected-header': isShowSelected,
+            }
           )}
           ref={(ref) => this.optionsContainerRef = ref}
           style={this.initStyle}
           onMouseDown={this.onMouseDown}
         >
-          {isShowSelected &&
-            <div className="editor-list-delete mb-2" onClick={(e) => e.stopPropagation()}>{value.label || ''}</div>
+          {selectedHeaderContent &&
+            <div className="editor-list-delete" onClick={(e) => e.stopPropagation()}>{selectedHeaderContent}</div>
           }
           {searchable && (
             <div className="seatable-select-search">
