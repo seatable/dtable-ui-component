@@ -88,7 +88,10 @@ class DTableFiltersPopover extends Component {
   };
 
   render() {
-    const { target, columns, placement, isSupportAdvanced, departments, lang, readOnly, userDepartmentIdsMap, firstDayOfWeek } = this.props;
+    const {
+      target, columns, placement, isSupportAdvanced, departments, lang, readOnly, userDepartmentIdsMap, firstDayOfWeek,
+      queryUser, collaboratorsCache, updateCollaboratorsCache,
+    } = this.props;
     const { filters, filterConjunction } = this.state;
     const canAddFilter = columns.length > 0;
     return (
@@ -107,13 +110,16 @@ class DTableFiltersPopover extends Component {
             filters={filters}
             columns={columns}
             emptyPlaceholder={getLocale('No_filters')}
-            collaborators={this.props.collaborators}
+            collaborators={this.props.collaborators || []}
             readOnly={readOnly}
             userDepartmentIdsMap={userDepartmentIdsMap}
             departments={departments}
             lang={lang}
             firstDayOfWeek={firstDayOfWeek}
             updateFilters={this.updateFilters}
+            queryUser={queryUser}
+            collaboratorsCache={collaboratorsCache}
+            updateCollaboratorsCache={updateCollaboratorsCache}
           />
           {!isSupportAdvanced && !readOnly &&
             <CommonAddTool
@@ -177,6 +183,9 @@ DTableFiltersPopover.propTypes = {
   placement: PropTypes.string,
   isSupportAdvanced: PropTypes.bool,
   readOnly: PropTypes.bool,
+  queryUser: PropTypes.func,
+  collaboratorsCache: PropTypes.object,
+  updateCollaboratorsCache: PropTypes.func,
 };
 
 export default DTableFiltersPopover;

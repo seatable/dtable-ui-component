@@ -82,7 +82,8 @@ class FilterGroup extends Component {
 
   renderGroupFilters = () => {
     const {
-      columns, conjunctionOptions, columnOptions, filter, index: groupIndex, collaborators, lang, userDepartmentIdsMap, departments, firstDayOfWeek, readOnly
+      columns, conjunctionOptions, columnOptions, filter, index: groupIndex, collaborators, lang, userDepartmentIdsMap, departments, firstDayOfWeek, readOnly,
+      queryUser, collaboratorsCache, updateCollaboratorsCache,
     } = this.props;
     const { filters: subFilters, filter_conjunction } = filter;
     const subFilterConjunction = SUPPORT_CONJUNCTIONS.includes(filter_conjunction) ? filter_conjunction : FILTER_CONJUNCTION_TYPE.AND;
@@ -107,6 +108,9 @@ class FilterGroup extends Component {
           conjunctionOptions={conjunctionOptions}
           filterColumnOptions={columnOptions}
           collaborators={collaborators}
+          queryUser={queryUser}
+          collaboratorsCache={collaboratorsCache}
+          updateCollaboratorsCache={updateCollaboratorsCache}
           userDepartmentIdsMap={userDepartmentIdsMap}
           departments={departments}
           firstDayOfWeek={firstDayOfWeek}
@@ -175,6 +179,9 @@ FilterGroup.propTypes = {
   userDepartmentIdsMap: PropTypes.object,
   departments: PropTypes.array,
   collaborators: PropTypes.array,
+  queryUser: PropTypes.func,
+  collaboratorsCache: PropTypes.object,
+  updateCollaboratorsCache: PropTypes.func,
   firstDayOfWeek: PropTypes.string,
 };
 

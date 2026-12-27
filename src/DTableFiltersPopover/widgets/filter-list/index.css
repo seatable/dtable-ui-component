@@ -129,11 +129,6 @@
   min-width: 70px;
 }
 
-.dtable-ui-filters-list .filter-item .filter-term .option-group-content .option.option-active .dtable-font,
-.dtable-ui-filters-list .filter-item .filter-term .option-group-content .option.option-active .multicolor-icon {
-  color: #798d99;
-}
-
 .dtable-ui-filters-list .filter-conjunction {
   width: 88px;
 }
@@ -182,30 +177,17 @@
 }
 
 .filter-term .dtable-ui-single-select-selector .option:hover .select-option-name,
-.filter-term .dtable-ui-multiple-select-selector .option:hover .select-option-name,
-.filter-term .dtable-ui-collaborator-selector .option:hover .select-option-name {
+.filter-term .dtable-ui-multiple-select-selector .option:hover .select-option-name {
   color: unset;
 }
 
-.filter-term .dtable-ui-collaborator-selector .dtable-icon-down3,
-.filter-term .dtable-ui-collaborator-selector .multicolor-icon-arrow-down-b {
-  padding-left: 5px;
-}
-
-.dtable-ui-filters-list .dtable-ui-collaborator-selector .selected-option-show {
-  text-overflow: unset;
-}
-
 .dtable-ui-filters-list .dtable-ui-multiple-select-selector .option:hover,
-.dtable-ui-filters-list .dtable-ui-multiple-select-selector .option.option-active,
-.option-group-dtable-ui-collaborator-selector .option:hover,
-.option-group-dtable-ui-collaborator-selector .option.option-active {
+.dtable-ui-filters-list .dtable-ui-multiple-select-selector .option.option-active {
   color: #212529;
   background-color: #f7f7f7;
 }
 
-.dtable-ui-filters-list .dtable-ui-multiple-select-selector .option.option-active .select-option-name,
-.option-group-dtable-ui-collaborator-selector .option.option-active .select-option-name {
+.dtable-ui-filters-list .dtable-ui-multiple-select-selector .option.option-active .select-option-name {
   color: #212529;
 }
 
@@ -309,8 +291,7 @@
 }
 
 .dtable-ui-filters-list .multiple-check-icon,
-.dtable-ui-filters-list .collaborator-check-icon,
-.option-group-dtable-ui-collaborator-selector .collaborator-check-icon {
+.dtable-ui-filters-list .collaborator-check-icon {
   display: inline-flex;
   width: 20px;
   height: 20px;
@@ -321,9 +302,7 @@
 .dtable-ui-filters-list .multiple-check-icon .dtable-icon-check-mark,
 .dtable-ui-filters-list .multiple-check-icon .multicolor-icon-check-mark,
 .dtable-ui-filters-list .collaborator-check-icon .dtable-icon-check-mark,
-.dtable-ui-filters-list .collaborator-check-icon .multicolor-icon-check-mark,
-.option-group-dtable-ui-collaborator-selector .collaborator-check-icon .dtable-icon-check-mark,
-.option-group-dtable-ui-collaborator-selector .collaborator-check-icon .multicolor-icon-check-mark {
+.dtable-ui-filters-list .collaborator-check-icon .multicolor-icon-check-mark {
   font-size: 12px;
   color: #798d99;
 }
@@ -338,44 +317,6 @@
   font-size: 13px;
   border-radius: 10px;
   background: #eaeaea;
-}
-
-.option-group-dtable-ui-collaborator-selector .collaborator-show .dtable-ui-filters-list .collaborator-show {
-  flex: 1;
-}
-
-.option-group-dtable-ui-collaborator-selector .collaborator-avatar-container,
-.dtable-ui-filters-list .collaborator-avatar-container {
-  width: 16px;
-}
-
-.option-group-dtable-ui-collaborator-selector .collaborator-avatar,
-.dtable-ui-filters-list .collaborator-avatar {
-  width: 16px;
-  height: 16px;
-  transform: translateY(-1px);
-  border-radius: 50%;
-}
-
-.option-group-dtable-ui-collaborator-selector .option .collaborator-avatar,
-.dtable-ui-filters-list .option .collaborator-avatar {
-  transform: translateY(-2px);
-}
-
-.option-group-dtable-ui-collaborator-selector .collaborator-name,
-.dtable-ui-filters-list .collaborator-name {
-  margin-left: 5px;
-  max-width: 200px;
-}
-
-.option-group-dtable-ui-collaborator-selector .option-collaborator,
-.dtable-ui-filters-list .option-collaborator {
-  display: flex;
-}
-
-.option-group-dtable-ui-collaborator-selector .collaborator-container,
-.dtable-ui-filters-list .collaborator-container {
-  flex: 1;
 }
 
 .dtable-ui-filters-list .popover-add-tool {
@@ -402,8 +343,7 @@
 }
 
 .dropdown-item .collaborator,
-.dtable-ui-filters-list .option-group-content .collaborator,
-.option-group-dtable-ui-collaborator-selector .option-group-content .collaborator {
+.dtable-ui-filters-list .option-group-content .collaborator {
   background-color: unset;
 }
 

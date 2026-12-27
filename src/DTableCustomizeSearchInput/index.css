@@ -20,7 +20,6 @@
 .select-search-control {
   height: 100%;
   border: none;
-  cursor: pointer;
   display: block;
   background-color: var(--bs-popover-bg);
   font-weight: 400;
@@ -48,7 +47,6 @@
   outline: none;
   box-shadow: none;
   border: none;
-  cursor: pointer;
   height: 100%;
 }
 

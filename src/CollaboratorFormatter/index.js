@@ -2,12 +2,12 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import classnames from 'classnames';
 import CollaboratorItem from '../CollaboratorItem';
-import DefaultAvatar from '../assets/images/avatar/default_avatar.png';
 
 import './index.css';
 
 const propTypes = {
   containerClassName: PropTypes.string,
+  collaboratorClassName: PropTypes.string,
   value: PropTypes.oneOfType([PropTypes.string, PropTypes.array]),
   collaborators: PropTypes.arrayOf(PropTypes.exact({
     id: PropTypes.string,
@@ -20,6 +20,9 @@ const propTypes = {
   })),
   enableDeleteCollaborator: PropTypes.bool,
   onDeleteCollaborator: PropTypes.func,
+  queryUser: PropTypes.func,
+  collaboratorsCache: PropTypes.object,
+  updateCollaboratorsCache: PropTypes.func,
 };
 
 // there will be there conditions
@@ -34,25 +37,27 @@ class CollaboratorFormatter extends React.PureComponent {
   };
 
   getCollaborators = () => {
-    let { value, collaborators, enableDeleteCollaborator, onDeleteCollaborator } = this.props;
+    let {
+      value, collaborators, collaboratorClassName,
+      enableDeleteCollaborator, onDeleteCollaborator,
+      queryUser, collaboratorsCache, updateCollaboratorsCache,
+    } = this.props;
     if (!Array.isArray(value)) {
       value = [value];
     }
 
-    return value.map((item, index) => {
+    return value.map((item) => {
       let collaborator = collaborators.find(collaborator => collaborator.email === item);
-      if (!collaborator) {
-        collaborator = {
-          name: item,
-          avatar_url: DefaultAvatar,
-        };
-      }
       return (
         <CollaboratorItem
-          key={index}
-          collaborator={collaborator}
+          key={item}
+          className={collaboratorClassName}
+          collaborator={collaborator || item}
           enableDeleteCollaborator={enableDeleteCollaborator}
           onDeleteCollaborator={onDeleteCollaborator}
+          queryUser={queryUser}
+          collaboratorsCache={collaboratorsCache}
+          updateCollaboratorsCache={updateCollaboratorsCache}
         />
       );
     });

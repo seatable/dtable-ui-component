@@ -4,7 +4,7 @@ import DTableIcon from '../DTableIcon';
 import PropTypes from 'prop-types';
 import classnames from 'classnames';
 import ModalPortal from '../ModalPortal';
-import { getEventClassName } from '../utils/utils';
+import { getEventClassName, isFunction } from '../utils/utils';
 
 import './index.css';
 
@@ -75,19 +75,14 @@ class DTableCustomizeSelect extends Component {
     document.removeEventListener('mousedown', this.handleDocumentMouseDown, true);
   }
 
-  getSelectedOptionTop = () => {
-    if (!this.selector) return 38;
-    const { height } = this.selector.getBoundingClientRect();
-    return height;
-  };
-
   getFilterOptions = (searchValue) => {
-    const { options, searchable } = this.props;
+    const { options, searchable, searchRule } = this.props;
     if (!searchable) return options || [];
     const validSearchVal = searchValue.trim().toLowerCase();
     if (!validSearchVal) return options || [];
     return options.filter(option => {
-      const { value, name } = option;
+      const { value, name, raw } = option;
+      if (searchRule && isFunction(searchRule)) return searchRule(raw, validSearchVal);
       if (typeof name === 'string') {
         return name.toLowerCase().indexOf(validSearchVal) > -1;
       }
@@ -132,7 +127,7 @@ class DTableCustomizeSelect extends Component {
             addOptionAble={addOptionAble}
             component={component}
             isShowSelected={this.props.isShowSelected}
-            top={this.getSelectedOptionTop()}
+            target={this.selector}
             options={options}
             onSelectOption={this.props.onSelectOption}
             searchable={searchable}
@@ -153,9 +148,8 @@ class DTableCustomizeSelect extends Component {
               addOptionAble={addOptionAble}
               component={component}
               isShowSelected={this.props.isShowSelected}
-              position={this.selector.getBoundingClientRect()}
+              target={this.selector}
               isInModal={isInModal}
-              top={this.getSelectedOptionTop()}
               options={options}
               onSelectOption={this.props.onSelectOption}
               searchable={searchable}
@@ -189,6 +183,7 @@ DTableCustomizeSelect.propTypes = {
   isShowSelected: PropTypes.bool,
   optionGroupMinWidth: PropTypes.number,
   isInModal: PropTypes.bool, // if select component in a modal (option group need ModalPortal to show)
+  searchRule: PropTypes.func,
 };
 
 export default DTableCustomizeSelect;
