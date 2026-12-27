@@ -24,6 +24,14 @@ class DTableCustomizeSelect extends Component {
       so it can be closed when other select is clicked.
     */
     if (this.state.isShowSelectOptions) event.stopPropagation();
+    const target = event.target;
+    if (target && target.closest && (
+      target.closest('.editor-list-delete') ||
+      target.closest('.seatable-select-search') ||
+      (target.closest('.seatable-option-group') && !target.closest('.seatable-select-option'))
+    )) {
+      return;
+    }
     const eventClassName = getEventClassName(event);
     if (this.props.isLocked || eventClassName.indexOf('option-search-control') > -1 || eventClassName === 'seatable-select-search') return;
     // Prevent closing by pressing the spacebar in the search input
@@ -34,10 +42,15 @@ class DTableCustomizeSelect extends Component {
   };
 
   onClick = (event) => {
-    if (this.props.isShowSelected && getEventClassName(event).includes('icon-fork-number')) {
+    const target = event.target;
+    if (this.props.isShowSelected && (
+      getEventClassName(event).includes('icon-fork-number') ||
+      (target && target.closest && target.closest('.editor-list-delete')) ||
+      (target && target.closest && target.closest('.remove-container'))
+    )) {
       return;
     }
-    if (!this.selector.contains(event.target)) {
+    if (!this.selector.contains(target)) {
       this.closeSelect();
     }
   };
@@ -93,7 +106,7 @@ class DTableCustomizeSelect extends Component {
 
   render() {
     let { className, value, options, placeholder, searchable, searchPlaceholder, noOptionsPlaceholder,
-      isLocked, isInModal, addOptionAble, component } = this.props;
+      isLocked, isInModal, addOptionAble, component, optionGroupMinWidth } = this.props;
     return (
       <div
         ref={(node) => this.selector = node}
@@ -113,6 +126,8 @@ class DTableCustomizeSelect extends Component {
         </div>
         {this.state.isShowSelectOptions && !isInModal && (
           <SelectOptionGroup
+            className={className}
+            minWidth={optionGroupMinWidth}
             value={value}
             addOptionAble={addOptionAble}
             component={component}
@@ -133,6 +148,7 @@ class DTableCustomizeSelect extends Component {
           <ModalPortal>
             <SelectOptionGroup
               className={className}
+              minWidth={optionGroupMinWidth}
               value={value}
               addOptionAble={addOptionAble}
               component={component}
@@ -171,6 +187,7 @@ DTableCustomizeSelect.propTypes = {
   component: PropTypes.object,
   supportMultipleSelect: PropTypes.bool,
   isShowSelected: PropTypes.bool,
+  optionGroupMinWidth: PropTypes.number,
   isInModal: PropTypes.bool, // if select component in a modal (option group need ModalPortal to show)
 };
 
