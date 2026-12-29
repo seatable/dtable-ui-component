@@ -13,6 +13,7 @@
   font-size: 14px;
   color: var(--bs-body-color);
   border: 1px solid rgba(0, 40, 100, 0.12);
+  outline: none;
 }
 
 .seatable-select-search .select-search-control::placeholder {

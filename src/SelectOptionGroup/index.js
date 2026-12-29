@@ -12,7 +12,6 @@ import { getTarget } from '../utils/dom';
 
 import './index.css';
 
-const OPTION_HEIGHT = 32;
 const INDENT = 4;
 
 const initOffset = (offset) => {
@@ -86,8 +85,9 @@ class SelectOptionGroup extends Component {
       document.addEventListener('scroll', this.onDocumentScroll, true);
       this.observeTarget();
     }
-    const focusTarget = this.optionsContainerRef;
-    focusTarget?.focus({ preventScroll: true });
+    if (!this.props.searchable) {
+      this.optionsContainerRef?.focus({ preventScroll: true });
+    }
     setTimeout(() => this.resetMenuStyle(false), 1);
   }
 
@@ -101,11 +101,7 @@ class SelectOptionGroup extends Component {
   }
 
   componentWillUnmount() {
-    if (this.optionsContainerRef?.contains(document.activeElement)) {
-      const target = getTarget(this.props.target);
-      const restore = target?.closest('input, button, select, textarea, a[href], [tabindex]') || this.previousFocus;
-      if (restore?.isConnected) restore.focus({ preventScroll: true });
-    }
+    this.restoreTriggerFocus();
     this.filterOptions = null;
     this.timer && clearTimeout(this.timer);
     window.removeEventListener('keydown', this.onHotKey);
@@ -115,6 +111,13 @@ class SelectOptionGroup extends Component {
       this.disconnectTargetObserver();
     }
   }
+
+  restoreTriggerFocus = () => {
+    if (!this.optionsContainerRef?.contains(document.activeElement)) return;
+    const target = getTarget(this.props.target);
+    const restore = target?.closest('input, button, select, textarea, a[href], [tabindex]') || this.previousFocus;
+    if (restore?.isConnected) restore.focus({ preventScroll: true });
+  };
 
   getTargetPosition = () => {
     const { target } = this.props;
@@ -211,12 +214,18 @@ class SelectOptionGroup extends Component {
     } else if (keyCode === KeyCodes.Enter) {
       let option = this.filterOptions && this.filterOptions[this.state.activeIndex];
       if (option) {
-        this.props.onSelectOption(option.value);
-        if (!this.props.supportMultipleSelect) {
-          this.props.closeSelect();
+        const { onSelectOption, closeSelect, supportMultipleSelect } = this.props;
+        if (!supportMultipleSelect) {
+          // A portal detaches the focused menu before its children unmount.
+          this.restoreTriggerFocus();
+        }
+        onSelectOption(option.value);
+        if (!supportMultipleSelect) {
+          closeSelect();
         }
       }
     } else if (keyCode === KeyCodes.Tab || keyCode === KeyCodes.Escape) {
+      this.restoreTriggerFocus();
       this.props.closeSelect();
     }
   };
@@ -251,21 +260,23 @@ class SelectOptionGroup extends Component {
   };
 
   scrollContent = () => {
-    const { offsetHeight, scrollTop } = this.optionGroupContentRef;
+    const list = this.optionGroupContentRef;
+    const active = list?.querySelector('.seatable-select-option-active');
+    if (!active) return;
+
     this.setState({ disableHover: true });
+    clearTimeout(this.timer);
     this.timer = setTimeout(() => {
       this.setState({ disableHover: false });
     }, 500);
-    if (this.state.activeIndex * OPTION_HEIGHT === 0) {
-      this.optionGroupContentRef.scrollTop = 0;
-      return;
-    }
 
-    if (this.state.activeIndex * OPTION_HEIGHT < scrollTop) {
-      this.optionGroupContentRef.scrollTop = scrollTop - OPTION_HEIGHT;
-    }
-    else if (this.state.activeIndex * OPTION_HEIGHT > offsetHeight + scrollTop) {
-      this.optionGroupContentRef.scrollTop = scrollTop + OPTION_HEIGHT;
+    const activeBounds = active.getBoundingClientRect();
+    const listTop = list.getBoundingClientRect().top + list.clientTop;
+    const listBottom = listTop + list.clientHeight;
+    if (activeBounds.top < listTop) {
+      list.scrollTop += activeBounds.top - listTop;
+    } else if (activeBounds.bottom > listBottom) {
+      list.scrollTop += activeBounds.bottom - listBottom;
     }
   };
 
@@ -343,6 +354,7 @@ class SelectOptionGroup extends Component {
             }
           )}
           ref={(ref) => this.optionsContainerRef = ref}
+          tabIndex={-1}
           style={this.initStyle}
           onMouseDown={this.onMouseDown}
         >
