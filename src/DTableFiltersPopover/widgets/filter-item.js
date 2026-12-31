@@ -32,6 +32,7 @@ import {
 import { DELETED_OPTION_BACKGROUND_COLOR, DELETED_OPTION_TIPS, EMPTY_PREDICATE, INPUT_CMP_TYPE_MAP } from '../constants';
 import { isCheckboxColumn } from '../../utils/column-utils';
 import { getLocale } from '../../lang';
+import MultipleTextSelector from './multiple-text-selector';
 
 const propTypes = {
   index: PropTypes.number.isRequired,
@@ -215,9 +216,8 @@ class FilterItem extends React.Component {
 
   };
 
-  onFilterTermCheckboxChanged = () => {
-    const value = this.checkboxEditor?.getValue();
-    this.onFilterTermChanged(!!value);
+  onFilterTermCheckboxChanged = (value) => {
+    this.onFilterTermChanged(value);
   };
 
   onFilterTermTextChanged = (value) => {
@@ -256,7 +256,7 @@ class FilterItem extends React.Component {
     this.onFilterTermChanged(index);
   };
 
-  getInputComponent = (type) => {
+  getInputComponent = (type, column = this.props.filterColumn) => {
     const { filterColumn, readOnly, isInModal } = this.props;
     const { filterTerm } = this.state;
     if (type === INPUT_CMP_TYPE_MAP.TEXT) {
@@ -273,8 +273,7 @@ class FilterItem extends React.Component {
       return (
         <div className="checkbox-filter-term">
           <CheckboxEditor
-            ref={ref => this.checkboxEditor = ref}
-            column={filterColumn}
+            column={column || filterColumn}
             value={filterTerm}
             className='dtable-ui-filter-item-checkbox'
             onCommit={this.onFilterTermCheckboxChanged}
@@ -286,7 +285,7 @@ class FilterItem extends React.Component {
       return (
         <NumberEditor
           ref={ref => this.numberEditor = ref}
-          column={filterColumn}
+          column={column || filterColumn}
           value={filterTerm}
           onBlur={this.onFilterTermNumberChanged}
           readOnly={readOnly}
@@ -306,6 +305,13 @@ class FilterItem extends React.Component {
         />
       );
     }
+  };
+
+  onSelectMultipleText = (values) => {
+    const { index, filter } = this.props;
+    let newFilter = Object.assign({}, filter, { filter_term: values });
+    this.resetState(newFilter);
+    this.props.updateFilter(index, newFilter);
   };
 
   renderConjunction = () => {
@@ -334,6 +340,13 @@ class FilterItem extends React.Component {
     }
 
   };
+
+  renderMultipleText = (value) => {
+    const { readOnly } = this.props;
+    return (
+      <MultipleTextSelector value={value} readonly={readOnly} onChange={this.onSelectMultipleText} />
+    );
+  }
 
   renderMultipleSelectOption = (options = [], filterTerm) => {
     const { filter, readOnly } = this.props;
@@ -611,6 +624,9 @@ class FilterItem extends React.Component {
       }
       return this.getInputComponent(INPUT_CMP_TYPE_MAP.NUMBER, filterColumn);
     }
+    if (result_type === FORMULA_RESULT_TYPE.BOOL) {
+      return this.getInputComponent(INPUT_CMP_TYPE_MAP.CHECKBOX, filterColumn);
+    }
     if (result_type === FORMULA_RESULT_TYPE.ARRAY) {
       return this.renderFilterTermByArrayType(filterPredicate, filterTerm, index, filterColumn);
     }
@@ -627,7 +643,7 @@ class FilterItem extends React.Component {
   renderFilterTermByArrayType = (filterPredicate, filterTerm, index, filterColumn) => {
     const { collaborators, departments, readOnly } = this.props;
     const { data } = filterColumn || {};
-    const { array_type, array_data } = data || {};
+    const { array_type, array_data, is_multiple = false } = data || {};
     if (!array_type) {
       return null;
     }
@@ -635,6 +651,12 @@ class FilterItem extends React.Component {
     if (array_type === CellType.SINGLE_SELECT || array_type === CellType.MULTIPLE_SELECT) {
       let { options = [] } = array_data || {};
       return this.renderMultipleSelectOption(options, filterTerm);
+    }
+    if (array_type === CellType.NUMBER) {
+      return this.getInputComponent(INPUT_CMP_TYPE_MAP.NUMBER, linkedColumn);
+    }
+    if (array_type === CellType.BOOL) {
+      return this.getInputComponent(INPUT_CMP_TYPE_MAP.CHECKBOX, linkedColumn);
     }
     if (array_type === CellType.DEPARTMENT_SINGLE_SELECT) {
       return (
@@ -671,6 +693,10 @@ class FilterItem extends React.Component {
           updateCollaboratorsCache={this.props.updateCollaboratorsCache}
         />
       );
+    }
+
+    if (array_type === CellType.TEXT && is_multiple) {
+      return this.renderMultipleText(filterTerm);
     }
     return this.getInputComponent(INPUT_CMP_TYPE_MAP.TEXT);
   };
