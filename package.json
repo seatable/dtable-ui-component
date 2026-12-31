@@ -1,6 +1,6 @@
 {
   "name": "dtable-ui-component",
-  "version": "7.1.10",
+  "version": "7.1.11",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/seatable/dtable-ui-component.git"
@@ -12,7 +12,7 @@
     "@seafile/seafile-editor": "^3.0.50",
     "classnames": "~2.5.*",
     "dayjs": "1.10.7",
-    "dtable-utils": "~5.0.33",
+    "dtable-utils": "~5.0.37",
     "is-hotkey": "0.2.0",
     "rc-checkbox": "3.5.0",
     "react-color": "2.19.3",
