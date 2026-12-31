@@ -13,6 +13,7 @@
   z-index: 10001;
   display: flex;
   flex-direction: column;
+  outline: none;
 }
 
 .seatable-option-group .editor-list-delete {

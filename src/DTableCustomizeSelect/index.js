@@ -5,6 +5,7 @@ import PropTypes from 'prop-types';
 import classnames from 'classnames';
 import ModalPortal from '../ModalPortal';
 import { getEventClassName, isFunction } from '../utils/utils';
+import { handleTriggerKeyDown } from '../utils/keyboard-utils';
 
 import './index.css';
 
@@ -99,9 +100,18 @@ class DTableCustomizeSelect extends Component {
     });
   };
 
+  handleTriggerKeyDown = (event) => {
+    const { isShowSelectOptions } = this.state;
+    if (isShowSelectOptions) return;
+    handleTriggerKeyDown(event, ['Enter', ' ', 'ArrowUp', 'ArrowDown']);
+  };
+
   render() {
     let { className, value, options, placeholder, searchable, searchPlaceholder, noOptionsPlaceholder,
-      isLocked, isInModal, addOptionAble, component, optionGroupMinWidth } = this.props;
+      isLocked, isInModal, addOptionAble, component, optionGroupMinWidth, ariaLabel, role } = this.props;
+
+    const props = isLocked ? {} : { tabIndex: 0, onKeyDown: this.handleTriggerKeyDown };
+
     return (
       <div
         ref={(node) => this.selector = node}
@@ -111,6 +121,11 @@ class DTableCustomizeSelect extends Component {
           className
         )}
         onClick={this.onSelectToggle}
+        role={role || 'button'}
+        aria-label={ariaLabel}
+        aria-expanded={this.state.isShowSelectOptions}
+        aria-disabled={isLocked || undefined}
+        { ...props }
       >
         <div className="selected-option">
           {value && value.label ?
@@ -169,6 +184,7 @@ class DTableCustomizeSelect extends Component {
 
 DTableCustomizeSelect.propTypes = {
   className: PropTypes.string,
+  ariaLabel: PropTypes.string,
   value: PropTypes.object,
   options: PropTypes.array,
   placeholder: PropTypes.string,
